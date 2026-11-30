@@ -153,7 +153,9 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
 
         protected static ArgumentSyntax Throws(string name) => Argument("Throws", name);
 
-        protected static ArgumentSyntax Throws(TypeSyntax type)
+        protected static ArgumentSyntax Throws(ArgumentSyntax argument) => Argument(Invocation("Throws", "TypeOf", argument));
+
+        protected static ArgumentSyntax Throws(TypeSyntax type, string methodName = "TypeOf")
         {
             var exceptionName = type.GetName();
 
@@ -167,11 +169,9 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                     return Throws(exceptionName);
 
                 default:
-                    return Argument(Invocation("Throws", "TypeOf", type));
+                    return Argument(Invocation("Throws", methodName, type));
             }
         }
-
-        protected static ArgumentSyntax Throws(ArgumentSyntax argument) => Argument(Invocation("Throws", "TypeOf", argument));
 
         protected static TypeSyntax[] GetTypeSyntaxes(InvocationExpressionSyntax i, SimpleNameSyntax name)
         {

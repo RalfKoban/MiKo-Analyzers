@@ -275,7 +275,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
 
             Assert.That(_transactionCreationCounter, Is.EqualTo(1));
             Assert.That(_closeTransactionCounter, Is.EqualTo(1));
@@ -365,7 +365,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
 
             Assert.That(_transactionCreationCounter, Is.EqualTo(1));
             Assert.That(_closeTransactionCounter, Is.EqualTo(1));
@@ -446,7 +446,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
         }
     }
 }
@@ -523,7 +523,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).Not.EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).Not.EqualTo(42));
         }
     }
 }
@@ -600,7 +600,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).EqualTo(42));
         }
     }
 }
@@ -677,7 +677,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).Not.EqualTo(42));
+            }, Throws.InstanceOf<CustomException>().With.InnerException.Not.EqualTo(innerOperationException).And.Property(nameof(CustomException.Severity)).Not.EqualTo(Severity.Fatal).And.Property(nameof(CustomException.HResult)).Not.EqualTo(42));
         }
     }
 }
@@ -742,7 +742,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.InstanceOf<DivideByZeroException>());
+            }, Throws.InstanceOf<CustomException>().With.InnerException.InstanceOf<DivideByZeroException>());
         }
     }
 }
@@ -807,7 +807,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.Not.InstanceOf<DivideByZeroException>());
+            }, Throws.InstanceOf<CustomException>().With.InnerException.Not.InstanceOf<DivideByZeroException>());
         }
     }
 }
@@ -872,7 +872,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.InstanceOf<DivideByZeroException>());
+            }, Throws.InstanceOf<CustomException>().With.InnerException.InstanceOf<DivideByZeroException>());
         }
     }
 }
@@ -937,7 +937,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.Not.InstanceOf<DivideByZeroException>());
+            }, Throws.InstanceOf<CustomException>().With.InnerException.Not.InstanceOf<DivideByZeroException>());
         }
     }
 }
@@ -1232,7 +1232,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<CustomException>().With.InnerException.TypeOf<DivideByZeroException>());
+            }, Throws.InstanceOf<CustomException>().With.InnerException.TypeOf<DivideByZeroException>());
         }
     }
 }
@@ -1570,7 +1570,7 @@ namespace Bla
             {
                 var a = 123;
                 var b = a.ToString();
-            }, Throws.TypeOf<NotSupportedException>(), ""unexpected exception"");
+            }, Throws.InstanceOf<NotSupportedException>(), ""unexpected exception"");
         }
     }
 }

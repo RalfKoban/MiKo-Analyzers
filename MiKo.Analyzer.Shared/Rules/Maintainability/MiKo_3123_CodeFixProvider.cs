@@ -259,7 +259,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                     var asserts = statements.OfType<ExpressionStatementSyntax>().Where(IsAssert).ToList();
 
                     return asserts.Count is 0
-                           ? Throws(catchDeclaration.Type)
+                           ? Throws(catchDeclaration.Type, "InstanceOf")
                            : Throws(catchDeclaration, asserts);
                 }
             }
@@ -303,7 +303,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
             return Argument(invocation);
         }
 
-        private static InvocationExpressionSyntax StartInvocationForNUnitThat(TypeSyntax exceptionType) => Invocation("Throws", "TypeOf", exceptionType);
+        private static InvocationExpressionSyntax StartInvocationForNUnitThat(TypeSyntax exceptionType) => Invocation("Throws", "InstanceOf", exceptionType);
 
         private static InvocationExpressionSyntax InvocationForNUnitThat(InvocationExpressionSyntax invocationToBuild, string continuation, InvocationExpressionSyntax original, TypeSyntax exceptionType, string exceptionIdentifier)
         {
@@ -362,7 +362,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                 }
             }
 
-            return Invocation("Throws", "TypeOf", exceptionType);
+            return Invocation("Throws", "InstanceOf", exceptionType);
         }
 
         private static InvocationExpressionSyntax InvocationForNUnitClassic(InvocationExpressionSyntax invocationToBuild, string continuation, InvocationExpressionSyntax original, TypeSyntax exceptionType, string exceptionIdentifier)
