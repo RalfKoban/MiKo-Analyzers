@@ -23,7 +23,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
             {
                 var symbolName = GetPartToInspect(symbol.Name);
 
-                return symbolName.EndsWith('y') && symbolName.HasUpperCaseLettersAbove(1) is false;
+                return symbolName.EndsWith('y') && symbolName.HasUpperCaseLettersAbove(1) is false && symbolName.EndsWith("ty"); // abilities seem to end with 'ty', such as 'Visibility' or 'Creativity'
             }
 
             return false;
