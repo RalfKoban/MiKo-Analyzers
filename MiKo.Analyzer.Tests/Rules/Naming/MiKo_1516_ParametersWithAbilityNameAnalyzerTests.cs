@@ -13,13 +13,16 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         private static readonly string[] Names = ["Visibility"];
 
-        [Test]
-        public void No_issue_is_reported_for_boolean_parameter_without_ability_in_its_name() => No_issue_is_reported_for(@"
+        [TestCase("something")]
+        [TestCase("somethingOnly")]
+        [TestCase("topologyOnly")]
+        [TestCase("onlyTopology")]
+        public void No_issue_is_reported_for_boolean_parameter_name_(string name) => No_issue_is_reported_for(@"
 namespace Bla
 {
     public class TestMe
     {
-        public void DoSomething(bool something) { }
+        public void DoSomething(bool " + name + @") { }
     }
 }
 ");
