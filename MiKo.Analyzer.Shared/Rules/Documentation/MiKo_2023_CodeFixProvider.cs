@@ -481,6 +481,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                    new Pair(OrNotPhrase + ".", "."),
                                                    new Pair(OrNotPhrase + ";", ";"),
                                                    new Pair(OrNotPhrase + ",", ","),
+                                                   new Pair(", ;; ", "; "),
                                                    new Pair(". ", "; "),
                                                };
 

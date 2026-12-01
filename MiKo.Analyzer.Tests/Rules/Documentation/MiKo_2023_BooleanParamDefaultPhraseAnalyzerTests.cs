@@ -1046,6 +1046,47 @@ public class TestMe
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
 
+        [Test]
+        public void Code_gets_fixed_for_line_break_with_trailing_space_after_semicolon()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+
+                                        public class TestMe
+                                        {
+                                            /// <param name="force">
+                                            /// <para>
+                                            /// In case the operation is forced, <see langword="true"/>; 
+                                            /// otherwise <see langword="false"/>.
+                                            /// </para>
+                                            /// </param>
+                                            public void DoSomething(bool force)
+                                            {}
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <param name="force">
+                                         /// <para>
+                                         /// <see langword="true"/> to indicate that the operation is forced; otherwise, <see langword="false"/>.
+                                         /// </para>
+                                         /// </param>
+                                         public void DoSomething(bool force)
+                                         {}
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
         [TestCase("A flag controlling whether items shall be updated.", """<see langword="true"/> to update items; otherwise, <see langword="false"/>.""")]
         [TestCase("A flag controlling whether or not items shall be updated.", """<see langword="true"/> to update items; otherwise, <see langword="false"/>.""")]
         [TestCase("A flag indicating whether items shall be updated.", """<see langword="true"/> to update items; otherwise, <see langword="false"/>.""")]
