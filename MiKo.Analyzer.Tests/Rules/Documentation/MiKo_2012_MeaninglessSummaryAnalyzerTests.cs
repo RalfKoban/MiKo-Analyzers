@@ -158,6 +158,17 @@ public class TestMe
 }
 ");
 
+        [Test] // SA1624 wants to have 'Gets a value' for getters with private setters
+        public void No_issue_is_reported_for_property_with_default_summary_start_for_boolean_getter_and_private_setter() => No_issue_is_reported_for(@"
+public class TestMe
+{
+    /// <summary>
+    /// Gets a value indicating whether something is there.
+    /// </summary>
+    public bool SomeProperty { get; private set; }
+}
+");
+
         [Test]
         public void No_issue_is_reported_for_property_with_default_summary_start_for_boolean_setter() => No_issue_is_reported_for(@"
 public class TestMe
@@ -1423,6 +1434,64 @@ public class TestMe
 
     /// <summary>
     /// Sets an value.
+    /// </summary>
+    public int Something3 { set; }
+}
+";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_property_declarations_within_para_tags()
+        {
+            const string OriginalCode = @"
+public class TestMe
+{
+    /// <summary>
+    /// <para>
+    /// The value.
+    /// </para>
+    /// </summary>
+    public int Something1 { get; set; }
+
+    /// <summary>
+    /// <para>
+    /// A value.
+    /// </para>
+    /// </summary>
+    public int Something2 { get; }
+
+    /// <summary>
+    /// <para>
+    /// An value.
+    /// </para>
+    /// </summary>
+    public int Something3 { set; }
+}
+";
+
+            const string FixedCode = @"
+public class TestMe
+{
+    /// <summary>
+    /// <para>
+    /// Gets or sets the value.
+    /// </para>
+    /// </summary>
+    public int Something1 { get; set; }
+
+    /// <summary>
+    /// <para>
+    /// Gets a value.
+    /// </para>
+    /// </summary>
+    public int Something2 { get; }
+
+    /// <summary>
+    /// <para>
+    /// Sets an value.
+    /// </para>
     /// </summary>
     public int Something3 { set; }
 }

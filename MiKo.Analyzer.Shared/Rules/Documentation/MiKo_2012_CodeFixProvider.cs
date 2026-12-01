@@ -150,6 +150,19 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var trimmedText = textSyntax.GetTextTrimmed();
             var text = trimmedText.AsSpan();
 
+            if (text.IsEmpty)
+            {
+                var content = comment.Content;
+
+                if (content.Count > 1 && content[1] is XmlElementSyntax para && para.IsPara())
+                {
+                    // maybe we have a para tag
+                    var updatedPara = GetUpdatedSyntax(para);
+
+                    return comment.ReplaceNode(para, updatedPara);
+                }
+            }
+
             if (text.StartsWith("Interaction logic for"))
             {
                 // seems like this is the default comment for WPF controls
