@@ -63,12 +63,16 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         {
             var isBoolean = property.Type.IsBoolean();
 
-            if (property.GetMethod is null)
+            var getter = property.GetMethod;
+
+            if (getter is null)
             {
                 return isBoolean ? Constants.Comments.BooleanPropertySetterStartingPhrase : Constants.Comments.PropertySetterStartingPhrase;
             }
 
-            if (property.SetMethod is null)
+            var setter = property.SetMethod;
+
+            if (setter is null || setter.DeclaredAccessibility is Accessibility.Private)
             {
                 return isBoolean ? Constants.Comments.BooleanPropertyGetterStartingPhrase : Constants.Comments.PropertyGetterStartingPhrase;
             }
