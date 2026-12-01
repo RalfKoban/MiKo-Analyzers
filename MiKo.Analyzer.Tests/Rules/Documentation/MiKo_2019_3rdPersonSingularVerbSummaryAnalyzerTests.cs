@@ -1137,6 +1137,26 @@ public interface TestMe
             VerifyCSharpFix(code, code);
         }
 
+        [TestCase("A service to do stuff", "Represents a service to do stuff")]
+        public void Code_gets_fixed_for_para_phrase_(string originalText, string fixedText)
+        {
+            const string Template = @"
+using System;
+
+/// <summary>
+/// <para>
+/// ###.
+/// </para>
+/// </summary>
+public interface TestMe
+{
+    public void DoSomething() { }
+}
+";
+
+            VerifyCSharpFix(Template.Replace("###", originalText), Template.Replace("###", fixedText));
+        }
+
         protected override string GetDiagnosticId() => MiKo_2019_3rdPersonSingularVerbSummaryAnalyzer.Id;
 
         protected override DiagnosticAnalyzer GetObjectUnderTest() => new MiKo_2019_3rdPersonSingularVerbSummaryAnalyzer();

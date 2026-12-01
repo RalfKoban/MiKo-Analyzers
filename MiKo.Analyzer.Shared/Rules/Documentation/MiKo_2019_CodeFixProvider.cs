@@ -249,10 +249,20 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         private static SyntaxNode GetUpdatedSyntax(XmlElementSyntax summary)
         {
             var content = summary.Content;
+            var contentCount = content.Count;
 
-            if (content.Count > 0 && content[0] is XmlTextSyntax textSyntax)
+            if (contentCount > 0 && content[0] is XmlTextSyntax textSyntax)
             {
-                var startText = textSyntax.GetTextTrimmed();
+                var text = textSyntax.GetTextTrimmed();
+                var startText = text.AsSpan();
+
+                if (startText.IsEmpty && contentCount > 1 && content[1] is XmlElementSyntax para && para.IsPara())
+                {
+                    // seems we have a para tag that we have to update
+                    var updatedPara = GetUpdatedSyntax(para);
+
+                    return summary.ReplaceNode(para, updatedPara);
+                }
 
                 if (startText.StartsWithAny(CurrentlyUnfixable))
                 {
@@ -263,8 +273,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     }
                 }
 
-                var text = startText.AsSpan();
-                var firstWord = text.FirstWord();
+                var firstWord = startText.FirstWord();
 
                 if (startText.StartsWithAny(RepresentsCandidates))
                 {
@@ -290,7 +299,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     return updatedSyntax;
                 }
 
-                if (text.StartsWith(Constants.Comments.AsynchronouslyStartingPhrase) || text.StartsWith(Constants.Comments.RecursivelyStartingPhrase))
+                if (startText.StartsWith(Constants.Comments.AsynchronouslyStartingPhrase) || startText.StartsWith(Constants.Comments.RecursivelyStartingPhrase))
                 {
                     var updatedSummary = Comment(summary, CallbackReplacementsWithLy);
 
@@ -299,14 +308,14 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                         return updatedSummary;
                     }
 
-                    firstWord = text.SecondWord();
+                    firstWord = startText.SecondWord();
                 }
 
                 // only adjust in case there is no single letter
                 if (firstWord.Length > 1)
                 {
-                    var index = text.IndexOf(firstWord);
-                    var remainingText = text.Slice(index + firstWord.Length);
+                    var index = startText.IndexOf(firstWord);
+                    var remainingText = startText.Slice(index + firstWord.Length);
 
                     var firstWordUpper = firstWord.ToUpperCaseAt(0);
 
