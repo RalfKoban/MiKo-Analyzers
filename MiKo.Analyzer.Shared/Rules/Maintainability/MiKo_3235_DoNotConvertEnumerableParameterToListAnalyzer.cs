@@ -43,6 +43,13 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                         if (parameterNames.TryGetValue(m.GetIdentifierName(), out var parameter))
                         {
                             var parameterSyntax = parameter.GetSyntax();
+
+                            if (parameterSyntax is null)
+                            {
+                                // symbol seems unknown, maybe code is not compilable or references a yet unknown project
+                                continue;
+                            }
+
                             var type = parameterSyntax.Type;
 
                             var genericTypeArguments = type is GenericNameSyntax generic ? generic.TypeArgumentList.ToString() : string.Empty;

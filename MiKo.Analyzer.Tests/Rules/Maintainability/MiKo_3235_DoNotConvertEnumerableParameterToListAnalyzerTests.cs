@@ -113,6 +113,34 @@ namespace Bla
 }
 ");
 
+        [Test]
+        public void No_issue_is_reported_for_unknown_parameter_type_due_to_currently_unreferenced_projects() => No_issue_is_reported_for(@"
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Bla
+{
+    public class TestMe
+    {
+        private TestMe _other;
+
+        public IEnumerable<UnknownType> Data
+        {
+            get
+            {
+                return _other.Data;
+            }
+
+           set
+           {
+               _other.Data = value == null ? new List<UnknownType>() : value.ToList();
+           }
+        }
+    }
+}
+");
+
         protected override string GetDiagnosticId() => MiKo_3235_DoNotConvertEnumerableParameterToListAnalyzer.Id;
 
         protected override DiagnosticAnalyzer GetObjectUnderTest() => new MiKo_3235_DoNotConvertEnumerableParameterToListAnalyzer();
