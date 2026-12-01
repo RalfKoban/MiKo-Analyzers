@@ -623,7 +623,6 @@ namespace MiKoSolutions.Analyzers
             var builder = StringBuilderCache.Acquire();
 
             var trimmed = value.GetTextWithoutTrivia(builder)
-                               .WithoutParaTags()
                                .WithoutNewLines()
                                .WithoutMultipleWhiteSpaces()
                                .Trim();
