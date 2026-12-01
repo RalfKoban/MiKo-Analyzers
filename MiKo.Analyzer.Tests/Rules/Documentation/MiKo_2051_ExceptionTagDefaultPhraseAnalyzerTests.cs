@@ -311,37 +311,41 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ObjectDisposedException_phrase_removing_para_tag()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ObjectDisposedException"">
-    /// <para>
-    /// If the object is disposed.
-    /// </para>
-    /// </exception>
-    public void DoSomething(object o) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ObjectDisposedException">
+                                            /// <para>
+                                            /// If the object is disposed.
+                                            /// </para>
+                                            /// </exception>
+                                            public void DoSomething(object o) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ObjectDisposedException"">
-    /// The current instance has been disposed.
-    /// </exception>
-    public void DoSomething(object o) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ObjectDisposedException">
+                                         /// The current instance has been disposed.
+                                         /// </exception>
+                                         public void DoSomething(object o) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -392,37 +396,41 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentNullException_phrase_for_multiple_parameters()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    /// If <paramref name=""o1""/> or <paramref name=""o2""/> are null.
-    /// </exception>
-    public void DoSomething(object o1, object o2) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentNullException">
+                                            /// If <paramref name="o1"/> or <paramref name="o2"/> are null.
+                                            /// </exception>
+                                            public void DoSomething(object o1, object o2) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    /// <paramref name=""o1""/> is <see langword=""null""/>.
-    /// <para>-or-</para>
-    /// <paramref name=""o2""/> is <see langword=""null""/>.
-    /// </exception>
-    public void DoSomething(object o1, object o2) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentNullException">
+                                         /// <paramref name="o1"/> is <see langword="null"/>.
+                                         /// <para>-or-</para>
+                                         /// <paramref name="o2"/> is <see langword="null"/>.
+                                         /// </exception>
+                                         public void DoSomething(object o1, object o2) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -430,41 +438,45 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentNullException_phrase_for_single_referenced_parameter()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentException"">
-    /// If <paramref name=""o1""/> is no item
-    /// </exception>
-    /// <exception cref=""ArgumentNullException"">
-    /// If <paramref name=""o2""/> is null
-    /// </exception>
-    public void DoSomething(object o1, object o2) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentException">
+                                            /// If <paramref name="o1"/> is no item
+                                            /// </exception>
+                                            /// <exception cref="ArgumentNullException">
+                                            /// If <paramref name="o2"/> is null
+                                            /// </exception>
+                                            public void DoSomething(object o1, object o2) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentException"">
-    /// <paramref name=""o1""/> is no item
-    /// </exception>
-    /// <exception cref=""ArgumentNullException"">
-    /// <paramref name=""o2""/> is <see langword=""null""/>.
-    /// </exception>
-    public void DoSomething(object o1, object o2) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentException">
+                                         /// <paramref name="o1"/> is no item
+                                         /// </exception>
+                                         /// <exception cref="ArgumentNullException">
+                                         /// <paramref name="o2"/> is <see langword="null"/>.
+                                         /// </exception>
+                                         public void DoSomething(object o1, object o2) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -472,37 +484,41 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentNullException_phrase_for_referenced_parameters_variant_1()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    /// If <paramref name=""o1""/> or <paramref name=""o2""/> are null.
-    /// </exception>
-    public void DoSomething(object o1, object o2, object o3) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentNullException">
+                                            /// If <paramref name="o1"/> or <paramref name="o2"/> are null.
+                                            /// </exception>
+                                            public void DoSomething(object o1, object o2, object o3) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    /// <paramref name=""o1""/> is <see langword=""null""/>.
-    /// <para>-or-</para>
-    /// <paramref name=""o2""/> is <see langword=""null""/>.
-    /// </exception>
-    public void DoSomething(object o1, object o2, object o3) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentNullException">
+                                         /// <paramref name="o1"/> is <see langword="null"/>.
+                                         /// <para>-or-</para>
+                                         /// <paramref name="o2"/> is <see langword="null"/>.
+                                         /// </exception>
+                                         public void DoSomething(object o1, object o2, object o3) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -510,37 +526,41 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentNullException_phrase_for_referenced_parameters_variant_2()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    ///     If o1 or o2 are null.
-    /// </exception>
-    public void DoSomething(object o1, object o2, object o3) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentNullException">
+                                            ///     If o1 or o2 are null.
+                                            /// </exception>
+                                            public void DoSomething(object o1, object o2, object o3) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentNullException"">
-    /// <paramref name=""o1""/> is <see langword=""null""/>.
-    /// <para>-or-</para>
-    /// <paramref name=""o2""/> is <see langword=""null""/>.
-    /// </exception>
-    public void DoSomething(object o1, object o2, object o3) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentNullException">
+                                         /// <paramref name="o1"/> is <see langword="null"/>.
+                                         /// <para>-or-</para>
+                                         /// <paramref name="o2"/> is <see langword="null"/>.
+                                         /// </exception>
+                                         public void DoSomething(object o1, object o2, object o3) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -548,35 +568,39 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_single_parameter()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// Thrown if i is negative.
-    /// </exception>
-    public void DoSomething(int i) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentOutOfRangeException">
+                                            /// Thrown if i is negative.
+                                            /// </exception>
+                                            public void DoSomething(int i) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// <paramref name=""i""/> is negative.
-    /// </exception>
-    public void DoSomething(int i) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentOutOfRangeException">
+                                         /// <paramref name="i"/> is negative.
+                                         /// </exception>
+                                         public void DoSomething(int i) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -584,35 +608,39 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_single_mentioned_parameter()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// If k is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentOutOfRangeException">
+                                            /// If k is negative.
+                                            /// </exception>
+                                            public void DoSomething(int i, int j, int k) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// <paramref name=""k""/> is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentOutOfRangeException">
+                                         /// <paramref name="k"/> is negative.
+                                         /// </exception>
+                                         public void DoSomething(int i, int j, int k) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -620,35 +648,39 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_two_mentioned_parameters()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// Thrown if i or k is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentOutOfRangeException">
+                                            /// Thrown if i or k is negative.
+                                            /// </exception>
+                                            public void DoSomething(int i, int j, int k) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// <paramref name=""i""/> or <paramref name=""k""/> is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentOutOfRangeException">
+                                         /// <paramref name="i"/> or <paramref name="k"/> is negative.
+                                         /// </exception>
+                                         public void DoSomething(int i, int j, int k) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -656,35 +688,39 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_three_mentioned_parameters()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// Thrown if i, j or k is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentOutOfRangeException">
+                                            /// Thrown if i, j or k is negative.
+                                            /// </exception>
+                                            public void DoSomething(int i, int j, int k) { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentOutOfRangeException"">
-    /// <paramref name=""i""/>, <paramref name=""j""/> or <paramref name=""k""/> is negative.
-    /// </exception>
-    public void DoSomething(int i, int j, int k) { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentOutOfRangeException">
+                                         /// <paramref name="i"/>, <paramref name="j"/> or <paramref name="k"/> is negative.
+                                         /// </exception>
+                                         public void DoSomething(int i, int j, int k) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -692,35 +728,39 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentException_phrase_for_indexer()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentException"">
-    ///     If key is -1.
-    /// </exception>
-    public object this[int key] { get; set; }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentException">
+                                            ///     If key is -1.
+                                            /// </exception>
+                                            public object this[int key] { get; set; }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""ArgumentException"">
-    ///     <paramref name=""key""/> is -1.
-    /// </exception>
-    public object this[int key] { get; set; }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentException">
+                                         ///     <paramref name="key"/> is -1.
+                                         /// </exception>
+                                         public object this[int key] { get; set; }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -728,39 +768,89 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_by_replacing_with_exception_phrase_containing_example()
         {
-            const string OriginalCode = @"
-using System;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""InvalidOperationException"">
-    /// Thrown if a call went wrong.
-    /// For example, if you want to read a variable.
-    /// Or the variable lacks stuff.
-    /// </exception>
-    public void DoSomething() { }
-}
-";
+                                        using System;
 
-            const string FixedCode = @"
-using System;
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="InvalidOperationException">
+                                            /// Thrown if a call went wrong.
+                                            /// For example, if you want to read a variable.
+                                            /// Or the variable lacks stuff.
+                                            /// </exception>
+                                            public void DoSomething() { }
+                                        }
 
-public class TestMe
-{
-    /// <summary>
-    /// Does something.
-    /// </summary>
-    /// <exception cref=""InvalidOperationException"">
-    /// A call went wrong.
-    /// For example, you want to read a variable.
-    /// Or the variable lacks stuff.
-    /// </exception>
-    public void DoSomething() { }
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="InvalidOperationException">
+                                         /// A call went wrong.
+                                         /// For example, you want to read a variable.
+                                         /// Or the variable lacks stuff.
+                                         /// </exception>
+                                         public void DoSomething() { }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_by_replacing_with_exception_phrase_within_para_tag()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="InvalidOperationException">
+                                            /// <para>
+                                            /// Thrown in case the operation caused an error and <paramref name="forced"/>
+                                            /// is set to <see langword="false"/>.
+                                            /// </para>
+                                            /// </exception>
+                                            public void DoSomething(bool forced) { }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="InvalidOperationException">
+                                         /// <para>
+                                         /// Operation caused an error and <paramref name="forced"/>
+                                         /// is set to <see langword="false"/>.
+                                         /// </para>
+                                         /// </exception>
+                                         public void DoSomething(bool forced) { }
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -835,7 +925,7 @@ public class TestMe
                                    "Will be thrown ",
                                ];
 
-            return [.. phrases.Union(phrases.Select(_ => _.ToLower(CultureInfo.CurrentCulture))).OrderBy(_ => _)];
+            return [.. phrases.Union(phrases.Select(_ => _.ToLower(CultureInfo.InvariantCulture))).OrderBy(_ => _, StringComparer.Ordinal)];
         }
     }
 }

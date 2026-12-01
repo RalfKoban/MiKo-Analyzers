@@ -64,8 +64,20 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected static XmlElementSyntax GetFixedStartingPhrase(XmlElementSyntax comment)
         {
             // TODO RKN: check for XML elements inside the content, such as a <paramref/> (but be aware of <para> tags)
-            if (comment.Content.First() is XmlTextSyntax text)
+            var content = comment.Content;
+
+            if (content.First() is XmlTextSyntax text)
             {
+                if (content.Count > 1 && text.GetTextWithoutTrivia().IsNullOrEmpty())
+                {
+                    if (content[1] is XmlElementSyntax element && element.IsPara())
+                    {
+                        var updatedElement = GetFixedStartingPhrase(element);
+
+                        return comment.ReplaceNode(element, updatedElement);
+                    }
+                }
+
                 var replaced = ReplaceText(comment, text, Phrases, string.Empty);
 
                 if (replaced.Content.First() is XmlTextSyntax newText)
