@@ -13,8 +13,9 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     [TestFixture]
     public sealed class MiKo_1001_EventArgsParameterAnalyzerTests : CodeFixVerifier
     {
-        [TestCase("object s, EventArgs args")]
-        [TestCase("DependencyObject d, DependencyPropertyChangedEventArgs args")]
+        [TestCase("object s, EventArgs args")] // handled by MiKo_1002
+        [TestCase("DependencyObject d, DependencyPropertyChangedEventArgs args")] // handled by MiKo_1008
+        [TestCase("object s, DependencyPropertyChangedEventArgs args")]
         public void No_issue_is_reported_for_parameters_on_event_handling_method_(string parameters) => No_issue_is_reported_for(@"
 using System;
 using System.Windows;
@@ -135,7 +136,7 @@ public class TestMe
 ");
 
         [Test]
-        public void No_issue_is_reported_for_local_function_with_wrong_name_if_surrounding_method_contains_parameter_names() => No_issue_is_reported_for(@"
+        public void No_issue_is_reported_for_local_function_with_EventArgs_and_wrong_name_if_surrounding_method_contains_parameter_names() => No_issue_is_reported_for(@"
 using System;
 
 public class TestMe
@@ -150,7 +151,50 @@ public class TestMe
 ");
 
         [Test]
-        public void No_issue_is_reported_for_local_function_with_wrong_name_if_surrounding_method_is_event_handling_method() => No_issue_is_reported_for(@"
+        public void No_issue_is_reported_for_local_function_with_DependencyPropertyChangedEventArgs_and_wrong_name_if_surrounding_method_contains_parameter_names() => No_issue_is_reported_for(@"
+using System;
+
+public class TestMe
+{
+    public void OnWhatever(object sender, EventArgs e)
+    {
+        void LocalFunction(object s, DependencyPropertyChangedEventArgs args)
+        {
+        }
+    }
+}
+");
+
+        [Test]
+        public void No_issue_is_reported_for_local_function_with_EventArgs_and_wrong_name_if_surrounding_method_is_event_handling_method_with_object_and_DependencyPropertyChangedEventArgs() => No_issue_is_reported_for(@"
+using System;
+using System.Windows;
+
+public class TestMe
+{
+    public void OnWhatever(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        void SomeLocal(object s, EventArgs args) { }
+    }
+}
+");
+
+        [Test]
+        public void No_issue_is_reported_for_local_function_with_DependencyPropertyChangedEventArgs_and_wrong_name_if_surrounding_method_is_event_handling_method_with_object_and_DependencyPropertyChangedEventArgs() => No_issue_is_reported_for(@"
+using System;
+using System.Windows;
+
+public class TestMe
+{
+    public void OnWhatever(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        void SomeLocal(object s, DependencyPropertyChangedEventArgs args) { }
+    }
+}
+");
+
+        [Test]
+        public void No_issue_is_reported_for_local_function_with_wrong_name_if_surrounding_method_is_event_handling_method_with_DependencyObject_and_DependencyPropertyChangedEventArgs() => No_issue_is_reported_for(@"
 using System;
 using System.Windows;
 

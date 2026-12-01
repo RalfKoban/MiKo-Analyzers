@@ -10,21 +10,59 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         public const string Id = "MiKo_1002";
 
-        private const string Parameter1 = "sender";
-        private const string Parameter2 = "e";
-
         public MiKo_1002_EventHandlingMethodParametersAnalyzer() : base(Id)
         {
         }
 
-        protected override bool ShallAnalyze(IMethodSymbol symbol, Compilation compilation) => symbol?.IsEventHandler() is true;
+        protected override bool ShallAnalyze(IMethodSymbol symbol, Compilation compilation)
+        {
+            if (symbol is null)
+            {
+                return false;
+            }
 
-        protected override bool ShallAnalyzeLocalFunctions(IMethodSymbol symbol, Compilation compilation) => symbol?.IsEventHandler() is false;
+            if (symbol.IsEventHandler() || symbol.IsDependencyPropertyEventHandler())
+            {
+                return true;
+            }
 
-        protected override bool ShallAnalyzeLocalFunction(IMethodSymbol symbol, Compilation compilation) => symbol?.IsEventHandler() is true;
+            return false;
+        }
+
+        protected override bool ShallAnalyzeLocalFunctions(IMethodSymbol symbol, Compilation compilation)
+        {
+            if (symbol is null)
+            {
+                return false;
+            }
+
+            if (symbol.IsEventHandler() || symbol.IsDependencyPropertyEventHandler())
+            {
+                // do not analyze when nested as the method itself already shall have 'sender' and 'e'
+                return false;
+            }
+
+            return true;
+        }
+
+        protected override bool ShallAnalyzeLocalFunction(IMethodSymbol symbol, Compilation compilation)
+        {
+            if (symbol is null)
+            {
+                return false;
+            }
+
+            if (symbol.IsEventHandler() || symbol.IsDependencyPropertyEventHandler())
+            {
+                return true;
+            }
+
+            return false;
+        }
 
         protected override IEnumerable<Diagnostic> AnalyzeName(IMethodSymbol symbol, Compilation compilation)
         {
+            const string Parameter1 = "sender";
             var parameters = symbol.Parameters;
             var sender = parameters[0];
 
@@ -33,6 +71,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
                 yield return Issue(sender, Parameter1, CreateBetterNameProposal(Parameter1));
             }
 
+            const string Parameter2 = "e";
             var e = parameters[1];
 
             if (e.Name != Parameter2)

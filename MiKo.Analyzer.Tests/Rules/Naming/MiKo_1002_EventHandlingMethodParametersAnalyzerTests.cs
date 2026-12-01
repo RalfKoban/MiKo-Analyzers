@@ -74,6 +74,35 @@ public class TestMe
 ");
 
         [Test]
+        public void No_issue_is_reported_for_method_with_expected_name_and_DependencyPropertyChangedEventArgs() => No_issue_is_reported_for(@"
+
+using System;
+using System.Windows;
+
+public class TestMe
+{
+    public void OnWhatever(object sender, DependencyPropertyChangedEventArgs e) { }
+}
+");
+
+        [Test]
+        public void No_issue_is_reported_for_local_function_with_expected_name_and_DependencyPropertyChangedEventArgs() => No_issue_is_reported_for(@"
+
+using System;
+using System.Windows;
+
+public class TestMe
+{
+    public void SomeMethod()
+    {
+        void LocalFunction(object sender, DependencyPropertyChangedEventArgs e)
+        {
+        }
+    }
+}
+");
+
+        [Test]
         public void No_issue_is_reported_for_local_function_with_wrong_name_if_surrounding_method_contains_parameter_names() => No_issue_is_reported_for(@"
 
 using System;
@@ -139,6 +168,18 @@ public class TestMe
 ");
 
         [Test]
+        public void An_issue_is_reported_for_DependencyPropertyChangedEventArgs_with_wrong_name() => An_issue_is_reported_for(@"
+
+using System;
+using System.Windows;
+
+public class TestMe
+{
+    public void OnWhatever(object sender, DependencyPropertyChangedEventArgs args) { }
+}
+");
+
+        [Test]
         public void An_issue_is_reported_for_EventArgs_with_wrong_name_on_overridden_method() => An_issue_is_reported_for(@"
 
 using System;
@@ -166,9 +207,90 @@ public class TestMe
 ");
 
         [Test]
-        public void Code_gets_fixed() => VerifyCSharpFix(
-                                                     "using System; class TestMe { void OnWhatever(object s, EventArgs args)  { System.Diagnostics.Trace.Write(args.GetType().ToString() + s.ToString(); } }",
-                                                     "using System; class TestMe { void OnWhatever(object sender, EventArgs e)  { System.Diagnostics.Trace.Write(e.GetType().ToString() + sender.ToString(); } }");
+        public void Code_gets_fixed_for_Sender()
+        {
+            const string OriginalCode = @"
+using System;
+
+class TestMe
+{
+    void OnWhatever(object s, EventArgs e)
+    {
+        System.Diagnostics.Trace.Write(e.GetType().ToString() + s.ToString();
+    }
+}";
+
+            const string FixedCode = @"
+using System;
+
+class TestMe
+{
+    void OnWhatever(object sender, EventArgs e)
+    {
+        System.Diagnostics.Trace.Write(e.GetType().ToString() + sender.ToString();
+    }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_EventArgs()
+        {
+            const string OriginalCode = @"
+using System;
+
+class TestMe
+{
+    void OnWhatever(object sender, EventArgs args)
+    {
+        System.Diagnostics.Trace.Write(args.GetType().ToString() + sender.ToString();
+    }
+}";
+
+            const string FixedCode = @"
+using System;
+
+class TestMe
+{
+    void OnWhatever(object sender, EventArgs e)
+    {
+        System.Diagnostics.Trace.Write(e.GetType().ToString() + sender.ToString();
+    }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_DependencyPropertyChangedEventArgs()
+        {
+            const string OriginalCode = @"
+using System;
+using System.Windows;
+
+class TestMe
+{
+    void OnWhatever(object sender, DependencyPropertyChangedEventArgs args)
+    {
+        System.Diagnostics.Trace.Write(args.GetType().ToString() + sender.ToString();
+    }
+}";
+
+            const string FixedCode = @"
+using System;
+using System.Windows;
+
+class TestMe
+{
+    void OnWhatever(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        System.Diagnostics.Trace.Write(e.GetType().ToString() + sender.ToString();
+    }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
 
         protected override string GetDiagnosticId() => MiKo_1002_EventHandlingMethodParametersAnalyzer.Id;
 
