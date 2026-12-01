@@ -10,9 +10,6 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         public const string Id = "MiKo_1008";
 
-        private const string Parameter1 = "d";
-        private const string Parameter2 = "e";
-
         public MiKo_1008_DependencyPropertyEventHandlingMethodParametersAnalyzer() : base(Id)
         {
         }
@@ -27,6 +24,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
         {
             var parameters = symbol.Parameters;
 
+            const string Parameter1 = "d";
             var d = parameters[0];
 
             if (d.Name != Parameter1)
@@ -34,6 +32,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
                 yield return Issue(d, Parameter1, CreateBetterNameProposal(Parameter1));
             }
 
+            const string Parameter2 = "e";
             var e = parameters[1];
 
             if (e.Name != Parameter2)

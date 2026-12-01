@@ -2297,11 +2297,18 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the method is a dependency object event handler; otherwise, <see langword="false"/>.
         /// </returns>
+        /// <seealso cref="IsEventHandler(IMethodSymbol)"/>
+        /// <seealso cref="IsDependencyPropertyEventHandler(IMethodSymbol)"/>
         internal static bool IsDependencyObjectEventHandler(this IMethodSymbol value)
         {
-            var parameters = value.Parameters;
+            if (value.ReturnsVoid)
+            {
+                var parameters = value.Parameters;
 
-            return parameters.Length is 2 && parameters[0].Type.IsDependencyObject() && parameters[1].Type.IsDependencyPropertyChangedEventArgs();
+                return parameters.Length is 2 && parameters[0].Type.IsDependencyObject() && parameters[1].Type.IsDependencyPropertyChangedEventArgs();
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -2382,6 +2389,8 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the method is a dependency property event handler; otherwise, <see langword="false"/>.
         /// </returns>
+        /// <seealso cref="IsEventHandler(IMethodSymbol)"/>
+        /// <seealso cref="IsDependencyObjectEventHandler(IMethodSymbol)"/>
         internal static bool IsDependencyPropertyEventHandler(this IMethodSymbol value)
         {
             if (value.ReturnsVoid)
@@ -2621,6 +2630,8 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the method is an event handler; otherwise, <see langword="false"/>.
         /// </returns>
+        /// <seealso cref="IsDependencyObjectEventHandler(IMethodSymbol)"/>
+        /// <seealso cref="IsDependencyPropertyEventHandler(IMethodSymbol)"/>
         internal static bool IsEventHandler(this IMethodSymbol value)
         {
             switch (value.MethodKind)
@@ -2636,14 +2647,16 @@ namespace MiKoSolutions.Analyzers
                 {
                     return false;
                 }
-
-                default:
-                {
-                    var parameters = value.Parameters;
-
-                    return parameters.Length is 2 && parameters[0].Type.IsObject() && parameters[1].Type.IsEventArgs();
-                }
             }
+
+            if (value.ReturnsVoid)
+            {
+                var parameters = value.Parameters;
+
+                return parameters.Length is 2 && parameters[0].Type.IsObject() && parameters[1].Type.IsEventArgs();
+            }
+
+            return false;
         }
 
         /// <summary>
