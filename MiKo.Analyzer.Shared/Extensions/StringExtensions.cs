@@ -58,6 +58,8 @@ namespace MiKoSolutions.Analyzers
 
         private static readonly Regex PascalCasingRegex = new Regex("[a-z]+[A-Z]+", RegexOptions.Compiled, RegexTimeout);
 
+        private static readonly Regex InvalidXmlEntityRegex = new Regex("&(?!amp;|lt;|gt;|apos;|quot;|#[0-9]+;|#x[0-9A-Fa-f]+;)", RegexOptions.Compiled, RegexTimeout);
+
         /// <summary>
         /// Adjusts the first word of the value according to the specified adjustment options.
         /// </summary>
@@ -2915,6 +2917,32 @@ namespace MiKoSolutions.Analyzers
             try
             {
                 return HyperlinkRegex.IsMatch(value);
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Determines whether the <see cref="string"/> contains any <c>&amp;</c> character that is no XML entity marker.
+        /// </summary>
+        /// <param name="value">
+        /// The <see cref="string"/> to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the <see cref="string"/> contains any <c>&amp;</c> character that is no XML entity marker; otherwise, <see langword="false"/>.
+        /// </returns>
+        public static bool ContainsInvalidXmlEntity(this string value)
+        {
+            if (value.IsNullOrWhiteSpace())
+            {
+                return false;
+            }
+
+            try
+            {
+                return InvalidXmlEntityRegex.IsMatch(value);
             }
             catch (RegexMatchTimeoutException)
             {
