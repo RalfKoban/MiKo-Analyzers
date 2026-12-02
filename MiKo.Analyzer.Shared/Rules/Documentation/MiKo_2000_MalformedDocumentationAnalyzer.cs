@@ -13,8 +13,6 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
     {
         public const string Id = "MiKo_2000";
 
-        private static readonly string[] XmlEntities = { "&amp;", "&lt;", "&gt;" };
-
         public MiKo_2000_MalformedDocumentationAnalyzer() : base(Id)
         {
         }
@@ -73,19 +71,8 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
         }
 
-        private Diagnostic FindIssue(in SyntaxToken token)
-        {
-            if (token.IsKind(SyntaxKind.XmlEntityLiteralToken))
-            {
-                var text = token.Text.AsCachedBuilder().Without(XmlEntities).ToStringAndRelease();
-
-                if (text.Contains('&'))
-                {
-                    return Issue(token);
-                }
-            }
-
-            return null;
-        }
+        private Diagnostic FindIssue(in SyntaxToken token) => token.IsKind(SyntaxKind.XmlEntityLiteralToken) && token.Text.ContainsInvalidXmlEntity()
+                                                              ? Issue(token)
+                                                              : null;
     }
 }
