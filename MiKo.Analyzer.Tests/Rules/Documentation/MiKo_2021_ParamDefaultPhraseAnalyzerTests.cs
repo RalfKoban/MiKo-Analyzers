@@ -92,10 +92,9 @@ public class TestMe
 }
 ");
 
-        [TestCase("whatever.")]
-        [TestCase("Whatever.")]
         [TestCase("")]
-        public void An_issue_is_reported_for_parameter_not_starting_with_article_(string comment) => An_issue_is_reported_for(@"
+        [TestCase("    ")]
+        public void An_issue_is_reported_for_parameter_with_spaces_only_(string comment) => An_issue_is_reported_for(@"
 public class TestMe
 {
     /// <summary />
@@ -103,6 +102,46 @@ public class TestMe
     public void DoSomething(object o) { }
 }
 ");
+
+        [TestCase("whatever")]
+        [TestCase("Whatever")]
+        public void An_issue_is_reported_for_parameter_not_starting_with_article_(string comment)
+        {
+            var issue = An_issue_is_reported_for(@"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>" + comment + @"</param>
+    public void DoSomething(object o) { }
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo(comment));
+        }
+
+        [TestCase("whatever")]
+        [TestCase("Whatever")]
+        public void An_issue_is_reported_for_parameter_with_para_tag_and_not_starting_with_article_(string comment)
+        {
+            var issue = An_issue_is_reported_for(@"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>
+    /// <para>
+    /// " + comment + @" stuff.
+    /// </para>
+    /// </param>
+    public void DoSomething(object o) { }
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo(comment));
+        }
 
         [Test]
         public void Code_gets_fixed_for_empty_parameter_on_same_line()
