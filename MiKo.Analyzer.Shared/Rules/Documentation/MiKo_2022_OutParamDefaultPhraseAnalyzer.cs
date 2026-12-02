@@ -22,11 +22,12 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         protected override Location GetIssueLocation(XmlElementSyntax parameterComment)
         {
-            var contents = parameterComment.Content;
+            var element = parameterComment.GetElementOrNestedParaElement();
+            var contents = element.Content;
 
             return contents.Count > 0
                    ? contents.GetFirstTextIssueLocation()
-                   : base.GetIssueLocation(parameterComment);
+                   : base.GetIssueLocation(element);
         }
 
         private static string[] GetStartingPhrase(IParameterSymbol parameter) => parameter.Type.IsBoolean()

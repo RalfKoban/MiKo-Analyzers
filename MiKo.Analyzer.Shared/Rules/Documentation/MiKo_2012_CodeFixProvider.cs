@@ -110,6 +110,22 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         internal static SyntaxNode GetUpdatedSyntax(XmlElementSyntax comment)
         {
+            var element = comment.GetElementOrNestedParaElement();
+
+            if (element != comment)
+            {
+                // seems we have a nested <para> tag, so adjust that
+                var updatedElement = GetUpdatedSyntax(element);
+
+                if (updatedElement is XmlEmptyElementSyntax e && e.GetName() is Constants.XmlTag.Inheritdoc)
+                {
+                    // do not encapsulate <inheritdoc> elements
+                    return updatedElement;
+                }
+
+                return comment.ReplaceNode(element, updatedElement);
+            }
+
             var content = comment.Content;
 
             var inheritdoc = GetUpdatedSyntaxWithInheritdoc(content);
@@ -152,15 +168,8 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             if (text.IsEmpty)
             {
-                var content = comment.Content;
-
-                if (content.Count > 1 && content[1] is XmlElementSyntax para && para.IsPara())
-                {
-                    // maybe we have a para tag
-                    var updatedPara = GetUpdatedSyntax(para);
-
-                    return comment.ReplaceNode(para, updatedPara);
-                }
+                // nothing there, so nothing to fix
+                return comment;
             }
 
             if (text.StartsWith("Interaction logic for"))

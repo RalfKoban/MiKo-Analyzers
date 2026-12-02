@@ -274,6 +274,29 @@ public class TestMe
 ");
 
         [Test]
+        public void An_issue_is_reported_for_class_with_meaningless_phrase_in_para_tag()
+        {
+            var issue = An_issue_is_reported_for(@"
+public interface ITestMe
+{
+}
+
+/// <summary>
+/// <para>
+/// An whatever
+/// </para>
+/// </summary>
+public class TestMe : ITestMe
+{
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo("An"));
+        }
+
+        [Test]
         public void An_issue_is_reported_for_class_with_meaningless_phrase_in_para_tag_([ValueSource(nameof(MeaninglessPhrases))] string phrase) => An_issue_is_reported_for(@"
 public interface ITestMe
 {
@@ -406,6 +429,30 @@ public class TestMe
         }
 
         [Test]
+        public void Code_gets_fixed_for_inheritdoc_in_para_tags()
+        {
+            const string OriginalCode = @"
+/// <summary>
+/// <para>
+/// <inheritdoc />
+/// </para>
+/// </summary>
+public class TestMe
+{
+}
+";
+
+            const string FixedCode = @"
+/// <inheritdoc />
+public class TestMe
+{
+}
+";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
         public void Code_gets_fixed_to_inheritdoc_for_default_implementation_(
                                                                           [Values("A", "The", "")] string startPhrase,
                                                                           [Values("Default implementation", "Default implementation class", "Default-implementation", "Default-implementation class", "Default impl", "Default-impl", "Implementation", "Implementation class")] string text,
@@ -439,11 +486,70 @@ public interface ITestMe
         }
 
         [Test]
+        public void Code_gets_fixed_to_inheritdoc_for_default_implementation_in_para_tags_(
+                                                                                       [Values("A", "The", "")] string startPhrase,
+                                                                                       [Values("Default implementation", "Default implementation class", "Default-implementation", "Default-implementation class", "Default impl", "Default-impl", "Implementation", "Implementation class")] string text,
+                                                                                       [Values("for", "of")] string middlePart)
+        {
+            var originalCode = @"
+/// <summary>
+/// <para>
+/// " + startPhrase + " " + text + " " + middlePart + @" <see cref=""ITestMe"" />.
+/// </para>
+/// </summary>
+public class TestMe
+{
+}
+
+public interface ITestMe
+{
+}
+";
+
+            const string FixedCode = @"
+/// <inheritdoc cref=""ITestMe""/>
+public class TestMe
+{
+}
+
+public interface ITestMe
+{
+}
+";
+
+            VerifyCSharpFix(originalCode, FixedCode);
+        }
+
+        [Test]
         public void Code_gets_fixed_to_inheritdoc_for_summary_that_contains_only_a_see_cref()
         {
             const string OriginalCode = @"
 /// <summary>
 /// <see cref=""TestMe""/>
+/// </summary>
+public class TestMe
+{
+}
+";
+
+            const string FixedCode = @"
+/// <inheritdoc/>
+public class TestMe
+{
+}
+";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_to_inheritdoc_for_summary_that_contains_only_a_see_cref_in_para_tags()
+        {
+            const string OriginalCode = @"
+/// <summary>
+/// <para>
+/// <see cref=""TestMe""/>
+/// </para>
 /// </summary>
 public class TestMe
 {
@@ -1493,6 +1599,52 @@ public class TestMe
     /// Sets an value.
     /// </para>
     /// </summary>
+    public int Something3 { set; }
+}
+";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_property_declarations_within_para_tags_on_elements_lines()
+        {
+            const string OriginalCode = @"
+public class TestMe
+{
+    /// <summary><para>
+    /// The value.
+    /// </para></summary>
+    public int Something1 { get; set; }
+
+    /// <summary><para>
+    /// A value.
+    /// </para></summary>
+    public int Something2 { get; }
+
+    /// <summary><para>
+    /// An value.
+    /// </para></summary>
+    public int Something3 { set; }
+}
+";
+
+            const string FixedCode = @"
+public class TestMe
+{
+    /// <summary><para>
+    /// Gets or sets the value.
+    /// </para></summary>
+    public int Something1 { get; set; }
+
+    /// <summary><para>
+    /// Gets a value.
+    /// </para></summary>
+    public int Something2 { get; }
+
+    /// <summary><para>
+    /// Sets an value.
+    /// </para></summary>
     public int Something3 { set; }
 }
 ";

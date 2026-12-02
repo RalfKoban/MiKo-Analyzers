@@ -47,11 +47,12 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         protected override Location GetIssueLocation(XmlElementSyntax parameterComment)
         {
-            var content = parameterComment.Content;
+            var element = parameterComment.GetElementOrNestedParaElement();
+            var contents = element.Content;
 
-            return content.Count > 0
-                   ? content.GetFirstTextIssueLocation()
-                   : base.GetIssueLocation(parameterComment);
+            return contents.Count > 0
+                   ? contents.GetFirstTextIssueLocation()
+                   : base.GetIssueLocation(element);
         }
     }
 }

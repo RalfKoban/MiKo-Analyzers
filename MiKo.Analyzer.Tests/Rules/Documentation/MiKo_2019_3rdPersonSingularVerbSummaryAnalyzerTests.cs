@@ -382,6 +382,28 @@ public class TestMe
 }
 ");
 
+        [Test]
+        public void An_issue_is_reported_for_para_phrase()
+        {
+            var issue = An_issue_is_reported_for(@"
+using System;
+
+/// <summary>
+/// <para>
+/// An interface to do stuff.
+/// </para>
+/// </summary>
+public interface TestMe
+{
+    public void DoSomething() { }
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo("An"));
+        }
+
         [TestCase("A class that allows to update something", "Updates something")]
         [TestCase("A class that can be used to update something", "Updates something")]
         [TestCase("A class that could be used to update something", "Updates something")]
@@ -511,6 +533,37 @@ using System;
 
 /// <summary>
 /// " + originalText + @" <see cref=""IDisposable""/>
+/// </summary>
+public class TestMe
+{
+}
+";
+
+            const string FixedCode = @"
+using System;
+
+/// <inheritdoc cref=""IDisposable""/>
+public class TestMe
+{
+}
+";
+
+            VerifyCSharpFix(originalCode, FixedCode);
+        }
+
+        [TestCase(@"Implementation of ")]
+        [TestCase(@"Implementation for ")]
+        [TestCase(@"Implementation class of ")]
+        [TestCase(@"Implementation class for ")]
+        public void Code_gets_fixed_for_implementation_class_summary_text_in_para_tag_(string originalText)
+        {
+            var originalCode = @"
+using System;
+
+/// <summary>
+/// <para>
+/// " + originalText + @" <see cref=""IDisposable""/>
+/// </para>
 /// </summary>
 public class TestMe
 {
@@ -1148,6 +1201,24 @@ using System;
 /// ###.
 /// </para>
 /// </summary>
+public interface TestMe
+{
+    public void DoSomething() { }
+}
+";
+
+            VerifyCSharpFix(Template.Replace("###", originalText), Template.Replace("###", fixedText));
+        }
+
+        [TestCase("A service to do stuff", "Represents a service to do stuff")]
+        public void Code_gets_fixed_for_para_phrase_on_same_line_as_element_(string originalText, string fixedText)
+        {
+            const string Template = @"
+using System;
+
+/// <summary><para>
+/// ###.
+/// </para></summary>
 public interface TestMe
 {
     public void DoSomething() { }

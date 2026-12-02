@@ -139,7 +139,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             for (int index = 0, textsLength = texts.Length; index < textsLength; index++)
             {
                 var text = texts[index];
-                var xml = xmls.ElementAtOrDefault(index);
+                var xml = xmls.ElementAtOrDefault(index).GetElementOrNestedParaElement();
 
                 if (text.StartsWith(Constants.Comments.XmlElementStartingTagChar))
                 {
@@ -267,7 +267,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
 
             // fall-back to default location if the phrase is not found in the XML (could happen if the phrase spans multiple lines)
-            return new[] { Issue(symbol.Name, xml.GetContentsLocation(), condition, phrase.HumanizedTakeFirst(200)) };
+            return new[] { Issue(symbol.Name, xml.GetElementOrNestedParaElement().GetContentsLocation(), condition, phrase.HumanizedTakeFirst(200)) };
         }
     }
 }

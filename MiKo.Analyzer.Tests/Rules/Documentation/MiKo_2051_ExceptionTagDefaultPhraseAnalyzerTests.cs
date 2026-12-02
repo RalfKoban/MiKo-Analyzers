@@ -101,6 +101,32 @@ public class TestMe
 }
 ");
 
+        [Test]
+        public void An_issue_is_reported_for_ArgumentNullException_with_forbidden_phrase_inside_para_tag()
+        {
+            var issue = An_issue_is_reported_for("""
+
+                                                 using System;
+
+                                                 public class TestMe
+                                                 {
+                                                     /// <summary>
+                                                     /// Does something.
+                                                     /// </summary>
+                                                     /// <exception cref="ArgumentNullException">
+                                                     /// <para>
+                                                     /// Thrown in case <see langword="null"/> is passed in for <paramref name="node"/>.
+                                                     /// </para>
+                                                     public void DoSomething(object o) { }
+                                                 }
+
+                                                 """);
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo("""Thrown in case <see langword="null"/> is passed in for <paramref name="node"/>."""));
+        }
+
         [TestCase(nameof(Exception), "If it's ", "It's ")]
         [TestCase(nameof(Exception), "If the ", "The ")]
         [TestCase(nameof(Exception), """Gets thrown when <paramref name="o"/> """, """<paramref name="o"/> """)]
@@ -309,7 +335,7 @@ public class TestMe
         }
 
         [Test]
-        public void Code_gets_fixed_by_replacing_with_standard_ObjectDisposedException_phrase_removing_para_tag()
+        public void Code_gets_fixed_by_replacing_with_standard_ObjectDisposedException_phrase_within_para_tag()
         {
             const string OriginalCode = """
 
@@ -340,9 +366,55 @@ public class TestMe
                                          /// Does something.
                                          /// </summary>
                                          /// <exception cref="ObjectDisposedException">
+                                         /// <para>
                                          /// The current instance has been disposed.
+                                         /// </para>
                                          /// </exception>
                                          public void DoSomething(object o) { }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_by_replacing_with_standard_ArgumentNullException_phrase_within_para_tag()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentNullException">
+                                            /// <para>
+                                            /// Thrown in case <see langword="null"/> is passed in for <paramref name="node"/>.
+                                            /// </para>
+                                            /// </exception>
+                                            public void DoSomething(object node) { }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentNullException">
+                                         /// <para>
+                                         /// <paramref name="node"/> is <see langword="null"/>.
+                                         /// </para>
+                                         /// </exception>
+                                         public void DoSomething(object node) { }
                                      }
 
                                      """;
@@ -606,6 +678,50 @@ public class TestMe
         }
 
         [Test]
+        public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_single_parameter_within_para_tag()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentOutOfRangeException">
+                                            /// <para>
+                                            /// Thrown if i is negative.
+                                            /// </para>
+                                            /// </exception>
+                                            public void DoSomething(int i) { }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentOutOfRangeException">
+                                         /// <para>
+                                         /// <paramref name="i"/> is negative.
+                                         /// </para>
+                                         /// </exception>
+                                         public void DoSomething(int i) { }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
         public void Code_gets_fixed_by_replacing_with_standard_ArgumentOutOfRangeException_phrase_for_single_mentioned_parameter()
         {
             const string OriginalCode = """
@@ -756,6 +872,50 @@ public class TestMe
                                          /// </summary>
                                          /// <exception cref="ArgumentException">
                                          ///     <paramref name="key"/> is -1.
+                                         /// </exception>
+                                         public object this[int key] { get; set; }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_by_replacing_with_standard_ArgumentException_phrase_for_indexer_within_para_tag()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>
+                                            /// Does something.
+                                            /// </summary>
+                                            /// <exception cref="ArgumentException">
+                                            /// <para>
+                                            /// If key is -1.
+                                            /// </para>
+                                            /// </exception>
+                                            public object this[int key] { get; set; }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>
+                                         /// Does something.
+                                         /// </summary>
+                                         /// <exception cref="ArgumentException">
+                                         /// <para>
+                                         /// <paramref name="key"/> is -1.
+                                         /// </para>
                                          /// </exception>
                                          public object this[int key] { get; set; }
                                      }

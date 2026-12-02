@@ -470,6 +470,53 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Gets the given <see cref="XmlElementSyntax"/> or the nested <c>&lt;para/&gt;</c> XML element if the first text inside the <see cref="XmlElementSyntax"/> consists only of white-spaces.
+        /// </summary>
+        /// <param name="value">
+        /// The <see cref="XmlElementSyntax"/> to inspect.
+        /// </param>
+        /// <returns>
+        /// The given <see cref="XmlElementSyntax"/>.
+        /// <para>-or-</para>
+        /// The nested <c>&lt;para/&gt;</c> XML element if the first text inside <paramref name="value"/> consists only of white-spaces.
+        /// </returns>
+        internal static XmlElementSyntax GetElementOrNestedParaElement(this XmlElementSyntax value)
+        {
+            if (value is null)
+            {
+                return null;
+            }
+
+            var contents = value.Content;
+
+            if (contents.Count is 1)
+            {
+                // fix the <para> that is on the same line as the surrounding element
+                if (contents[0] is XmlElementSyntax para && para.IsPara())
+                {
+                    return para;
+                }
+            }
+            else if (contents.Count > 1)
+            {
+                // fix the <para> that is on the same line as the surrounding element
+                if (contents[0] is XmlElementSyntax para0 && para0.IsPara())
+                {
+                    // fix the <para> inside the element as it seems to the one containing the text
+                    return para0;
+                }
+
+                if (contents[1] is XmlElementSyntax para1 && para1.IsPara() && contents[0].IsWhiteSpaceOnlyText())
+                {
+                    // fix the <para> inside the element as it seems to the one containing the text
+                    return para1;
+                }
+            }
+
+            return value;
+        }
+
+        /// <summary>
         /// Gets the parameters from the containing member declaration of an XML element.
         /// </summary>
         /// <param name="value">
