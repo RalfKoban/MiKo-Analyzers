@@ -27,7 +27,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         {
             if (CommentHasIssue(comment))
             {
-                return new[] { Issue(parameter.Name, parameterComment.GetContentsLocation(), StartingPhrase, EndingPhrase) };
+                return new[] { Issue(parameter.Name, parameterComment.GetElementOrNestedParaElement().GetContentsLocation(), StartingPhrase, EndingPhrase) };
             }
 
             return Array.Empty<Diagnostic>();

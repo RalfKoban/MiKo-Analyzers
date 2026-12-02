@@ -248,6 +248,33 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static SyntaxNode GetUpdatedSyntax(XmlElementSyntax summary)
         {
+            var element = summary.GetElementOrNestedParaElement();
+
+            if (element == summary)
+            {
+                // seems we have no <para> element, so update summary
+                return GetUpdatedSummary(summary);
+            }
+
+            var updatedElement = GetUpdatedSummary(element);
+
+            if (updatedElement is XmlEmptyElementSyntax e && e.GetName() is Constants.XmlTag.Inheritdoc)
+            {
+                // do not encapsulate <inheritdoc> elements
+                return updatedElement;
+            }
+
+            if (updatedElement != element)
+            {
+                return summary.ReplaceNode(element, updatedElement);
+            }
+
+            // seems we could not update the nested <para>, so simply return the untouched summary
+            return summary;
+        }
+
+        private static SyntaxNode GetUpdatedSummary(XmlElementSyntax summary)
+        {
             var content = summary.Content;
             var contentCount = content.Count;
 
@@ -255,14 +282,6 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             {
                 var text = textSyntax.GetTextTrimmed();
                 var startText = text.AsSpan();
-
-                if (startText.IsEmpty && contentCount > 1 && content[1] is XmlElementSyntax para && para.IsPara())
-                {
-                    // seems we have a para tag that we have to update
-                    var updatedPara = GetUpdatedSyntax(para);
-
-                    return summary.ReplaceNode(para, updatedPara);
-                }
 
                 if (startText.StartsWithAny(CurrentlyUnfixable))
                 {

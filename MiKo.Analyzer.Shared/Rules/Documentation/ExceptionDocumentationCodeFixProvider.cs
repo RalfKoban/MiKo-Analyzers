@@ -22,13 +22,27 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 case 0:
                     return exceptionComment;
 
-                case 1:
-                    return exceptionComment.WithContent(ParameterIsNull(parameters[0])); // seems like we have only a single parameter, so place it on a single line
+                case 1: // seems like we have only a single parameter, so place it on a single line
+                {
+                    var node = exceptionComment.GetElementOrNestedParaElement();
+                    var updatedComment = node.WithContent(ParameterIsNull(parameters[0]));
 
-                default:
+                    return node != exceptionComment
+                           ? exceptionComment.ReplaceNode(node, updatedComment)
+                           : updatedComment;
+                }
+
+                default: // more than 1 parameter, so pick the referenced ones
+                {
                     var parameterNames = GetParameterNames(parameters, exceptionComment, symbol);
 
-                    return exceptionComment.WithContent(ParameterIsNull(parameterNames)); // more than 1 parameter, so pick the referenced ones
+                    var node = exceptionComment.GetElementOrNestedParaElement();
+                    var updatedComment = node.WithContent(ParameterIsNull(parameterNames));
+
+                    return node != exceptionComment
+                           ? exceptionComment.ReplaceNode(node, updatedComment)
+                           : updatedComment;
+                }
             }
         }
 
@@ -42,18 +56,27 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
 
             var parametersAsTextReferences = parameters.SelectMany(GetParameterAsTextReference).ToArray();
+            var node = exceptionComment.GetElementOrNestedParaElement();
+            var updatedComment = GetFixedExceptionComment(node);
 
-            // seems we found the reference in text, so we have to split the text into 2 separate ones and place a <paramref/> between
-            var textNodes = exceptionComment.DescendantNodes<XmlTextSyntax>(_ => _.GetTextWithoutTriviaLazy().Any(__ => __.ContainsAny(parametersAsTextReferences, StringComparison.OrdinalIgnoreCase))).ToList();
+            return node != exceptionComment
+                   ? exceptionComment.ReplaceNode(node, updatedComment)
+                   : updatedComment;
 
-            if (textNodes.Count != 0)
+            XmlElementSyntax GetFixedExceptionComment(XmlElementSyntax comment)
             {
                 // seems we found the reference in text, so we have to split the text into 2 separate ones and place a <paramref/> between
-                exceptionComment = exceptionComment.ReplaceNodes(textNodes, text => ReplaceTextWithParamRefs(text, parametersAsTextReferences));
-            }
+                var textNodes = comment.DescendantNodes<XmlTextSyntax>(_ => _.GetTextWithoutTriviaLazy().Any(__ => __.ContainsAny(parametersAsTextReferences, StringComparison.OrdinalIgnoreCase))).ToList();
 
-            // TODO RKN: maybe we should now try to separate all <paramref/> with <para>-or-</para>
-            return GetFixedStartingPhrase(exceptionComment);
+                if (textNodes.Count != 0)
+                {
+                    // seems we found the reference in text, so we have to split the text into 2 separate ones and place a <paramref/> between
+                    comment = comment.ReplaceNodes(textNodes, text => ReplaceTextWithParamRefs(text, parametersAsTextReferences));
+                }
+
+                // TODO RKN: maybe we should now try to separate all <paramref/> with <para>-or-</para>
+                return GetFixedStartingPhrase(comment);
+            }
         }
 
         protected static XmlElementSyntax GetFixedExceptionCommentForArgumentOutOfRangeException(XmlElementSyntax exceptionComment)
@@ -64,20 +87,8 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected static XmlElementSyntax GetFixedStartingPhrase(XmlElementSyntax comment)
         {
             // TODO RKN: check for XML elements inside the content, such as a <paramref/> (but be aware of <para> tags)
-            var content = comment.Content;
-
-            if (content.First() is XmlTextSyntax text)
+            if (comment.Content.First() is XmlTextSyntax text)
             {
-                if (content.Count > 1 && text.GetTextWithoutTrivia().IsNullOrEmpty())
-                {
-                    if (content[1] is XmlElementSyntax element && element.IsPara())
-                    {
-                        var updatedElement = GetFixedStartingPhrase(element);
-
-                        return comment.ReplaceNode(element, updatedElement);
-                    }
-                }
-
                 var replaced = ReplaceText(comment, text, Phrases, string.Empty);
 
                 if (replaced.Content.First() is XmlTextSyntax newText)

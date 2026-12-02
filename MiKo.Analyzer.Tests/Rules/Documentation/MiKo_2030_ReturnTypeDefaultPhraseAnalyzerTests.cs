@@ -222,6 +222,40 @@ public class TestMe
             VerifyCSharpFix(Template.Replace("###", originalText), Template.Replace("###", fixedText));
         }
 
+        [Test]
+        public void Code_gets_fixed_for_para_tag()
+        {
+            const string Template = @"
+public class TestMe
+{
+    /// <summary />
+    /// <returns>
+    /// <para>
+    /// ###
+    /// </para>
+    /// </returns>
+    public object DoSomething(object o) { }
+}";
+
+            VerifyCSharpFix(Template.Replace("###", "Returns a something."), Template.Replace("###", "A something."));
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_para_tag_on_same_line_as_returns()
+        {
+            const string Template = @"
+public class TestMe
+{
+    /// <summary />
+    /// <returns><para>
+    /// ###
+    /// </para></returns>
+    public object DoSomething(object o) { }
+}";
+
+            VerifyCSharpFix(Template.Replace("###", "Returns a something."), Template.Replace("###", "A something."));
+        }
+
         protected override string GetDiagnosticId() => MiKo_2030_ReturnTypeDefaultPhraseAnalyzer.Id;
 
         protected override DiagnosticAnalyzer GetObjectUnderTest() => new MiKo_2030_ReturnTypeDefaultPhraseAnalyzer();

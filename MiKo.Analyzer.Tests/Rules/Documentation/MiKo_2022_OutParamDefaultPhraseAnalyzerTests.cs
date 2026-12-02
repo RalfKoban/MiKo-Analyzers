@@ -163,6 +163,19 @@ public class TestMe
 }
 ");
 
+        [TestCase("On true, returns something.")]
+        [TestCase("On false, returns something.")]
+        [TestCase("On successful return, contains something.")]
+        [TestCase("")]
+        public void An_issue_is_reported_for_delegate_with_bool_out_parameter_with_non_standard_phrase_in_para_tag_(string comment) => An_issue_is_reported_for(@"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='b'><para>" + comment + @"</para></param>
+    public delegate void DoSomething(out bool b);
+}
+");
+
         [TestCase("[out] The something.")]
         [TestCase("[Out] The something.")]
         [TestCase("[OUT] The something.")]
@@ -371,6 +384,34 @@ public class TestMe
 }";
 
             VerifyCSharpFix(originalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_method_by_replacing_with_standard_phrase_for_bool_out_parameter_in_para_tag()
+        {
+            const string OriginalCode = @"
+using System.Windows;
+
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>Value which indicates something.</param>
+    public void DoSomething(out bool o) { }
+}";
+
+            const string FixedCode = @"
+using System.Windows;
+
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>
+    /// On successful return, indicates something.
+    /// </param>
+    public void DoSomething(out bool o) { }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
         }
 
         [TestCase("[out] parameter that contains the object.")]

@@ -145,6 +145,30 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             """);
 
+        [Test]
+        public void An_issue_is_reported_for_boolean_parameter_with_non_standard_phrase()
+        {
+            var issue = An_issue_is_reported_for(@"
+using System;
+
+public class TestMe
+{
+    /// <summary>
+    /// </summary>
+    /// <param name=""condition"">
+    /// <para>
+    /// Some condition.
+    /// </para>
+    /// </param>
+    public void DoSomething(bool condition) { }
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo("Some condition."));
+        }
+
         [TestCase("Some condition")]
         [TestCase("<b>true</b> to some condition")]
         [TestCase("true to some condition, <b>false</b> otherwise.")]

@@ -83,7 +83,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             return new[] { Issue(parameter.Name, GetIssueLocation(parameterComment), preview, CreateProposal(parameter, phrase)) };
         }
 
-        protected virtual Location GetIssueLocation(XmlElementSyntax parameterComment) => parameterComment.GetContentsLocation();
+        protected virtual Location GetIssueLocation(XmlElementSyntax parameterComment) => parameterComment.GetElementOrNestedParaElement().GetContentsLocation();
 
         protected virtual Pair[] CreateProposal(IParameterSymbol parameter, string phrase) => CreateStartingPhraseProposal(phrase);
 

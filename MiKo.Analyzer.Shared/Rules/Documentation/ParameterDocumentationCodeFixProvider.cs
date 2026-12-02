@@ -64,16 +64,16 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                         if (parameter.GetName() == parameterName)
                         {
-                            var content = parameterCommentSyntax.Content;
+                            var element = parameterCommentSyntax.GetElementOrNestedParaElement();
 
-                            if (content.Count > 1 && content[0].IsWhiteSpaceOnlyText() && content[1] is XmlElementSyntax para && para.IsPara())
+                            var updatedComment = Comment(document, element, parameter, index, issue);
+
+                            if (element != parameterCommentSyntax)
                             {
-                                var updatedPara = Comment(document, para, parameter, index, issue);
-
-                                return parameterCommentSyntax.ReplaceNode(para, updatedPara);
+                                return parameterCommentSyntax.ReplaceNode(element, updatedComment);
                             }
 
-                            return Comment(document, parameterCommentSyntax, parameter, index, issue);
+                            return updatedComment;
                         }
                     }
                 }

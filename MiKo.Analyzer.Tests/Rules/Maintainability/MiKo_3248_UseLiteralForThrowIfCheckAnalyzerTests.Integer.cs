@@ -16,8 +16,8 @@ public class TestMe
 
         [Test]
         public void No_issue_is_reported_for_Integer_invocation_with_argument_and_numeric_literal_as_other_and_paramName_(
-            [ValueSource(nameof(ValueChecksWithOther))] string invocation,
-            [Values("-1", "+1", "-1L", "-1.5", "-1.5d", "-1.5f", "-1.5m", "-0x1F")] string literal)
+                                                                                                                      [ValueSource(nameof(ValueChecksWithOther))] string invocation,
+                                                                                                                      [Values("-1", "+1", "-1L", "-1.5", "-1.5d", "-1.5f", "-1.5m", "-0x1F")] string literal)
             => No_issue_is_reported_for(@"
 using System;
 
@@ -69,8 +69,8 @@ public class TestMe
 
         [Test]
         public void No_issue_is_reported_for_Integer_invocation_with_numeric_literal_as_argument_and_other_and_paramName_(
-            [ValueSource(nameof(ValueChecksWithOther))] string invocation,
-            [Values("-1", "+1", "-1.5")] string literal)
+                                                                                                                      [ValueSource(nameof(ValueChecksWithOther))] string invocation,
+                                                                                                                      [Values("-1", "+1", "-1.5")] string literal)
             => No_issue_is_reported_for(@"
 using System;
 
@@ -82,8 +82,8 @@ public class TestMe
 
         [Test]
         public void No_issue_is_reported_for_Integer_invocation_with_numeric_literal_as_argument_and_paramName_(
-            [ValueSource(nameof(ValueChecksWithoutOther))] string invocation,
-            [Values("-1", "+1", "-1.5")] string literal)
+                                                                                                            [ValueSource(nameof(ValueChecksWithoutOther))] string invocation,
+                                                                                                            [Values("-1", "+1", "-1.5")] string literal)
             => No_issue_is_reported_for(@"
 using System;
 

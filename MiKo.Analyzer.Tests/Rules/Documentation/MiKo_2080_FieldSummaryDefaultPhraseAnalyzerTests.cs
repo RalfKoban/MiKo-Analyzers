@@ -538,6 +538,27 @@ public class TestMe
             VerifyCSharpFix(Template.Replace("###", "Some comment"), Template.Replace("###", "Contains the some comment"));
         }
 
+        [Test]
+        public void Code_gets_fixed_for_collection_field_with_para_tag()
+        {
+            const string Template = @"
+using System;
+using System.Collections.Generic;
+
+public class TestMe
+{
+    /// <summary>
+    /// <para>
+    /// ###.
+    /// </para>
+    /// </summary>
+    private List<string> m_field;
+}
+";
+
+            VerifyCSharpFix(Template.Replace("###", "Some comment"), Template.Replace("###", "Contains the some comment"));
+        }
+
         [TestCase("contain all the")]
         [TestCase("contain all")]
         [TestCase("contain the")]

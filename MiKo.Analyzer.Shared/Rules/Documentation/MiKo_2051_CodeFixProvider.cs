@@ -31,7 +31,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                                                                      if (rewritten.IsExceptionCommentFor<ObjectDisposedException>())
                                                                      {
-                                                                         return rewritten.WithContent(XmlText(Constants.Comments.ObjectDisposedExceptionPhrase).WithLeadingXmlComment().WithTrailingXmlComment());
+                                                                         return GetFixedExceptionCommentForObjectDisposedException(rewritten);
                                                                      }
 
                                                                      if (rewritten.IsExceptionCommentFor<ArgumentOutOfRangeException>())
@@ -44,10 +44,35 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                          return GetFixedExceptionCommentForArgumentException(rewritten);
                                                                      }
 
-                                                                     return GetFixedStartingPhrase(rewritten);
+                                                                     return GetFixedExceptionComment(rewritten);
                                                                  });
 
             return updatedSyntax;
+        }
+
+        private static XmlElementSyntax GetFixedExceptionComment(XmlElementSyntax rewritten)
+        {
+            var node = rewritten.GetElementOrNestedParaElement();
+            var updatedComment = GetFixedStartingPhrase(node);
+
+            return node != rewritten
+                   ? rewritten.ReplaceNode(node, updatedComment)
+                   : updatedComment;
+        }
+
+        private static XmlElementSyntax GetFixedExceptionCommentForObjectDisposedException(XmlElementSyntax rewritten)
+        {
+            var node = rewritten.GetElementOrNestedParaElement();
+            var updatedComment = GetFixedExceptionCommentForObjectDisposedExceptionLocal(node);
+
+            return node != rewritten
+                   ? rewritten.ReplaceNode(node, updatedComment)
+                   : updatedComment;
+
+            XmlElementSyntax GetFixedExceptionCommentForObjectDisposedExceptionLocal(XmlElementSyntax comment)
+            {
+                return comment.WithContent(XmlText(Constants.Comments.ObjectDisposedExceptionPhrase).WithLeadingXmlComment().WithTrailingXmlComment());
+            }
         }
     }
 }

@@ -143,6 +143,26 @@ public class TestMe
             Assert.That(squiggledText, Is.EqualTo(comment));
         }
 
+        [TestCase("whatever")]
+        [TestCase("Whatever")]
+        public void An_issue_is_reported_for_parameter_with_para_tag_on_element_lines_and_not_starting_with_article_(string comment)
+        {
+            var issue = An_issue_is_reported_for(@"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'><para>
+    /// " + comment + @" stuff.
+    /// </para></param>
+    public void DoSomething(object o) { }
+}
+");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo(comment));
+        }
+
         [Test]
         public void Code_gets_fixed_for_empty_parameter_on_same_line()
         {
@@ -212,6 +232,62 @@ public class TestMe
     /// <param name='o'>
     /// The stuff with some data.
     /// </param>
+    public void DoSomething(object o) { }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_parameter_with_para_tags()
+        {
+            const string OriginalCode = @"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>
+    /// <para>
+    /// Stuff with some data.
+    /// </para>
+    /// </param>
+    public void DoSomething(object o) { }
+}";
+
+            const string FixedCode = @"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'>
+    /// <para>
+    /// The stuff with some data.
+    /// </para>
+    /// </param>
+    public void DoSomething(object o) { }
+}";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_parameter_with_para_tags_on_same_line_as_elements()
+        {
+            const string OriginalCode = @"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'><para>
+    /// Stuff with some data.
+    /// </para></param>
+    public void DoSomething(object o) { }
+}";
+
+            const string FixedCode = @"
+public class TestMe
+{
+    /// <summary />
+    /// <param name='o'><para>
+    /// The stuff with some data.
+    /// </para></param>
     public void DoSomething(object o) { }
 }";
 

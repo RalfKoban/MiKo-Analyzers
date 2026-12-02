@@ -40,10 +40,12 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             if (nodes.Count is 1)
             {
-                return new[] { Issue(symbolName, nodes[0].GetContentsLocation(), xmlTag, text) };
+                var node = nodes[0].GetElementOrNestedParaElement();
+
+                return new[] { Issue(symbolName, node.GetContentsLocation(), xmlTag, text) };
             }
 
-            return nodes.Select(_ => Issue(symbolName, _.GetContentsLocation(), xmlTag, text))
+            return nodes.Select(_ => Issue(symbolName, _.GetElementOrNestedParaElement().GetContentsLocation(), xmlTag, text))
                         .ToArray();
         }
 
@@ -66,17 +68,19 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             if (nodes.Count is 1)
             {
-                if (StartsWithList(nodes[0]))
+                var node = nodes[0].GetElementOrNestedParaElement();
+
+                if (StartsWithList(node))
                 {
                     // ignore list
                     return Array.Empty<Diagnostic>();
                 }
 
-                return new[] { Issue(symbolName, nodes[0].GetContentsLocation(), xmlTag, text) };
+                return new[] { Issue(symbolName, node.GetContentsLocation(), xmlTag, text) };
             }
 
             return nodes.Where(_ => StartsWithList(_) is false) // ignore list
-                        .Select(_ => Issue(symbolName, _.GetContentsLocation(), xmlTag, text))
+                        .Select(_ => Issue(symbolName, _.GetElementOrNestedParaElement().GetContentsLocation(), xmlTag, text))
                         .ToArray();
         }
 

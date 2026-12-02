@@ -54,7 +54,12 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             return exceptionXmls.Where(_ => _.IsExceptionComment(m_exceptionType));
         }
 
-        protected Diagnostic ExceptionIssue(XmlElementSyntax exceptionComment, string proposal) => Issue(exceptionComment.GetContentsLocation(), ExceptionPhrase, proposal, CreatePhraseProposal(proposal));
+        protected Diagnostic ExceptionIssue(XmlElementSyntax exceptionComment, string proposal)
+        {
+            var node = exceptionComment.GetElementOrNestedParaElement();
+
+            return Issue(node.GetContentsLocation(), ExceptionPhrase, proposal, CreatePhraseProposal(proposal));
+        }
 
         private IReadOnlyList<Diagnostic> AnalyzeComment(ISymbol symbol, IEnumerable<XmlElementSyntax> comments)
         {
@@ -62,7 +67,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             foreach (var comment in comments)
             {
-                var issues = AnalyzeException(symbol, comment);
+                var issues = AnalyzeException(symbol, comment.GetElementOrNestedParaElement());
                 var count = issues.Count;
 
                 if (count > 0)

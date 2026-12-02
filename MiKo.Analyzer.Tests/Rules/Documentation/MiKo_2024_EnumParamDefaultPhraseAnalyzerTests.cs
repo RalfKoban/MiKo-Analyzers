@@ -157,6 +157,19 @@ public class TestMe
 }
 ");
 
+        [TestCase("<summary />")]
+        [TestCase("<inheritdoc />")]
+        [TestCase("<exclude />")]
+        public void No_issue_is_reported_for_method_with_missing_enum_parameter_documentation_(string xmlElement) => No_issue_is_reported_for(@"
+using System;
+
+public class TestMe
+{
+    /// " + xmlElement + @"
+    public void DoSomething(StringComparison o) { }
+}
+");
+
         [TestCase("whatever.")]
         [TestCase("Whatever.")]
         [TestCase("A bitwise combination of enumeration values that does something")]
@@ -174,7 +187,9 @@ public class TestMe
 
         [TestCase("whatever.")]
         [TestCase("Whatever.")]
-        public void An_issue_is_reported_for_enum_parameter_in_ctor_with_non_standard_phrase_(string comment) => An_issue_is_reported_for(@"
+        public void An_issue_is_reported_for_enum_parameter_in_ctor_with_non_standard_phrase_(string comment)
+        {
+            var issue = An_issue_is_reported_for(@"
 using System;
 
 public class TestMe
@@ -185,18 +200,34 @@ public class TestMe
 }
 ");
 
-        [TestCase("<summary />")]
-        [TestCase("<inheritdoc />")]
-        [TestCase("<exclude />")]
-        public void No_issue_is_reported_for_method_with_missing_enum_parameter_documentation_(string xmlElement) => No_issue_is_reported_for(@"
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo(comment));
+        }
+
+        [TestCase("whatever.")]
+        [TestCase("Whatever.")]
+        public void An_issue_is_reported_for_enum_parameter_in_ctor_with_non_standard_phrase_in_para_tag_(string comment)
+        {
+            var issue = An_issue_is_reported_for(@"
 using System;
 
 public class TestMe
 {
-    /// " + xmlElement + @"
-    public void DoSomething(StringComparison o) { }
+    /// <summary />
+    /// <param name='o'>
+    /// <para>
+    /// " + comment + @"
+    /// </para>
+    /// </param>
+    public TestMe(StringComparison o) { }
 }
 ");
+
+            var squiggledText = issue.Location.GetText();
+
+            Assert.That(squiggledText, Is.EqualTo(comment));
+        }
 
         [Test]
         public void Code_gets_fixed_by_prepending_standard_phrase_for_enum_parameter_in_method()

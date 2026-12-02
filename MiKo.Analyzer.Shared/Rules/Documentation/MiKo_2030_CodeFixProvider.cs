@@ -52,22 +52,38 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static XmlElementSyntax GetDefaultComment(XmlElementSyntax comment)
         {
-            var text = comment.GetTextTrimmed();
+            var node = comment.GetElementOrNestedParaElement();
 
-            if (text.IsNullOrEmpty())
+            if (node == comment)
             {
-                return CommentStartingWith(comment, "The " + Constants.TODO);
+                return GetDefaultCommentLocal(comment);
             }
 
-            if (text.StartsWith("If", StringComparison.OrdinalIgnoreCase))
+            var updatedNode = GetDefaultCommentLocal(node);
+
+            return node != updatedNode
+                   ? comment.ReplaceNode(node, updatedNode)
+                   : comment;
+
+            XmlElementSyntax GetDefaultCommentLocal(XmlElementSyntax syntaxNode)
             {
-                // we cannot fix that
-                return comment;
+                var text = syntaxNode.GetTextTrimmed();
+
+                if (text.IsNullOrEmpty())
+                {
+                    return CommentStartingWith(syntaxNode, "The " + Constants.TODO);
+                }
+
+                if (text.StartsWith("If", StringComparison.OrdinalIgnoreCase))
+                {
+                    // we cannot fix that
+                    return syntaxNode;
+                }
+
+                var preparedComment = CommentStartingWith(syntaxNode, "The ");
+
+                return Comment(preparedComment, ReplacementMap);
             }
-
-            var preparedComment = CommentStartingWith(comment, "The ");
-
-            return Comment(preparedComment, ReplacementMap);
         }
     }
 }
