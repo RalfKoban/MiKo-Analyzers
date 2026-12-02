@@ -46,12 +46,14 @@ namespace TestHelper
         /// </returns>
         protected virtual string GetDiagnosticId() => null;
 
-        protected void An_issue_is_reported_for(string fileContent, in LanguageVersion languageVersion = LanguageVersion.Default, string testProjectName = TestProjectName)
+        protected Diagnostic An_issue_is_reported_for(string fileContent, in LanguageVersion languageVersion = LanguageVersion.Default, string testProjectName = TestProjectName)
         {
-            An_issue_is_reported_for(1, fileContent, languageVersion, testProjectName);
+            var results = An_issue_is_reported_for(1, fileContent, languageVersion, testProjectName);
+
+            return results.SingleOrDefault();
         }
 
-        protected void An_issue_is_reported_for(in int violations, string fileContent, in LanguageVersion languageVersion = LanguageVersion.Default, string testProjectName = TestProjectName)
+        protected Diagnostic[] An_issue_is_reported_for(in int violations, string fileContent, in LanguageVersion languageVersion = LanguageVersion.Default, string testProjectName = TestProjectName)
         {
             using (Assert.EnterMultipleScope())
             {
@@ -88,6 +90,8 @@ namespace TestHelper
                         }
                     }
                 }
+
+                return results;
             }
         }
 

@@ -508,10 +508,8 @@ namespace MiKoSolutions.Analyzers
         {
             var node = source[0];
 
-            if (node is XmlTextSyntax text)
+            if (node is XmlTextSyntax text && text.TextTokens is SyntaxTokenList textTokens)
             {
-                var textTokens = text.TextTokens;
-
                 // keep in local variable to avoid multiple requests (see Roslyn implementation)
                 for (int index = 0, textTokensCount = textTokens.Count; index < textTokensCount; index++)
                 {
@@ -520,8 +518,18 @@ namespace MiKoSolutions.Analyzers
                     if (token.IsKind(SyntaxKind.XmlTextLiteralToken))
                     {
                         var tokenText = token.ValueText;
-                        var leadingWhitespaces = tokenText.CountLeadingWhitespaces();
                         var wordLength = tokenText.AsSpan().FirstWord().Length;
+
+                        if (wordLength is 0)
+                        {
+                            // we might have a <para> tag, so search within that
+                            if (source.Count > 1 && source[1] is XmlElementSyntax para && para.IsPara())
+                            {
+                                return GetFirstTextIssueLocation(para.Content);
+                            }
+                        }
+
+                        var leadingWhitespaces = tokenText.CountLeadingWhitespaces();
 
                         var location = leadingWhitespaces < tokenText.Length // check for spaces
                                        ? token.GetLocationWithOffset(leadingWhitespaces, leadingWhitespaces + wordLength)
