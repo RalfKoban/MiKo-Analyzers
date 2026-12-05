@@ -2074,17 +2074,16 @@ namespace MiKoSolutions.Analyzers
         internal static XmlTextSyntax WithoutStartText(this XmlTextSyntax value, IEnumerable<string> startTexts)
         {
             var tokens = value.TextTokens;
+            var tokensCount = tokens.Count;
 
-            if (tokens.Count is 0)
+            if (tokensCount is 0)
             {
                 return value;
             }
 
-            var textTokens = tokens.ToList();
-
-            for (int i = 0, count = textTokens.Count; i < count; i++)
+            for (int i = 0, count = tokensCount; i < count; i++)
             {
-                var token = textTokens[i];
+                var token = tokens[i];
 
                 // ignore trivia such as " /// "
                 if (token.IsKind(SyntaxKind.XmlTextLiteralNewLineToken))
@@ -2104,6 +2103,8 @@ namespace MiKoSolutions.Analyzers
                     if (originalText.StartsWith(startText))
                     {
                         var modifiedText = originalText.Slice(startText.Length);
+
+                        var textTokens = tokens.ToList();
 
                         textTokens[i] = token.WithText(modifiedText);
 

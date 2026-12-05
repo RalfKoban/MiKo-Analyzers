@@ -87,7 +87,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
 
             // happens if we start e.g. with a <see link
-            return CommentWithContent(comment, originalContent.Insert(0, XmlText(startingPhrase).WithLeadingXmlComment()));
+            return CommentWithContent(comment, originalContent.Insert(0, startingPhrase.AsXmlText().WithLeadingXmlComment()));
         }
 
         private static XmlTextSyntax NewXmlComment(XmlTextSyntax text, string startingPhrase)

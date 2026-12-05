@@ -115,7 +115,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             foreach (var listItem in listItems)
             {
-                var comment = XmlText(listItem.ValueText.AsSpan().WithoutFirstWord().Trim().ToString());
+                var comment = listItem.ValueText.AsSpan().WithoutFirstWord().Trim().ToString().AsXmlText();
                 var description = XmlElement(Constants.XmlTag.Description, comment);
                 var item = XmlElement(Constants.XmlTag.Item, description);
 

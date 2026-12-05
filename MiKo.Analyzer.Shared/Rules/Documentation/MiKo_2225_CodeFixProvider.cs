@@ -30,7 +30,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             {
                 var code = text.GetTextTrimmed();
 
-                return element.WithContent(XmlText(code));
+                return element.WithContent(code.AsXmlText());
             }
 
             return null;

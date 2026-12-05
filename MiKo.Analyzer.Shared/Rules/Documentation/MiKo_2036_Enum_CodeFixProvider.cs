@@ -32,9 +32,9 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                 return new XmlNodeSyntax[]
                            {
-                               XmlText(Constants.Comments.DefaultStartingPhrase),
+                               Constants.Comments.DefaultStartingPhrase.AsXmlText(),
                                SeeCref(returnType, defaultValue.Name),
-                               XmlText("."),
+                               ".".AsXmlText(),
                            };
             }
 

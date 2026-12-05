@@ -32,7 +32,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     return CommentStartingWith(preparedComment, phrase + Constants.TODO + ".");
 
                 case 1 when contents[0].IsWhiteSpaceOnlyText():
-                    return comment.ReplaceNode(contents[0], XmlText(phrase + Constants.TODO + ".").WithLeadingXmlComment().WithTrailingXmlComment());
+                    return comment.ReplaceNode(contents[0], (phrase + Constants.TODO + ".").AsXmlText().WithLeadingXmlComment().WithTrailingXmlComment());
 
                 default:
                 {

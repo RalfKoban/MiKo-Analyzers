@@ -182,9 +182,9 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 var parameter = parameters[i];
 
                 yield return ParamRef(parameter).WithLeadingXmlComment();
-                yield return XmlText(" is ");
+                yield return " is ".AsXmlText();
                 yield return SeeLangword_Null();
-                yield return XmlText(".").WithTrailingXmlComment();
+                yield return ".".AsXmlText().WithTrailingXmlComment();
 
                 if (i < parametersLength - 1)
                 {
@@ -207,7 +207,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 }
                 else
                 {
-                    yield return XmlText(part);
+                    yield return part.AsXmlText();
                 }
             }
         }

@@ -2,6 +2,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -67,6 +68,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The argument list containing the specified arguments.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static ArgumentListSyntax ArgumentList(params ArgumentSyntax[] arguments) => SyntaxFactory.ArgumentList(arguments.ToSeparatedSyntaxList());
 
         /// <summary>
@@ -81,6 +83,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the method call.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name)
         {
             // that's for the method call
@@ -104,6 +107,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the method call with the specified argument.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name, ArgumentSyntax argument)
         {
             // that's for the method call
@@ -127,6 +131,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the method call with the specified arguments.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name, ArgumentSyntax[] arguments)
         {
             // that's for the method call
@@ -150,6 +155,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the generic method call.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name, TypeSyntax item)
         {
             // that's for the method call
@@ -173,6 +179,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the generic method call.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name, TypeSyntax[] items)
         {
             // that's for the method call
@@ -193,6 +200,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the method call with the specified arguments.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax member, params ArgumentSyntax[] arguments)
         {
             // that's for the argument
@@ -217,6 +225,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the generic method call.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(string typeName, string methodName, params TypeSyntax[] items)
         {
             // that's for the method call
@@ -277,6 +286,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the chained method call with the specified arguments.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name1, string name2, params ArgumentSyntax[] arguments)
         {
             // that's for the method call
@@ -303,6 +313,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The invocation expression representing the chained generic method call.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static InvocationExpressionSyntax Invocation(ExpressionSyntax expression, string name1, string name2, params TypeSyntax[] items)
         {
             // that's for the method call
@@ -320,6 +331,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the negated pattern.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsNotPattern(IsPatternExpressionSyntax syntax) => IsNotPattern(syntax.Expression, syntax.Pattern);
 
         /// <summary>
@@ -334,6 +346,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the negated pattern test.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsNotPattern(ExpressionSyntax operand, PatternSyntax pattern) => IsPattern(operand, SyntaxFactory.UnaryPattern(pattern));
 
         /// <summary>
@@ -348,6 +361,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the pattern test.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsPattern(ExpressionSyntax operand, PatternSyntax pattern) => SyntaxFactory.IsPatternExpression(operand, pattern);
 
         /// <summary>
@@ -362,6 +376,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the constant pattern test.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsPattern(ExpressionSyntax operand, ExpressionSyntax expression) => IsPattern(operand, SyntaxFactory.ConstantPattern(expression));
 
         /// <summary>
@@ -373,6 +388,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the test for <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsFalsePattern(ExpressionSyntax operand) => IsPattern(operand, FalseLiteral());
 
         /// <summary>
@@ -384,6 +400,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the test for <see langword="true"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsTruePattern(ExpressionSyntax operand) => IsPattern(operand, TrueLiteral());
 
         /// <summary>
@@ -395,6 +412,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The is-pattern expression representing the test for <see langword="null"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IsPatternExpressionSyntax IsNullPattern(ExpressionSyntax operand) => IsPattern(operand, NullLiteral());
 
         /// <summary>
@@ -406,6 +424,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The literal expression of the specified kind.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static LiteralExpressionSyntax Literal(in SyntaxKind expressionKind) => SyntaxFactory.LiteralExpression(expressionKind);
 
         /// <summary>
@@ -414,6 +433,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The literal expression representing <see langword="null"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static LiteralExpressionSyntax NullLiteral() => Literal(SyntaxKind.NullLiteralExpression);
 
         /// <summary>
@@ -422,6 +442,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The literal expression representing <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static LiteralExpressionSyntax FalseLiteral() => Literal(SyntaxKind.FalseLiteralExpression);
 
         /// <summary>
@@ -430,6 +451,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The literal expression representing <see langword="true"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static LiteralExpressionSyntax TrueLiteral() => Literal(SyntaxKind.TrueLiteralExpression);
 
         /// <summary>
@@ -441,6 +463,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The predefined type syntax for the specified kind.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static PredefinedTypeSyntax PredefinedType(in SyntaxKind kind) => SyntaxFactory.PredefinedType(kind.AsToken());
 
         /// <summary>
@@ -455,6 +478,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The conditional access expression representing the member access.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static ConditionalAccessExpressionSyntax ConditionalAccess(ExpressionSyntax expression, string name) => ConditionalAccess(expression, IdentifierName(name));
 
         /// <summary>
@@ -469,6 +493,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The conditional access expression representing the member access.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static ConditionalAccessExpressionSyntax ConditionalAccess(ExpressionSyntax expression, SimpleNameSyntax binding)
         {
             return SyntaxFactory.ConditionalAccessExpression(expression, MemberBinding(binding));
@@ -483,6 +508,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The member binding expression representing the binding.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static MemberBindingExpressionSyntax MemberBinding(SimpleNameSyntax name) => SyntaxFactory.MemberBindingExpression(name);
 
         /// <summary>
@@ -494,6 +520,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The member binding expression representing the binding.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static MemberBindingExpressionSyntax MemberBinding(string name) => MemberBinding(IdentifierName(name));
 
         /// <summary>
@@ -508,6 +535,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The member access expression representing the member access.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static MemberAccessExpressionSyntax Member(ExpressionSyntax expression, SimpleNameSyntax name)
         {
             return SyntaxFactory.MemberAccessExpression(SyntaxKind.SimpleMemberAccessExpression, expression, name);
@@ -525,6 +553,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The member access expression representing the member access.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static MemberAccessExpressionSyntax Member(ExpressionSyntax syntax, string name) => Member(syntax, IdentifierName(name));
 
         /// <summary>
@@ -588,6 +617,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The member access expression representing the generic method access.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static MemberAccessExpressionSyntax Member(string typeName, string methodName, params TypeSyntax[] items)
         {
             var type = IdentifierName(typeName);
@@ -605,6 +635,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The identifier name syntax representing the specified name.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IdentifierNameSyntax IdentifierName(string name) => SyntaxFactory.IdentifierName(name);
 
         /// <summary>
@@ -616,6 +647,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The identifier name syntax representing the specified token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static IdentifierNameSyntax IdentifierName(in SyntaxToken token) => SyntaxFactory.IdentifierName(token);
 
         /// <summary>
@@ -630,6 +662,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The generic name syntax with the specified type arguments.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static GenericNameSyntax GenericName(string name, TypeSyntax[] items) => SyntaxFactory.GenericName(name).AddTypeArgumentListArguments(items);
 
         /// <summary>
@@ -644,6 +677,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The generic name syntax with the specified type argument list.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static GenericNameSyntax GenericName(string name, TypeArgumentListSyntax types) => SyntaxFactory.GenericName(name).WithTypeArgumentList(types);
 
         /// <summary>
@@ -738,6 +772,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The statement with adjusted leading spaces.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static StatementSyntax GetUpdatedStatement(StatementSyntax statement, in int spaces) => GetSyntaxWithLeadingSpaces(statement, spaces);
 
         /// <summary>
@@ -794,6 +829,7 @@ namespace MiKoSolutions.Analyzers.Rules
         /// <returns>
         /// The statement with the given expression.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static ExpressionStatementSyntax Statement(ExpressionSyntax expression) => SyntaxFactory.ExpressionStatement(expression);
 
 //// ncrunch: rdi off

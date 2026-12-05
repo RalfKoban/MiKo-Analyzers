@@ -339,6 +339,23 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Converts a <see cref="string"/> to an <see cref="AttributeSyntax"/> within an <see cref="AttributeListSyntax"/> node.
+        /// </summary>
+        /// <param name="value">
+        /// The <see cref="string"/> to convert.
+        /// </param>
+        /// <returns>
+        /// An <see cref="AttributeListSyntax"/> that contains the <see cref="AttributeSyntax"/> node representing the <see cref="string"/>.
+        /// </returns>
+        public static AttributeListSyntax AsAttributeListSyntax(this string value)
+        {
+            var attribute = SyntaxFactory.Attribute(value.AsNameSyntax());
+            var attributeList = SyntaxFactory.AttributeList(attribute.ToSeparatedSyntaxList());
+
+            return attributeList;
+        }
+
+        /// <summary>
         /// Creates a cached <see cref="StringBuilder"/> initialized with the specified <see cref="string"/>.
         /// </summary>
         /// <param name="value">
@@ -374,6 +391,18 @@ namespace MiKoSolutions.Analyzers
         public static InterpolatedStringTextSyntax AsInterpolatedString(this string value) => SyntaxFactory.InterpolatedStringText(value.AsToken(SyntaxKind.InterpolatedStringTextToken));
 
         /// <summary>
+        /// Converts a <see cref="string"/> to a <see cref="NameSyntax"/> node.
+        /// </summary>
+        /// <param name="value">
+        /// The <see cref="string"/> to convert.
+        /// </param>
+        /// <returns>
+        /// A <see cref="NameSyntax"/> node representing the <see cref="string"/>.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static NameSyntax AsNameSyntax(this string value) => SyntaxFactory.ParseName(value);
+
+        /// <summary>
         /// Converts the <see cref="string"/> to a <see cref="SyntaxToken"/> with the specified kind.
         /// </summary>
         /// <param name="source">
@@ -398,13 +427,13 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
-        /// Converts a <see cref="string"/> to a type syntax node.
+        /// Converts a <see cref="string"/> to a <see cref="TypeSyntax"/> node.
         /// </summary>
         /// <param name="value">
         /// The <see cref="string"/> to convert.
         /// </param>
         /// <returns>
-        /// A type syntax node representing the <see cref="string"/>.
+        /// A <see cref="TypeSyntax"/> node representing the <see cref="string"/>.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static TypeSyntax AsTypeSyntax(this string value) => SyntaxFactory.ParseTypeName(value);

@@ -31,16 +31,16 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             if (element.StartTag.IsOnSameLineAs(element.EndTag))
             {
-                startText = XmlText(Constants.SingleSpace + Constants.Comments.DefaultStartingPhrase);
+                startText = (Constants.SingleSpace + Constants.Comments.DefaultStartingPhrase).AsXmlText();
 
                 // no trailing '///' to add because the text is located on the same line
-                endText = XmlText(".");
+                endText = ".".AsXmlText();
             }
             else
             {
-                startText = XmlText(Constants.Comments.DefaultStartingPhrase);
+                startText = Constants.Comments.DefaultStartingPhrase.AsXmlText();
 
-                endText = XmlText(".").WithTrailingXmlComment();
+                endText = ".".AsXmlText().WithTrailingXmlComment();
             }
 
             var reference = GetDefaultValueReference(issue);
@@ -75,7 +75,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 return C(defaultCodeValue);
             }
 
-            return XmlText(Constants.TODO);
+            return Constants.TODO.AsXmlText();
         }
     }
 }

@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Documentation
@@ -36,13 +35,13 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var variable = fieldDeclaration.Declaration.Variables.First();
             var name = variable.Identifier.ValueText.WithoutSuffix(Constants.DependencyProperty.FieldSuffix);
 
-            var type = SyntaxFactory.ParseName(name);
+            var type = name.AsNameSyntax();
 
             var summary = Comment(XmlElement(Constants.XmlTag.Summary), SummaryText[0], SeeCref(type), SummaryText[1]);
 
             if (fieldDeclaration.IsReadOnly())
             {
-                var content = summary.Content.Add(XmlText(Constants.Comments.FieldIsReadOnly).WithLeadingXmlComment());
+                var content = summary.Content.Add(Constants.Comments.FieldIsReadOnly.AsXmlText().WithLeadingXmlComment());
 
                 summary = summary.WithContent(content);
             }

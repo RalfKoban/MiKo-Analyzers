@@ -22,9 +22,9 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static XmlNodeSyntax[] GetDefaultComment() => new XmlNodeSyntax[]
                                                                   {
-                                                                      XmlText(Constants.Comments.DefaultStartingPhrase),
+                                                                      Constants.Comments.DefaultStartingPhrase.AsXmlText(),
                                                                       SeeLangword_True(),
-                                                                      XmlText("."),
+                                                                      ".".AsXmlText(),
                                                                   };
     }
 }

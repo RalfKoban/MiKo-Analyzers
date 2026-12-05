@@ -26,7 +26,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static XmlNodeSyntax[] GetDefaultComment()
         {
-            return new XmlNodeSyntax[] { XmlText(Constants.Comments.NoDefaultPhrase) };
+            return new XmlNodeSyntax[] { Constants.Comments.NoDefaultPhrase.AsXmlText() };
         }
     }
 }

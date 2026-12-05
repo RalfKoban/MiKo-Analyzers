@@ -150,7 +150,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     }
                     else
                     {
-                        result.Add(XmlText(part));
+                        result.Add(part.AsXmlText());
                     }
                 }
             }

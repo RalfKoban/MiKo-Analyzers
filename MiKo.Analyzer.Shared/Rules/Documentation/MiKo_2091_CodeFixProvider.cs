@@ -40,9 +40,9 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             var returns = SyntaxFactory.XmlReturnsElement(
                                                       SeeLangword_True().WithLeadingXmlComment(),
-                                                      XmlText(" if both instances are considered not equal; otherwise, "),
+                                                      " if both instances are considered not equal; otherwise, ".AsXmlText(),
                                                       SeeLangword_False(),
-                                                      XmlText(".").WithTrailingXmlComment())
+                                                      ".".AsXmlText().WithTrailingXmlComment())
                                        .WithEndOfLine();
 
             return SyntaxFactory.DocumentationComment(summary, param1, param2, returns);

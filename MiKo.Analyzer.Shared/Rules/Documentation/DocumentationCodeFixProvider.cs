@@ -227,7 +227,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         /// <returns>
         /// The XML code element containing the specified text.
         /// </returns>
-        protected static XmlElementSyntax C(string text) => SyntaxFactory.XmlElement(Constants.XmlTag.C, XmlText(text).ToSyntaxList<XmlNodeSyntax>());
+        protected static XmlElementSyntax C(string text) => SyntaxFactory.XmlElement(Constants.XmlTag.C, text.AsXmlText().ToSyntaxList<XmlNodeSyntax>());
 
         /// <summary>
         /// Creates an XML comment element with the specified content and proper XML comment formatting.
@@ -339,7 +339,10 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         /// <returns>
         /// The XML comment element with the specified text.
         /// </returns>
-        protected static XmlElementSyntax Comment(XmlElementSyntax comment, string text, string additionalComment = null) => Comment(comment, additionalComment is null ? XmlText(text) : XmlText(text + additionalComment));
+        protected static XmlElementSyntax Comment(XmlElementSyntax comment, string text, string additionalComment = null)
+        {
+            return Comment(comment, additionalComment is null ? text.AsXmlText() : (text + additionalComment).AsXmlText());
+        }
 
         /// <summary>
         /// Creates an XML comment element with text replacements based on the specified lookup terms and replacement map.
@@ -584,7 +587,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                               params XmlNodeSyntax[] commentEndNodes)
         {
             // TODO RKN: Check array creation to see if it can be optimized
-            var start = new[] { XmlText(commentStart), link };
+            var start = new[] { commentStart.AsXmlText(), link };
             var end = CommentEnd(commentEnd, commentEndNodes);
 
             return Comment(comment, start.Concat(end));
@@ -627,7 +630,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                               params XmlNodeSyntax[] commentEndNodes)
         {
             // TODO RKN: Check array creation to see if it can be optimized
-            return Comment(comment, commentStart, link1, new[] { XmlText(commentMiddle) }, link2, commentEnd, commentEndNodes);
+            return Comment(comment, commentStart, link1, new[] { commentMiddle.AsXmlText() }, link2, commentEnd, commentEndNodes);
         }
 
         /// <summary>
@@ -667,7 +670,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                               params XmlNodeSyntax[] commentEndNodes)
         {
             // TODO RKN: Check array creation to see if it can be optimized
-            var start = new[] { XmlText(commentStart), link1 };
+            var start = new[] { commentStart.AsXmlText(), link1 };
             var middle = new[] { link2 };
             var end = CommentEnd(commentEnd, commentEndNodes);
 
@@ -696,7 +699,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 case null:
                 {
                     // we have an empty comment
-                    return comment.AddContent(XmlText(ending));
+                    return comment.AddContent(ending.AsXmlText());
                 }
 
                 case XmlTextSyntax t:
@@ -724,7 +727,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 default:
                 {
                     // we have a <see cref/> or something at the end
-                    return comment.InsertNodeAfter(lastNode, XmlText(ending));
+                    return comment.InsertNodeAfter(lastNode, ending.AsXmlText());
                 }
             }
         }
@@ -756,7 +759,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 case null:
                 {
                     // we have an empty comment
-                    return comment.AddContent(XmlText(commentStart), seeCref, XmlText(commentContinue));
+                    return comment.AddContent(commentStart.AsXmlText(), seeCref, commentContinue.AsXmlText());
                 }
 
                 case XmlTextSyntax t:
@@ -776,15 +779,15 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                         text = lastToken.ValueText.AsSpan().TrimEnd().TrimEnd('.').ConcatenatedWith(commentStart);
                     }
 
-                    return comment.ReplaceNode(t, XmlText(text))
-                                  .AddContent(seeCref, XmlText(commentContinue))
+                    return comment.ReplaceNode(t, text.AsXmlText())
+                                  .AddContent(seeCref, commentContinue.AsXmlText())
                                   .WithTagsOnSeparateLines();
                 }
 
                 default:
                 {
                     // we have a <see cref/> or something at the end
-                    return comment.InsertNodeAfter(lastNode, XmlText(commentContinue));
+                    return comment.InsertNodeAfter(lastNode, commentContinue.AsXmlText());
                 }
             }
         }
@@ -838,7 +841,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             if (index < 0)
             {
-                return content.Add(XmlText(phrase));
+                return content.Add(phrase.AsXmlText());
             }
 
             if (content[index] is XmlTextSyntax text)
@@ -856,7 +859,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 return updatedContent.Insert(index, newText);
             }
 
-            return content.Insert(index, XmlText(phrase));
+            return content.Insert(index, phrase.AsXmlText());
         }
 
         /// <summary>
@@ -890,7 +893,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 return comment;
             }
 
-            var startText = XmlText(commentStart);
+            var startText = commentStart.AsXmlText();
 
             XmlTextSyntax continueText;
             var syntax = content[index];
@@ -924,7 +927,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 }
 
                 index = Math.Max(0, index - 1);
-                continueText = XmlText(commentContinue);
+                continueText = commentContinue.AsXmlText();
             }
 
             var newContent = content.InsertRange(index, new XmlNodeSyntax[] { startText, seeCref, continueText });
@@ -1174,7 +1177,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         /// The XML para element with the specified text.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected static XmlElementSyntax Para(string text) => SyntaxFactory.XmlParaElement(XmlText(text));
+        protected static XmlElementSyntax Para(string text) => SyntaxFactory.XmlParaElement(text.AsXmlText());
 
         /// <summary>
         /// Creates an XML para element with the specified content nodes.
@@ -1389,7 +1392,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         /// The XML see element with the member reference.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected static XmlEmptyElementSyntax SeeCref(TypeSyntax type, string member) => SeeCref(type, SyntaxFactory.ParseName(member));
+        protected static XmlEmptyElementSyntax SeeCref(TypeSyntax type, string member) => SeeCref(type, member.AsNameSyntax());
 
         /// <summary>
         /// Creates an XML see element with a reference to a member of the specified type.
@@ -1689,17 +1692,13 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected static XmlTextSyntax TrailingNewLineXmlText() => XmlText().WithTrailingXmlComment();
 
         /// <summary>
-        /// Creates an XML text with the specified text.
+        /// Creates an empty XML text.
         /// </summary>
-        /// <param name="text">
-        /// The text value.
-        /// The default is the <see cref="string.Empty"/> string ("").
-        /// </param>
         /// <returns>
-        /// The XML text.
+        /// The empty XML text.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected static XmlTextSyntax XmlText(string text = "") => SyntaxFactory.XmlText(text);
+        protected static XmlTextSyntax XmlText() => string.Empty.AsXmlText();
 
         /// <summary>
         /// Creates an XML text with the specified syntax token list.
@@ -1710,6 +1709,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         /// <returns>
         /// The XML text with the specified tokens, or an empty XML text if the token list is empty.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected static XmlTextSyntax XmlText(in SyntaxTokenList textTokens)
         {
             if (textTokens.Count is 0)
@@ -1779,7 +1779,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
             else
             {
-                textCommentEnd = XmlText(commentEnd);
+                textCommentEnd = commentEnd.AsXmlText();
             }
 
             // if there are more than 1 item contained, also remove the new line and /// from the last item

@@ -289,7 +289,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             if (comment.Content.Count is 0)
             {
                 // we have no comment, hence we add a "TODO" into the resulting comment
-                return new[] { XmlText(startingPhrase + Constants.TODO + endingPhrase) };
+                return new[] { (startingPhrase + Constants.TODO + endingPhrase).AsXmlText() };
             }
 
             // clean up comment and remove boolean <see langword="..."/> and <c>...</c>
@@ -302,7 +302,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             if (nodes.Count is 0)
             {
                 // we have no comment, hence we add a "TODO" into the resulting comment
-                return new[] { XmlText(startingPhrase + Constants.TODO + endingPhrase) };
+                return new[] { (startingPhrase + Constants.TODO + endingPhrase).AsXmlText() };
             }
 
             nodes = nodes.WithStartText(startingPhrase) // keep starting text and ensure that first character of original text is now lower-case
@@ -326,7 +326,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                         : nodes.Replace(last, replacement);
             }
 
-            return nodes.Add(XmlText(endingPhrase));
+            return nodes.Add(endingPhrase.AsXmlText());
         }
     }
 }

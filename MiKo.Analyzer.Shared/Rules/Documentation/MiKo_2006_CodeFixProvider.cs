@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Documentation
@@ -36,7 +35,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var fieldName = fieldDeclaration.Declaration.Variables[0].Identifier.ValueText;
             var name = fieldName.WithoutSuffix(Constants.RoutedEventFieldSuffix);
 
-            var type = SyntaxFactory.ParseName(name);
+            var type = name.AsNameSyntax();
 
             var readOnlyMarker = string.Empty;
 

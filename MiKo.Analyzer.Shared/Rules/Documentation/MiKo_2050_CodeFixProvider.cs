@@ -166,20 +166,20 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             var parts = Constants.Comments.ExceptionCtorExceptionParamPhraseTemplate.FormatWith("|", "|", "|", "|").Split('|');
 
-            var catchBlock = XmlElement("b", XmlText("catch"));
+            var catchBlock = XmlElement("b", "catch".AsXmlText());
             var paramRef = SyntaxFactory.XmlParamRefElement(parameterName);
 
             return Comment(
                        SyntaxFactory.XmlParamElement(parameterName),
-                       XmlText(parts[0]),
+                       parts[0].AsXmlText(),
                        Para().WithLeadingXmlComment().WithTrailingXmlComment(),
-                       XmlText(parts[1]),
+                       parts[1].AsXmlText(),
                        paramRef,
-                       XmlText(parts[2]),
+                       parts[2].AsXmlText(),
                        SeeLangword_Null(),
-                       XmlText(parts[3]),
+                       parts[3].AsXmlText(),
                        catchBlock,
-                       XmlText(parts[4]));
+                       parts[4].AsXmlText());
         }
 
         private static XmlElementSyntax MessageParameterComment(ParameterSyntax messageParameter) => ParameterComment(messageParameter, Constants.Comments.ExceptionCtorMessageParamPhrase);

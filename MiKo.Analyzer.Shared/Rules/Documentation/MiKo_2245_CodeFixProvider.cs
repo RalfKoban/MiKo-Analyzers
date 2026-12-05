@@ -77,7 +77,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                 if (numbers.Length is 0)
                 {
-                    result.Add(XmlText(text.ToString()));
+                    result.Add(text.ToString().AsXmlText());
 
                     // we do not need to inspect further as there is no number
                     continue;
@@ -93,7 +93,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     }
                     else
                     {
-                        result.Add(XmlText(part));
+                        result.Add(part.AsXmlText());
                     }
                 }
             }

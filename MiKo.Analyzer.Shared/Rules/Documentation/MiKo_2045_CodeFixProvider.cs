@@ -20,7 +20,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             return Task.FromResult(updatedSyntax);
         }
 
-        private static XmlTextSyntax GetUpdatedSyntax(SyntaxNode syntax) => XmlText(GetParameter(syntax));
+        private static XmlTextSyntax GetUpdatedSyntax(SyntaxNode syntax) => GetParameter(syntax).AsXmlText();
 
         private static string GetParameter(SyntaxNode original)
         {
