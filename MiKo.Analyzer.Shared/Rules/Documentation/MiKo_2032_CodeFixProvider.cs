@@ -132,6 +132,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                         new Pair(" if when ", " if "),
                                                         new Pair(" orif ", " or if "),
                                                         new Pair(" the value is .", ";"),
+                                                        new Pair("; otherwise, .", "."),
 
                                                         // TODO RKN: special handling, needs rework (replace "button" with other texts, just keep the pattern)
                                                         new Pair(" if the button is enabled, if the button is disabled", " if the button is enabled"),
@@ -307,50 +308,22 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             nodes = nodes.WithStartText(startingPhrase) // keep starting text and ensure that first character of original text is now lower-case
                          .ReplaceText(CleanupMap);
 
-            // clean up comment and remove last node if it is ending with a dot
-            if (nodes.LastOrDefault() is XmlTextSyntax sentenceEnding)
-            {
-                var ending = sentenceEnding.WithoutTrailingCharacters(Constants.TrailingSentenceMarkers)
-                                           .WithoutTrailing(" otherwise");
-
-                if (ending.IsWhiteSpaceOnlyText())
-                {
-                    nodes = nodes.Remove(sentenceEnding);
-                }
-            }
+            // now keep only the first sentence to do the replacements on
+            var sentence = SplitCommentAfterFirstSentence(adjustedComment.WithContent(nodes), out _);
+            nodes = sentence.Content;
 
             // clean up comment and remove middle parts before the <see langword=""false""/>
             if (nodes.LastOrDefault() is XmlTextSyntax last)
             {
-                var replacement = last.WithoutTrailingXmlComment()
-                                      .WithoutTrailingCharacters(Constants.TrailingSentenceMarkers)
+                var replacement = last.WithoutTrailingCharacters(Constants.TrailingSentenceMarkers)
+                                      .WithoutTrailing(" otherwise")
                                       .WithoutTrailingXmlComment()
                                       .WithoutTrailing(SimpleTrailingPhrases)
                                       .WithoutTrailingCharacters(Constants.TrailingSentenceMarkers);
 
-                if (replacement.IsWhiteSpaceOnlyText())
-                {
-                    nodes = nodes.Remove(last);
-
-                    // clean up comment and remove left-over trailing sentence marker on the middle string
-                    if (nodes.LastOrDefault() is XmlTextSyntax newLast)
-                    {
-                        nodes = nodes.Replace(newLast, newLast.WithoutTrailingCharacters(Constants.TrailingSentenceMarkers));
-                    }
-                }
-                else
-                {
-                    var textWithoutTrailingXml = replacement.WithoutTrailingXmlComment().ToString();
-                    var untouchedText = replacement.ToString();
-
-                    if (textWithoutTrailingXml.Length != untouchedText.Length)
-                    {
-                        // seems like there was an '///' at the very end of the text, so move trailing text on same line
-                        return nodes.Replace(last, XmlText(textWithoutTrailingXml + endingPhrase));
-                    }
-
-                    nodes = nodes.Replace(last, replacement);
-                }
+                nodes = replacement.IsWhiteSpaceOnlyText()
+                        ? nodes.Remove(last)
+                        : nodes.Replace(last, replacement);
             }
 
             return nodes.Add(XmlText(endingPhrase));

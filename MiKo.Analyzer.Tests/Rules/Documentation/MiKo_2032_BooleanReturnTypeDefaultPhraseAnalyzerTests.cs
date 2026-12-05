@@ -491,19 +491,19 @@ public class TestMe
             VerifyCSharpFix(originalCode, fixedCode);
         }
 
-        [TestCase(@"<see langword=""false""/> in any other case.")]
-        [TestCase(@"<see langword=""false""/> in any other cases.")]
-        [TestCase(@"<see langword=""false""/> in any of the other cases.")]
-        [TestCase(@"<see langword=""false""/> in all other case.")]
-        [TestCase(@"<see langword=""false""/> in all other cases.")]
-        [TestCase(@"<see langword=""false""/> in all of the other cases.")]
-        [TestCase(@"<see langword=""false""/> in each other case.")]
-        [TestCase(@"<see langword=""false""/> in each other cases.")]
-        [TestCase(@"<see langword=""false""/> in each of the other cases.")]
-        [TestCase(@"<see langword=""false""/> in the other cases.")]
-        [TestCase(@"<see langword=""false""/> in the other case.")]
-        [TestCase(@"<see langword=""false""/> in other cases.")]
-        [TestCase(@"<see langword=""false""/> in other case.")]
+        [TestCase("""<see langword="false"/> in any other case.""")]
+        [TestCase("""<see langword="false"/> in any other cases.""")]
+        [TestCase("""<see langword="false"/> in any of the other cases.""")]
+        [TestCase("""<see langword="false"/> in all other case.""")]
+        [TestCase("""<see langword="false"/> in all other cases.""")]
+        [TestCase("""<see langword="false"/> in all of the other cases.""")]
+        [TestCase("""<see langword="false"/> in each other case.""")]
+        [TestCase("""<see langword="false"/> in each other cases.""")]
+        [TestCase("""<see langword="false"/> in each of the other cases.""")]
+        [TestCase("""<see langword="false"/> in the other cases.""")]
+        [TestCase("""<see langword="false"/> in the other case.""")]
+        [TestCase("""<see langword="false"/> in other cases.""")]
+        [TestCase("""<see langword="false"/> in other case.""")]
         [TestCase("false in any other case.")]
         [TestCase("false in any other cases.")]
         [TestCase("false in any of the other cases.")]
@@ -551,32 +551,36 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_for_Boolean_method_with_multiline_comment_split_at_comma()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>True if <paramref name=""o""/> contains something different than <paramref name=""o""/>,
-    /// false otherwise.</returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>True if <paramref name="o"/> contains something different than <paramref name="o"/>,
+                                            /// false otherwise.</returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if <paramref name=""o""/> contains something different than <paramref name=""o""/>; otherwise, <see langword=""false""/>.
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if <paramref name="o"/> contains something different than <paramref name="o"/>; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -584,33 +588,37 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_for_Boolean_method_with_multiline_comment_starting_with_Will_return()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>will return <see langword=""true""/> if subset is found in <paramref name=""superset""/> or if subset
-    /// is empty; <see langword=""false""/> otherwise. </returns>
-    public bool DoSomething(object superset) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>will return <see langword="true"/> if subset is found in <paramref name="superset"/> or if subset
+                                            /// is empty; <see langword="false"/> otherwise. </returns>
+                                            public bool DoSomething(object superset) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if subset is found in <paramref name=""superset""/> or if subset
-    /// is empty; otherwise, <see langword=""false""/>.
-    /// </returns>
-    public bool DoSomething(object superset) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if subset is found in <paramref name="superset"/> or if subset
+                                         /// is empty; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object superset) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -618,39 +626,43 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_for_Boolean_method_with_multiline_comment_having_listed_conditions()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// If the specified window true
-    /// XXX,
-    /// YYY,
-    /// ZZZ.
-    /// </returns>
-    public bool DoSomething(object superset) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// If the specified window true
+                                            /// XXX,
+                                            /// YYY,
+                                            /// ZZZ.
+                                            /// </returns>
+                                            public bool DoSomething(object superset) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if the specified window 
-    /// XXX,
-    /// YYY,
-    /// ZZZ; otherwise, <see langword=""false""/>.
-    /// </returns>
-    public bool DoSomething(object superset) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if the specified window 
+                                         /// XXX,
+                                         /// YYY,
+                                         /// ZZZ; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object superset) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -658,31 +670,35 @@ public class TestMe
         [Test]
         public void Code_gets_fixed_for_Boolean_method_with_multiple_references()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns><see langword=""true""/> if the content of <paramref name=""o""/> matches <paramref name=""o""/>; <see langword=""false""/> otherwise.</returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns><see langword="true"/> if the content of <paramref name="o"/> matches <paramref name="o"/>; <see langword="false"/> otherwise.</returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if the content of <paramref name=""o""/> matches <paramref name=""o""/>; otherwise, <see langword=""false""/>.
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if the content of <paramref name="o"/> matches <paramref name="o"/>; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -693,19 +709,19 @@ public class TestMe
         [TestCase("A task representing the operation. The Result indicates whether something.")]
         [TestCase("An task that represents the asynchronous operation. The Result indicates whether something.")]
         [TestCase("An task that represents the operation. The Result indicates whether something.")]
-        [TestCase(@"A task that completes with a result of <see langword=""true""/> if something, <see langword=""false""/> otherwise.")]
-        [TestCase(@"A task that completes with a result of <see langword=""true""/> if something, otherwise, <see langword=""false""/>.")]
-        [TestCase(@"A task that completes with a result of <see langword=""true""/> if something; <see langword=""false""/> otherwise.")]
-        [TestCase(@"A task that completes with a result of <see langword=""true""/> if something; otherwise, <see langword=""false""/>.")]
-        [TestCase(@"A task that has the result <see langword=""true""/> if something, otherwise the task has the result <see langword=""false""/>.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""true""/> if something, <see langword=""false""/> otherwise.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""true""/> if something, otherwise, <see langword=""false""/>.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""true""/> if something; <see langword=""false""/> otherwise.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""true""/> if something; otherwise, <see langword=""false""/>.")]
-        [TestCase(@"Returns a task that completes with a result of <see langword=""true""/> if something, <see langword=""false""/> otherwise.")]
-        [TestCase(@"Returns a task that completes with a result of <see langword=""true""/> if something, returns <see langword=""false""/> otherwise.")]
-        [TestCase(@"Returns a task that will complete with a result of <see langword=""true""/> if something, <see langword=""false""/> otherwise.")]
-        [TestCase(@"Returns a task that will complete with a result of <see langword=""true""/> if something, returns <see langword=""false""/> otherwise.")]
+        [TestCase("""A task that completes with a result of <see langword="true"/> if something, <see langword="false"/> otherwise.""")]
+        [TestCase("""A task that completes with a result of <see langword="true"/> if something, otherwise, <see langword="false"/>.""")]
+        [TestCase("""A task that completes with a result of <see langword="true"/> if something; <see langword="false"/> otherwise.""")]
+        [TestCase("""A task that completes with a result of <see langword="true"/> if something; otherwise, <see langword="false"/>.""")]
+        [TestCase("""A task that has the result <see langword="true"/> if something, otherwise the task has the result <see langword="false"/>.""")]
+        [TestCase("""A task that will complete with a result of <see langword="true"/> if something, <see langword="false"/> otherwise.""")]
+        [TestCase("""A task that will complete with a result of <see langword="true"/> if something, otherwise, <see langword="false"/>.""")]
+        [TestCase("""A task that will complete with a result of <see langword="true"/> if something; <see langword="false"/> otherwise.""")]
+        [TestCase("""A task that will complete with a result of <see langword="true"/> if something; otherwise, <see langword="false"/>.""")]
+        [TestCase("""Returns a task that completes with a result of <see langword="true"/> if something, <see langword="false"/> otherwise.""")]
+        [TestCase("""Returns a task that completes with a result of <see langword="true"/> if something, returns <see langword="false"/> otherwise.""")]
+        [TestCase("""Returns a task that will complete with a result of <see langword="true"/> if something, <see langword="false"/> otherwise.""")]
+        [TestCase("""Returns a task that will complete with a result of <see langword="true"/> if something, returns <see langword="false"/> otherwise.""")]
         public void Code_gets_fixed_for_Boolean_Task_method_with_almost_standard_phrase_(string comment)
         {
             var originalCode = @"
@@ -737,10 +753,10 @@ public class TestMe
             VerifyCSharpFix(originalCode, FixedCode);
         }
 
-        [TestCase(@"<see langword=""false""/> if something; <see langword=""true""/> otherwise.")]
-        [TestCase(@"<see langword=""false""/> if something, <see langword=""true""/> otherwise.")]
-        [TestCase(@"<see langword=""false""/> if something; otherwise <see langword=""true""/>.")]
-        [TestCase(@"<see langword=""false""/> if something, otherwise <see langword=""true""/>.")]
+        [TestCase("""<see langword="false"/> if something; <see langword="true"/> otherwise.""")]
+        [TestCase("""<see langword="false"/> if something, <see langword="true"/> otherwise.""")]
+        [TestCase("""<see langword="false"/> if something; otherwise <see langword="true"/>.""")]
+        [TestCase("""<see langword="false"/> if something, otherwise <see langword="true"/>.""")]
         [TestCase("false if something. Otherwise true.")]
         [TestCase("<b>false</b> if something. Otherwise <b>true</b>.")]
         [TestCase("<c>false</c> if something. Otherwise <c>true</c>.")]
@@ -753,8 +769,8 @@ public class TestMe
         [TestCase("FALSE: if something, otherwise returns TRUE.")]
         [TestCase("Returns False if something, otherwise returns True.")]
         [TestCase("Returns False if something, returns otherwise True.")]
-        [TestCase(@"Returns <see langref=""false""/> if something.")]
-        [TestCase(@"Returns <see langword=""false""/> if something.")]
+        [TestCase("""Returns <see langref="false"/> if something.""")]
+        [TestCase("""Returns <see langword="false"/> if something.""")]
         [TestCase("false: if something, true: otherwise.")]
         public void Code_gets_not_fixed_for_Boolean_method_starting_with_false_(string comment)
         {
@@ -773,12 +789,12 @@ public class TestMe
             VerifyCSharpFix(originalCode, originalCode);
         }
 
-        [TestCase(@"A task that will complete with a result of <see langword=""false""/> if something; otherwise, <see langword=""true""/>.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""false""/> if something, otherwise, <see langword=""true""/>.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""false""/> if something; <see langword=""true""/> otherwise.")]
-        [TestCase(@"A task that will complete with a result of <see langword=""false""/> if something, <see langword=""true""/> otherwise.")]
-        [TestCase(@"Returns a task that will complete with a result of <see langword=""false""/> if something, <see langword=""true""/> otherwise.")]
-        [TestCase(@"Returns a task that will complete with a result of <see langword=""false""/> if something, returns <see langword=""true""/> otherwise.")]
+        [TestCase("""A task that will complete with a result of <see langword="false"/> if something; otherwise, <see langword="true"/>.""")]
+        [TestCase("""A task that will complete with a result of <see langword="false"/> if something, otherwise, <see langword="true"/>.""")]
+        [TestCase("""A task that will complete with a result of <see langword="false"/> if something; <see langword="true"/> otherwise.""")]
+        [TestCase("""A task that will complete with a result of <see langword="false"/> if something, <see langword="true"/> otherwise.""")]
+        [TestCase("""Returns a task that will complete with a result of <see langword="false"/> if something, <see langword="true"/> otherwise.""")]
+        [TestCase("""Returns a task that will complete with a result of <see langword="false"/> if something, returns <see langword="true"/> otherwise.""")]
         public void Code_gets_not_fixed_for_Boolean_Task_method_starting_with_false_(string comment)
         {
             var originalCode = @"
@@ -799,35 +815,39 @@ public class TestMe
         [Test]
         public void Code_fix_keeps_spaces_before_paramref_tag()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if something in the given <paramref name=""o""/>
-    /// is there; <see langword=""false""/> otherwise
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// <see langword="true"/> if something in the given <paramref name="o"/>
+                                            /// is there; <see langword="false"/> otherwise
+                                            /// </returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <see langword=""true""/> if something in the given <paramref name=""o""/>
-    /// is there; otherwise, <see langword=""false""/>.
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if something in the given <paramref name="o"/>
+                                         /// is there; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
@@ -835,39 +855,177 @@ public class TestMe
         [Test]
         public void Code_fix_places_langword_after_starting_para_tag()
         {
-            const string OriginalCode = @"
-using System;
-using System.Threading.Tasks;
+            const string OriginalCode = """
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <para>
-    /// if something is there; <see langword=""false""/> otherwise
-    /// </para>
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        using System;
+                                        using System.Threading.Tasks;
 
-            const string FixedCode = @"
-using System;
-using System.Threading.Tasks;
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// <para>
+                                            /// if something is there; <see langword="false"/> otherwise
+                                            /// </para>
+                                            /// </returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
 
-public class TestMe
-{
-    /// <summary>Does something.</summary>
-    /// <returns>
-    /// <para>
-    /// <see langword=""true""/> if something is there; otherwise, <see langword=""false""/>.
-    /// </para>
-    /// </returns>
-    public bool DoSomething(object o) => throw new NotSupportedException();
-}
-";
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <para>
+                                         /// <see langword="true"/> if something is there; otherwise, <see langword="false"/>.
+                                         /// </para>
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
 
             VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_fix_places_langword_after_starting_para_tag_and_eliminates_double_true_case()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Threading.Tasks;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// <para>
+                                            /// In case the value of 
+                                            /// the <paramref name="o"/> is valid
+                                            /// with the <paramref name="o"/> and its
+                                            /// <paramref name="o"/>, <see langword="true"/>; otherwise
+                                            /// <see langword="false"/>.
+                                            /// </para>
+                                            /// </returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <para>
+                                         /// <see langword="true"/> if the value of 
+                                         /// the <paramref name="o"/> is valid
+                                         /// with the <paramref name="o"/> and its
+                                         /// <paramref name="o"/>; otherwise, <see langword="false"/>.
+                                         /// </para>
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_fix_places_langword_after_starting_para_tag_and_combines_para_tags()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Threading.Tasks;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// <para>
+                                            /// In case the stuff was accepted <see langword="true"/>; 
+                                            /// otherwise <see langword="false"/>.
+                                            /// </para>
+                                            /// <para>
+                                            /// If the stuff is already refused, then <see langword="false"/>.
+                                            /// </para>
+                                            /// </returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Threading.Tasks;
+
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <para>
+                                         /// <see langword="true"/> if the stuff was accepted; otherwise, <see langword="false"/>.
+                                         /// </para>
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_2_lines()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+
+                                        public class TestMe
+                                        {
+                                            /// <summary>Does something.</summary>
+                                            /// <returns>
+                                            /// true if the element is successfully found and removed; otherwise, false. 
+                                            /// This method returns false if key is not found in the <see cref="Dictionary{TKey,TValue}"/>. 
+                                            /// </returns>
+                                            public bool DoSomething(object o) => throw new NotSupportedException();
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     
+                                     public class TestMe
+                                     {
+                                         /// <summary>Does something.</summary>
+                                         /// <returns>
+                                         /// <see langword="true"/> if the element is successfully found and removed; otherwise, <see langword="false"/>.
+                                         /// </returns>
+                                         public bool DoSomething(object o) => throw new NotSupportedException();
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode, allowNewCompilerDiagnostics: true); // CS8019 unused 'using' directive
         }
 
         [Test]
