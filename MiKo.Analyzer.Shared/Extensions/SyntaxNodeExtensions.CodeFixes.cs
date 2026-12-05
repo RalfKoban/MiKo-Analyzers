@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -34,13 +35,13 @@ namespace MiKoSolutions.Analyzers
             if (value.TypeParameterList is TypeParameterListSyntax typeParameters)
             {
                 var arguments = typeParameters.Parameters
-                                              .Select(_ => SyntaxFactory.ParseTypeName(_.GetName()))
+                                              .Select(_ => _.GetName().AsTypeSyntax())
                                               .ToSeparatedSyntaxList();
 
                 return SyntaxFactory.GenericName(SyntaxFactory.Identifier(name), SyntaxFactory.TypeArgumentList(arguments));
             }
 
-            return SyntaxFactory.ParseTypeName(name);
+            return name.AsTypeSyntax();
         }
 
         /// <summary>
@@ -440,6 +441,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A task that completes with a result of <see langword="true"/> if the pattern is nullable, otherwise with a result of <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static Task<bool> IsNullableAsync(this IsPatternExpressionSyntax value, Document document, CancellationToken cancellationToken) => value.Expression.IsNullableAsync(document, cancellationToken);
 
         /// <summary>
@@ -515,6 +517,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the node is a <c>&lt;see cref="..."/&gt;</c> element with the specified cref; otherwise, <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSeeCref(this SyntaxNode value, string type) => value.IsSeeCref(type.AsTypeSyntax());
 
         /// <summary>
@@ -584,7 +587,8 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the node is a <c>&lt;see cref="..."/&gt;</c> element with the specified type and member; otherwise, <see langword="false"/>.
         /// </returns>
-        internal static bool IsSeeCref(this SyntaxNode value, string type, string member) => value.IsSeeCref(type.AsTypeSyntax(), SyntaxFactory.ParseName(member));
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static bool IsSeeCref(this SyntaxNode value, string type, string member) => value.IsSeeCref(type.AsTypeSyntax(), member.AsNameSyntax());
 
         /// <summary>
         /// Determines whether the specified <see cref="SyntaxNode"/> represents a <c>&lt;see cref="..."/&gt;</c> XML element with the given <see cref="TypeSyntax"/> and member name.
@@ -647,6 +651,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the node is a <c>&lt;see cref="Task{TResult}.Result"/&gt;</c> element; otherwise, <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static bool IsSeeCrefTaskResult(this SyntaxNode value) => value.IsSeeCref("Task<TResult>", nameof(Task<object>.Result));
 
         /// <summary>
@@ -696,6 +701,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the accessor declaration syntax with a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static AccessorDeclarationSyntax WithSemicolonToken(this AccessorDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.SemicolonToken.AsToken());
 
         /// <summary>
@@ -707,6 +713,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the method declaration syntax with a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static MethodDeclarationSyntax WithSemicolonToken(this MethodDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.SemicolonToken.AsToken());
 
         /// <summary>
@@ -718,6 +725,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the property declaration syntax with a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static PropertyDeclarationSyntax WithSemicolonToken(this PropertyDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.SemicolonToken.AsToken());
 
         /// <summary>
@@ -729,6 +737,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the accessor declaration syntax without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static AccessorDeclarationSyntax WithoutSemicolonToken(this AccessorDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.None.AsToken());
 
         /// <summary>
@@ -740,6 +749,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the method declaration syntax without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static MethodDeclarationSyntax WithoutSemicolonToken(this MethodDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.None.AsToken());
 
         /// <summary>
@@ -751,6 +761,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the property declaration syntax without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static PropertyDeclarationSyntax WithoutSemicolonToken(this PropertyDeclarationSyntax value) => value.WithSemicolonToken(SyntaxKind.None.AsToken());
 
         /// <summary>
@@ -762,6 +773,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the accessor declaration syntax without an expression body and without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static AccessorDeclarationSyntax WithoutExpressionBody(this AccessorDeclarationSyntax value) => value.WithExpressionBody(null).WithoutSemicolonToken();
 
         /// <summary>
@@ -773,6 +785,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the method declaration syntax without an expression body and without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static MethodDeclarationSyntax WithoutExpressionBody(this MethodDeclarationSyntax value) => value.WithExpressionBody(null).WithoutSemicolonToken();
 
         /// <summary>
@@ -784,6 +797,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A copy of the property declaration syntax without an expression body and without a semicolon token.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static PropertyDeclarationSyntax WithoutExpressionBody(this PropertyDeclarationSyntax value) => value.WithExpressionBody(null).WithoutSemicolonToken();
 
         private static bool IsSameGeneric(TypeSyntax t1, TypeSyntax t2)

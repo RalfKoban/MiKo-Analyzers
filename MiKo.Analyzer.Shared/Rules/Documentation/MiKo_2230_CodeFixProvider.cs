@@ -65,7 +65,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 }
             }
 
-            return SyntaxFactory.List<XmlNodeSyntax>().Add(XmlText(text).WithLeadingXmlComment());
+            return SyntaxFactory.List<XmlNodeSyntax>().Add(text.AsXmlText().WithLeadingXmlComment());
         }
 
         private static XmlElementSyntax XmlTable(in ReadOnlySpan<char> text)
@@ -81,7 +81,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 return XmlList(Constants.XmlTag.ListType.Table, nodes).WithLeadingXmlComment();
             }
 
-            return XmlElement(Constants.XmlTag.ListType.Table, XmlText(Constants.TODO));
+            return XmlElement(Constants.XmlTag.ListType.Table, Constants.TODO.AsXmlText());
         }
 
         private static bool TryCreateItems(in ReadOnlySpan<char> text, List<XmlElementSyntax> nodes)
@@ -118,7 +118,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static XmlElementSyntax XmlItem(string term, string description) => XmlElement(Constants.XmlTag.Item, new[] { XmlTerm(term), XmlDescription(description) });
 
-        private static XmlElementSyntax XmlTerm(string term) => XmlElement(Constants.XmlTag.Term, XmlText(term));
+        private static XmlElementSyntax XmlTerm(string term) => XmlElement(Constants.XmlTag.Term, term.AsXmlText());
 
         private static XmlElementSyntax XmlDescription(string description)
         {
@@ -132,7 +132,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 }
             }
 
-            return XmlElement(Constants.XmlTag.Description, XmlText(description));
+            return XmlElement(Constants.XmlTag.Description, description.AsXmlText());
         }
 
         private static XmlElementSyntax ParseAsXmlElement(string tag, string description)

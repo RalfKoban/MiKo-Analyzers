@@ -141,7 +141,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
             var lambda = Argument(ParenthesizedLambda(Block(statements, spaces)));
 
             var catchClauseDeclaration = catchClause.Declaration;
-            var exceptionType = catchClauseDeclaration?.Type ?? SyntaxFactory.ParseTypeName(nameof(Exception));
+            var exceptionType = catchClauseDeclaration?.Type ?? nameof(Exception).AsTypeSyntax();
             var exceptionIdentifier = catchClauseDeclaration.GetName();
 
             var useAwait = testMethod.Modifiers.Any(SyntaxKind.AsyncKeyword) || tryStatement.Block.Statements.Any(SyntaxKind.ThrowStatement);

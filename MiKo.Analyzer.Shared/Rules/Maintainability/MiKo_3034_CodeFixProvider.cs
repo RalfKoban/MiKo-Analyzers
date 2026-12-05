@@ -34,11 +34,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
 
         private static ParameterSyntax GetUpdatedSyntax(ParameterSyntax parameter)
         {
-            var name = SyntaxFactory.ParseName("CallerMemberName");
-            var attribute = SyntaxFactory.Attribute(name);
-            var attributeList = SyntaxFactory.AttributeList(attribute.ToSeparatedSyntaxList());
-
-            return parameter.WithAttributeLists(attributeList.ToSyntaxList())
+            return parameter.WithAttributeLists("CallerMemberName".AsAttributeListSyntax().ToSyntaxList())
                             .WithDefault(SyntaxFactory.EqualsValueClause(NullLiteral()));
         }
 

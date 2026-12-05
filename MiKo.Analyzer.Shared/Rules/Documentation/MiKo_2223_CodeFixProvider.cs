@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Documentation
@@ -46,7 +45,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 var firstPart = textTokens.Take(tokenIndex).ToTokenList().Add(token.WithText(partBefore));
 
                 var updatedXmlText = xmlText.WithTextTokens(firstPart);
-                var seeCref = SeeCref(SyntaxFactory.ParseTypeName(replacement));
+                var seeCref = SeeCref(replacement.AsTypeSyntax());
 
                 var newNodes = new List<SyntaxNode> { updatedXmlText, seeCref };
 

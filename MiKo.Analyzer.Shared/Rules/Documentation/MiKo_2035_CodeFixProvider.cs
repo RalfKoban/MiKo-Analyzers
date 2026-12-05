@@ -164,7 +164,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             {
                 if (xmlText.GetTextTrimmed().IsNullOrEmpty())
                 {
-                    return CommentWithContent(preparedComment, preparedCommentContent.Replace(xmlText, XmlText(startingPhrase).WithTriviaFrom(xmlText)));
+                    return CommentWithContent(preparedComment, preparedCommentContent.Replace(xmlText, startingPhrase.AsXmlText().WithTriviaFrom(xmlText)));
                 }
             }
 
@@ -207,7 +207,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 {
                     var newStartPhrase = startingPhrase.ConcatenatedWith(text.AsSpan(index + Phrase.Length));
 
-                    return CommentWithContent(preparedComment, content.Replace(xmlText, XmlText(newStartPhrase).WithTriviaFrom(xmlText)));
+                    return CommentWithContent(preparedComment, content.Replace(xmlText, newStartPhrase.AsXmlText().WithTriviaFrom(xmlText)));
                 }
             }
 

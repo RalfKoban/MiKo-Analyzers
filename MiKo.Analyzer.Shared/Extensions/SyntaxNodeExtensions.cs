@@ -3317,7 +3317,7 @@ namespace MiKoSolutions.Analyzers
                 return value;
             }
 
-            var directive = SyntaxFactory.UsingDirective(SyntaxFactory.ParseName(usingNamespace));
+            var directive = SyntaxFactory.UsingDirective(usingNamespace.AsNameSyntax());
 
             var usingsCount = usings.Count;
 

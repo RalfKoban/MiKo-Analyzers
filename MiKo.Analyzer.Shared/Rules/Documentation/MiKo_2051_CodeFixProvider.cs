@@ -71,7 +71,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             XmlElementSyntax GetFixedExceptionCommentForObjectDisposedExceptionLocal(XmlElementSyntax comment)
             {
-                return comment.WithContent(XmlText(Constants.Comments.ObjectDisposedExceptionPhrase).WithLeadingXmlComment().WithTrailingXmlComment());
+                return comment.WithContent(Constants.Comments.ObjectDisposedExceptionPhrase.AsXmlText().WithLeadingXmlComment().WithTrailingXmlComment());
             }
         }
     }

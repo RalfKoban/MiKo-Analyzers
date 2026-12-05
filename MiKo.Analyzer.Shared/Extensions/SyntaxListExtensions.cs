@@ -894,53 +894,60 @@ namespace MiKoSolutions.Analyzers
             // keep in local variable to avoid multiple requests (see Roslyn implementation)
             for (int index = 0, count = values.Count; index < count; index++)
             {
-                if (contents[index] is XmlTextSyntax s)
+                if (contents[index] is XmlTextSyntax node)
                 {
                     var modified = false;
-                    var textTokens = s.TextTokens.ToList();
+                    var textTokens = node.TextTokens;
 
-                    for (var i = 0; i < textTokens.Count; i++)
+                    for (int i = 0, textTokensCount = textTokens.Count; i < textTokensCount; i++)
                     {
                         var token = textTokens[i];
 
-                        if (token.IsKind(SyntaxKind.XmlTextLiteralToken))
+                        if (token.IsKind(SyntaxKind.XmlTextLiteralToken) is false)
                         {
-                            var tokenText = token.Text;
-
-                            if (tokenText.Contains(text))
-                            {
-                                // do not trim the end as we want to have a space before <param> or other tags
-                                var modifiedText = tokenText.AsCachedBuilder()
-                                                            .Without(text)
-                                                            .WithoutMultipleWhiteSpaces()
-                                                            .ToStringAndRelease();
-
-                                if (modifiedText.IsNullOrWhiteSpace())
-                                {
-                                    textTokens.Remove(token);
-
-                                    if (i > 0)
-                                    {
-                                        textTokens.Remove(textTokens[i - 1]);
-
-                                        i--;
-                                    }
-
-                                    i--;
-                                }
-                                else
-                                {
-                                    textTokens[i] = token.WithText(modifiedText);
-                                }
-
-                                modified = true;
-                            }
+                            continue;
                         }
+
+                        var tokenText = token.Text;
+
+                        if (tokenText.Contains(text) is false)
+                        {
+                            continue;
+                        }
+
+                        // do not trim the end as we want to have a space before <param> or other tags
+                        var modifiedText = tokenText.AsCachedBuilder()
+                                                    .Without(text)
+                                                    .WithoutMultipleWhiteSpaces()
+                                                    .ToStringAndRelease();
+
+                        if (modifiedText.IsNullOrWhiteSpace())
+                        {
+                            textTokens = textTokens.Remove(token);
+
+                            if (i > 0)
+                            {
+                                textTokens = textTokens.Remove(textTokens[i - 1]);
+
+                                i--;
+                                textTokensCount--;
+                            }
+
+                            i--;
+                            textTokensCount--;
+                        }
+                        else
+                        {
+                            textTokens = textTokens.RemoveAt(i)
+                                                   .Insert(i, token.WithText(modifiedText));
+                        }
+
+                        modified = true;
                     }
 
                     if (modified)
                     {
-                        contents = contents.Replace(s, textTokens.AsXmlText());
+                        contents = contents.Replace(node, textTokens.AsXmlText());
                     }
                 }
             }

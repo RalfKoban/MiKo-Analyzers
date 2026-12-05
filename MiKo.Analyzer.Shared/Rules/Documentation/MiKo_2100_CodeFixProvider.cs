@@ -35,17 +35,17 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 {
                     if (content[0].IsCode())
                     {
-                        var xmlText = XmlText(CompletePhrase).WithLeadingXmlComment()
-                                                             .WithTrailingNewLine()
-                                                             .WithTrailingXmlComment();
+                        var xmlText = CompletePhrase.AsXmlText().WithLeadingXmlComment()
+                                                    .WithTrailingNewLine()
+                                                    .WithTrailingXmlComment();
 
                         return element.WithContent(element.Content.Insert(0, xmlText));
                     }
 
                     if (content[0].IsWhiteSpaceOnlyText() && content.Count > 1 && content[1].IsCode())
                     {
-                        var xmlText = XmlText(CompletePhrase).WithTrailingNewLine()
-                                                             .WithTrailingXmlComment();
+                        var xmlText = CompletePhrase.AsXmlText().WithTrailingNewLine()
+                                                    .WithTrailingXmlComment();
 
                         return element.WithContent(element.Content.Insert(1, xmlText));
                     }

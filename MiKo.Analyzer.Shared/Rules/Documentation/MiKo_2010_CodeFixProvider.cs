@@ -24,7 +24,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         {
             const string Text = Constants.Comments.SealedClassPhrase;
 
-            return CommentWithContent(comment, comment.WithoutText(Text).Add(XmlText(Text)));
+            return CommentWithContent(comment, comment.WithoutText(Text).Add(Text.AsXmlText()));
         }
     }
 }

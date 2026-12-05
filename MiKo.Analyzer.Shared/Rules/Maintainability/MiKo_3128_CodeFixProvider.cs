@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Maintainability
@@ -30,10 +29,8 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
             if (syntax is MethodDeclarationSyntax method && method.ParameterList.Parameters.Count is 0)
             {
                 var name = issue.Properties[Constants.AnalyzerCodeFixSharedData.Marker];
-                var attribute = SyntaxFactory.Attribute(SyntaxFactory.ParseName(name));
-                var attributeList = SyntaxFactory.AttributeList(attribute.ToSeparatedSyntaxList()).WithEndOfLine();
 
-                return method.WithAttributeLists(method.AttributeLists.Add(attributeList));
+                return method.WithAttributeLists(method.AttributeLists.Add(name.AsAttributeListSyntax().WithEndOfLine()));
             }
 
             return syntax;

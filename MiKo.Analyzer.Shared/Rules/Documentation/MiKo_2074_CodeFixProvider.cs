@@ -32,7 +32,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             if (comment.Content.Count is 0)
             {
                 // we do not have a comment
-                return comment.WithContent(XmlText("The item" + phrase));
+                return comment.WithContent(("The item" + phrase).AsXmlText());
             }
 
             var updatedComment = CommentEndingWith(comment, phrase);

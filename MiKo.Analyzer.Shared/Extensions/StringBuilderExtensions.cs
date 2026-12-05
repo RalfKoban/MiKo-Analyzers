@@ -92,6 +92,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where the word following the specified phrase is adjusted according to the specified adjustment.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder AdjustWordAfter(this StringBuilder value, string phrase, in FirstWordAdjustment adjustment) => value.AdjustWordAfter(phrase.AsSpan(), adjustment);
 
         /// <summary>
@@ -362,6 +363,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// <see langword="true"/> if the text consists of a single word without any whitespace characters; otherwise, <see langword="false"/>.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsSingleWord(this StringBuilder value) => value?.HasWhitespaces() is false;
 
         /// <summary>
@@ -1029,6 +1031,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where all occurrences of the specified phrase are removed.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder Without(this StringBuilder value, string phrase) => value.ReplaceWithProbe(phrase, string.Empty);
 
         /// <summary>
@@ -1043,6 +1046,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where all occurrences of the specified phrases are removed.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder Without(this StringBuilder value, in ReadOnlySpan<string> phrases) => value.ReplaceAllWithProbe(phrases, string.Empty);
 
         /// <summary>
@@ -1084,6 +1088,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where all abbreviations are replaced with their expanded forms.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder WithoutAbbreviations(this StringBuilder value) => AbbreviationFinder.FindAndReplaceAllAbbreviations(value);
 
         /// <summary>
@@ -1095,6 +1100,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where multiple consecutive whitespace characters are replaced with a single whitespace character.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder WithoutMultipleWhiteSpaces(this StringBuilder value) => value.ReplaceAllWithProbe(Constants.Comments.MultiWhitespaceStrings, Constants.Comments.SingleWhitespaceString);
 
         /// <summary>
@@ -1106,6 +1112,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A <see cref="StringBuilder"/> where all new line characters are removed.
         /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static StringBuilder WithoutNewLines(this StringBuilder value) => value.Without('\r', '\n');
 
         /// <summary>

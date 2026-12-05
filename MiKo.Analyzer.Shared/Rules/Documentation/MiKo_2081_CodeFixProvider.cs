@@ -22,7 +22,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static XmlElementSyntax GetUpdatedSyntax(XmlElementSyntax comment)
         {
-            return CommentWithContent(comment, comment.WithoutText(Constants.Comments.FieldIsReadOnly).Add(XmlText(Constants.Comments.FieldIsReadOnly))); // place on new line
+            return CommentWithContent(comment, comment.WithoutText(Constants.Comments.FieldIsReadOnly).Add(Constants.Comments.FieldIsReadOnly.AsXmlText())); // place on new line
         }
     }
 }

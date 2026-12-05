@@ -145,7 +145,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                          .ToStringAndRelease();
 
                             // do a second round with the updated text, to fix all the other stuff
-                            return FixText(comment.WithContent(XmlText(updatedText)));
+                            return FixText(comment.WithContent(updatedText.AsXmlText()));
                         }
                     }
                     catch (RegexMatchTimeoutException)

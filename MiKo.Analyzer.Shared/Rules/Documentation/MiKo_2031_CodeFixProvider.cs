@@ -90,7 +90,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             if (contents.Count is 0)
             {
                 // nothing left, so we have to add a TODO
-                return comment.WithContent(XmlText(Constants.TODO));
+                return comment.WithContent(Constants.TODO.AsXmlText());
             }
 
             if (contents.FirstOrDefault() is XmlTextSyntax startText)
@@ -119,7 +119,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                 }
                             }
 
-                            var newContents = contents.Replace(continueText, XmlText(newText));
+                            var newContents = contents.Replace(continueText, newText.AsXmlText());
 
                             // remove the beginning node and the <see cref="Task"/> node
                             return comment.WithContent(newContents.RemoveAt(0).RemoveAt(0));
@@ -133,7 +133,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 if (preparedCommentContent.Count is 1 && preparedCommentContent[0] is XmlTextSyntax t && t.GetTextTrimmed().IsNullOrWhiteSpace())
                 {
                     // nothing left, so we have to add a TODO
-                    return preparedComment.WithContent(XmlText(Constants.TODO));
+                    return preparedComment.WithContent(Constants.TODO.AsXmlText());
                 }
 
                 return preparedComment;

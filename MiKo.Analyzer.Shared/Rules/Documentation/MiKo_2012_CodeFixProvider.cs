@@ -180,7 +180,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                 if (name.IsNullOrEmpty())
                 {
-                    return Comment(comment, XmlText("Represents a TODO"));
+                    return Comment(comment, "Represents a TODO".AsXmlText());
                 }
 
                 var fixedName = AbbreviationFinder.FindAndReplaceAllAbbreviations(name);
@@ -191,7 +191,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 var article = ArticleProvider.GetArticleFor(nameSpan, FirstWordAdjustment.StartLowerCase);
                 var continuation = nameSpan.WordsAsSpan().Select(_ => _.Text.ToLowerCaseAt(0)).ConcatenatedWith(Constants.SingleSpace);
 
-                return Comment(comment, XmlText($"Represents {article}{continuation}."));
+                return Comment(comment, $"Represents {article}{continuation}.".AsXmlText());
             }
 
             if (text.StartsWithAny(EmptyReplacementsMap.Keys))

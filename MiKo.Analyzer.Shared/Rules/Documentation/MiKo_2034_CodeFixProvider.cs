@@ -80,7 +80,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                     if (updatedContents.Count <= 1)
                     {
-                        updatedContents = updatedContents.Add(XmlText(startText));
+                        updatedContents = updatedContents.Add(startText.AsXmlText());
                     }
                     else
                     {
@@ -91,7 +91,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                         else
                         {
                             // insert at position 1, so that it is positioned after the <see> that's probably there
-                            updatedContents = updatedContents.Insert(1, XmlText(startText));
+                            updatedContents = updatedContents.Insert(1, startText.AsXmlText());
                         }
                     }
 
