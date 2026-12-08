@@ -215,6 +215,126 @@ public class TestMe
             VerifyCSharpFix(originalCode, fixedCode);
         }
 
+        [TestCase("The something.", "the something.")]
+        [TestCase("""Something, such as <see cref="string.Empty"/>.""", """the something, such as <see cref="string.Empty"/>.""")]
+        public void Code_gets_fixed_by_replacing_with_standard_phrase_for_enum_with_para_tag_(string originalText, string fixedText)
+        {
+            var originalCode = @"
+using System;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>
+    /// <para>
+    /// " + originalText + @"
+    /// </para>
+    /// </returns>
+    public StringComparison DoSomething(object o) => null;
+}
+";
+
+            var fixedCode = @"
+using System;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>
+    /// <para>
+    /// The enumerated constant that is " + fixedText + @"
+    /// </para>
+    /// </returns>
+    public StringComparison DoSomething(object o) => null;
+}
+";
+
+            VerifyCSharpFix(originalCode, fixedCode);
+        }
+
+        [TestCase("The something.", "the something.")]
+        [TestCase("""Something, such as <see cref="string.Empty"/>.""", """the something, such as <see cref="string.Empty"/>.""")]
+        public void Code_gets_fixed_by_replacing_with_standard_phrase_for_Task_enum_with_para_tag_(string originalText, string fixedText)
+        {
+            var originalCode = @"
+using System;
+using System.Threading.Tasks;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>
+    /// <para>
+    /// " + originalText + @"
+    /// </para>
+    /// </returns>
+    public Task<StringComparison> DoSomething(object o) => null;
+}
+";
+
+            var fixedCode = @"
+using System;
+using System.Threading.Tasks;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>
+    /// <para>
+    /// A task that represents the asynchronous operation. The value of the <see cref=""Task{TResult}.Result""/> parameter contains the enumerated constant that is " + fixedText + @"
+    /// </para>
+    /// </returns>
+    public Task<StringComparison> DoSomething(object o) => null;
+}
+";
+
+            VerifyCSharpFix(originalCode, fixedCode);
+        }
+
+        [TestCase("true, if the item is something or false if the item is something else", "the value if the item is something or if the item is something else")] // special situation with 'true' and 'false' in the comment
+        public void Code_gets_fixed_by_replacing_true_false_with_standard_phrase_for_Task_enum_(string originalText, string fixedText)
+        {
+            var originalCode = @"
+using System;
+using System.Threading.Tasks;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>" + originalText + @"</returns>
+    public Task<StringComparison> DoSomething(object o) => null;
+}
+";
+
+            var fixedCode = @"
+using System;
+using System.Threading.Tasks;
+
+public class TestMe
+{
+    /// <summary>
+    /// Does something.
+    /// </summary>
+    /// <returns>
+    /// A task that represents the asynchronous operation. The value of the <see cref=""Task{TResult}.Result""/> parameter contains the enumerated constant that is " + fixedText + @"
+    /// </returns>
+    public Task<StringComparison> DoSomething(object o) => null;
+}
+";
+
+            VerifyCSharpFix(originalCode, fixedCode);
+        }
+
         protected override string GetDiagnosticId() => MiKo_2034_EnumReturnTypeDefaultPhraseAnalyzer.Id;
 
         protected override DiagnosticAnalyzer GetObjectUnderTest() => new MiKo_2034_EnumReturnTypeDefaultPhraseAnalyzer();

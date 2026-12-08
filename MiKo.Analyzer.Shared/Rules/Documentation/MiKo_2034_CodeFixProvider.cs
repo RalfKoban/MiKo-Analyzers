@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Composition;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,20 +19,27 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static readonly string[] UnwantedResultTexts = { ", the result will be", ", the result is" };
 
+        private static readonly ReplacementMap CleanUpMap = new ReplacementMap(
+                                                                           "MiKo_2034_Cleanup",
+                                                                           CreateCleanUpMap().OrderDescendingByLengthAndText(_ => _.Key),
+                                                                           _ => _.ToArray(__ => __.Key));
+
         public override string FixableDiagnosticId => "MiKo_2034";
 
         protected override Task<SyntaxNode> GenericCommentAsync(XmlElementSyntax comment, string memberName, GenericNameSyntax returnType, Document document, CancellationToken cancellationToken)
         {
-            SyntaxNode updatedComment = GenericComment(comment);
+            var updatedComment = GenericComment(comment);
+            var fixedComment = Comment(updatedComment, CleanUpMap);
 
-            return Task.FromResult(updatedComment);
+            return Task.FromResult<SyntaxNode>(fixedComment);
         }
 
         protected override Task<SyntaxNode> NonGenericCommentAsync(XmlElementSyntax comment, string memberName, TypeSyntax returnType, Document document, CancellationToken cancellationToken)
         {
-            SyntaxNode updatedComment = NonGenericComment(comment);
+            var updatedComment = NonGenericComment(comment);
+            var fixedComment = Comment(updatedComment, CleanUpMap);
 
-            return Task.FromResult(updatedComment);
+            return Task.FromResult<SyntaxNode>(fixedComment);
         }
 
         private static XmlElementSyntax GenericComment(XmlElementSyntax comment)
@@ -120,6 +128,31 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
 
             return contents;
+        }
+
+        private static IEnumerable<Pair> CreateCleanUpMap()
+        {
+            yield return new Pair("TRUE:", "value");
+            yield return new Pair("True:", "value");
+            yield return new Pair("true:", "value");
+            yield return new Pair("TRUE,", "value");
+            yield return new Pair("True,", "value");
+            yield return new Pair("true,", "value");
+            yield return new Pair("TRUE", "value");
+            yield return new Pair("True", "value");
+            yield return new Pair("true", "value");
+            yield return new Pair("FALSE:", string.Empty);
+            yield return new Pair("False:", string.Empty);
+            yield return new Pair("false:", string.Empty);
+            yield return new Pair("FALSE,", string.Empty);
+            yield return new Pair("False,", string.Empty);
+            yield return new Pair("false,", string.Empty);
+            yield return new Pair("FALSE", string.Empty);
+            yield return new Pair("False", string.Empty);
+            yield return new Pair("false", string.Empty);
+
+            yield return new Pair(" ,", ",");
+            yield return new Pair("  ", " ");
         }
     }
 }
