@@ -48,26 +48,39 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             return null;
         }
 
-        protected sealed override Task<SyntaxNode> GetUpdatedSyntaxAsync(SyntaxNode syntax, Diagnostic issue, Document document, CancellationToken cancellationToken)
+        protected sealed override async Task<SyntaxNode> GetUpdatedSyntaxAsync(SyntaxNode syntax, Diagnostic issue, Document document, CancellationToken cancellationToken)
         {
             var comment = (XmlElementSyntax)syntax;
+            var element = comment.GetElementOrNestedParaElement();
 
             foreach (var ancestor in comment.Ancestors())
             {
                 switch (ancestor)
                 {
                     case MethodDeclarationSyntax m:
-                        return CommentAsync(comment, m, document, cancellationToken);
+                    {
+                        var updated = await CommentAsync(element, m, document, cancellationToken).ConfigureAwait(false);
+
+                        return ReferenceEquals(comment, element)
+                               ? updated
+                               : comment.ReplaceNode(element, updated);
+                    }
 
                     case PropertyDeclarationSyntax p:
-                        return CommentAsync(comment, p, document, cancellationToken);
+                    {
+                        var updated = await CommentAsync(element, p, document, cancellationToken).ConfigureAwait(false);
+
+                        return ReferenceEquals(comment, element)
+                               ? updated
+                               : comment.ReplaceNode(element, updated);
+                    }
 
                     default:
                         continue;
                 }
             }
 
-            return Task.FromResult(syntax);
+            return syntax;
         }
 
         protected abstract Task<SyntaxNode> NonGenericCommentAsync(XmlElementSyntax comment, string memberName, TypeSyntax returnType, Document document, CancellationToken cancellationToken);

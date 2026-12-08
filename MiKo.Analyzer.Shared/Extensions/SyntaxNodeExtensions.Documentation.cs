@@ -489,31 +489,47 @@ namespace MiKoSolutions.Analyzers
 
             var contents = value.Content;
 
-            if (contents.Count is 1)
+            switch (contents.Count)
             {
-                // fix the <para> that is on the same line as the surrounding element
-                if (contents[0] is XmlElementSyntax para && para.IsPara())
+                case 0:
                 {
-                    return para;
-                }
-            }
-            else if (contents.Count > 1)
-            {
-                // fix the <para> that is on the same line as the surrounding element
-                if (contents[0] is XmlElementSyntax para0 && para0.IsPara())
-                {
-                    // fix the <para> inside the element as it seems to the one containing the text
-                    return para0;
+                    return value;
                 }
 
-                if (contents[1] is XmlElementSyntax para1 && para1.IsPara() && contents[0].IsWhiteSpaceOnlyText())
+                case 1:
                 {
-                    // fix the <para> inside the element as it seems to the one containing the text
-                    return para1;
+                    // fix the <para> that is on the same line as the surrounding element
+                    return contents[0] is XmlElementSyntax para && para.IsPara()
+                           ? para
+                           : value;
+                }
+
+                default:
+                {
+                    if (contents.Where(_ => _ is XmlElementSyntax e && e.IsPara()).MoreThan(1))
+                    {
+                        // we cannot fix the single <para>, so we have to fix the complete document
+                        return value;
+                    }
+
+                    var firstNode = contents[0];
+
+                    // fix the <para> that is on the same line as the surrounding element
+                    if (firstNode is XmlElementSyntax para0 && para0.IsPara())
+                    {
+                        // fix the <para> inside the element as it seems to the one containing the text
+                        return para0;
+                    }
+
+                    if (contents[1] is XmlElementSyntax para1 && para1.IsPara() && firstNode.IsWhiteSpaceOnlyText())
+                    {
+                        // fix the <para> inside the element as it seems to the one containing the text
+                        return para1;
+                    }
+
+                    return value;
                 }
             }
-
-            return value;
         }
 
         /// <summary>
