@@ -151,7 +151,7 @@ namespace MiKoSolutions.Analyzers
                 // try to get rid of white-spaces at the beginning
                 if (first is XmlTextSyntax firstText)
                 {
-                    var token = firstText.TextTokens.FirstOrDefault(_ => _.IsKind(SyntaxKind.XmlTextLiteralToken) && _.Text.IsNullOrWhiteSpace() is false);
+                    var token = firstText.TextTokens.FirstOrDefault(_ => _.IsKind(SyntaxKind.XmlTextLiteralToken) && _.ValueText.IsNullOrWhiteSpace() is false);
 
                     if (token.IsDefaultValue())
                     {
@@ -191,7 +191,7 @@ namespace MiKoSolutions.Analyzers
                 // try to get rid of white-spaces at the end
                 if (last is XmlTextSyntax lastText)
                 {
-                    var token = lastText.TextTokens.LastOrDefault(_ => _.IsKind(SyntaxKind.XmlTextLiteralToken) && _.Text.IsNullOrWhiteSpace() is false);
+                    var token = lastText.TextTokens.LastOrDefault(_ => _.IsKind(SyntaxKind.XmlTextLiteralToken) && _.ValueText.IsNullOrWhiteSpace() is false);
 
                     if (token.IsDefaultValue())
                     {
@@ -1593,6 +1593,52 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Determines whether an XML text syntax starts with any whitespaces and a line break, so that the text is part of the next line.
+        /// </summary>
+        /// <param name="value">
+        /// The XML text syntax to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the XML text syntax starts with any whitespaces and a line break; otherwise, <see langword="false"/>.
+        /// </returns>
+        /// <remarks>
+        /// Such line (break) may come immediately after a <c>&lt;summary&gt;</c> tag, as in following example, before the text <c>Some stuff.</c> starts:
+        /// <code>
+        /// /// &lt;summary&gt;
+        /// /// Some stuff.
+        /// </code>
+        /// It can be used to distinguish the code from other, such as:
+        /// <code>
+        /// /// &lt;summary&gt;Some stuff.
+        /// </code>
+        /// </remarks>
+        /// <seealso cref="EndsWithWhitespaceOnlyTextWithEndOfLine"/>
+        internal static bool StartsWithWhitespaceOnlyTextWithEndOfLine(this XmlTextSyntax value) => value.TextTokens.StartsWithWhitespaceOnlyTextWithEndOfLine();
+
+        /// <summary>
+        /// Determines whether an XML text syntax ends with any whitespaces and a line break, so that the text is part of the previous line.
+        /// </summary>
+        /// <param name="value">
+        /// The XML text syntax to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the XML text syntax ends with any whitespaces and a line break; otherwise, <see langword="false"/>.
+        /// </returns>
+        /// <remarks>
+        /// Such line (break) may come immediately before a <c>&lt;/summary&gt;</c> tag, as in following example, after the text <c>Some stuff.</c> ended:
+        /// <code>
+        /// /// Some stuff.
+        /// /// &lt;/summary&gt;
+        /// </code>
+        /// It can be used to distinguish the code from other, such as:
+        /// <code>
+        /// /// Some stuff.&lt;/summary&gt;
+        /// </code>
+        /// </remarks>
+        /// <seealso cref="StartsWithWhitespaceOnlyTextWithEndOfLine"/>
+        internal static bool EndsWithWhitespaceOnlyTextWithEndOfLine(this XmlTextSyntax value) => value.TextTokens.EndsWithWhitespaceOnlyTextWithEndOfLine();
+
+        /// <summary>
         /// Determines whether a syntax node represents a wrong boolean tag.
         /// </summary>
         /// <param name="value">
@@ -1968,6 +2014,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A new syntax node with leading XML comment trivia added.
         /// </returns>
+        /// <seealso cref="WithTrailingXmlComment"/>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static T WithLeadingXmlComment<T>(this T value) where T : SyntaxNode => value.WithLeadingTrivia(XmlCommentStart);
 
@@ -2535,6 +2582,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A new syntax node with trailing XML comment trivia added.
         /// </returns>
+        /// <seealso cref="WithLeadingXmlComment"/>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static T WithTrailingXmlComment<T>(this T value) where T : SyntaxNode => value.WithTrailingTrivia(XmlCommentStart);
 

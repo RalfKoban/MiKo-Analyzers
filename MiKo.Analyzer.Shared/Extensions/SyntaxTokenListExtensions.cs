@@ -294,6 +294,82 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Determines whether a syntax token list starts with any whitespaces and a line break, so that the text is part of the next line.
+        /// </summary>
+        /// <param name="values">
+        /// The list of syntax tokens to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the syntax token list starts with any whitespaces and a line break; otherwise, <see langword="false"/>.
+        /// </returns>
+        /// <remarks>
+        /// Such line (break) may come immediately after a <c>&lt;summary&gt;</c> tag, as in following example, before the text <c>Some stuff.</c> starts:
+        /// <code>
+        /// /// &lt;summary&gt;
+        /// /// Some stuff.
+        /// </code>
+        /// It can be used to distinguish the code from other, such as:
+        /// <code>
+        /// /// &lt;summary&gt;Some stuff.
+        /// </code>
+        /// </remarks>
+        /// <seealso cref="EndsWithWhitespaceOnlyTextWithEndOfLine"/>
+        internal static bool StartsWithWhitespaceOnlyTextWithEndOfLine(this in SyntaxTokenList values)
+        {
+            // TODO RKN: Consolidate with code in other methods?
+            switch (values.Count)
+            {
+                case 0:
+                    return false;
+
+                case 1:
+                    return values[0].IsKind(SyntaxKind.XmlTextLiteralNewLineToken);
+
+                default:
+                    return values[0].IsKind(SyntaxKind.XmlTextLiteralNewLineToken) || (values[1].IsKind(SyntaxKind.XmlTextLiteralNewLineToken) && values[0].IsWhiteSpaceOnlyXmlText());
+            }
+        }
+
+        /// <summary>
+        /// Determines whether a syntax token list ends with any whitespaces and a line break, so that the text is part of the previous line.
+        /// </summary>
+        /// <param name="values">
+        /// The list of syntax tokens to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the syntax token list ends with any whitespaces and a line break; otherwise, <see langword="false"/>.
+        /// </returns>
+        /// <remarks>
+        /// Such line (break) may come immediately before a <c>&lt;/summary&gt;</c> tag, as in following example, after the text <c>Some stuff.</c> ended:
+        /// <code>
+        /// /// Some stuff.
+        /// /// &lt;/summary&gt;
+        /// </code>
+        /// It can be used to distinguish the code from other, such as:
+        /// <code>
+        /// /// Some stuff.&lt;/summary&gt;
+        /// </code>
+        /// </remarks>
+        /// <seealso cref="StartsWithWhitespaceOnlyTextWithEndOfLine"/>
+        internal static bool EndsWithWhitespaceOnlyTextWithEndOfLine(this in SyntaxTokenList values)
+        {
+            // TODO RKN: Consolidate with code in other methods?
+            var count = values.Count;
+
+            switch (count)
+            {
+                case 0:
+                    return false;
+
+                case 1:
+                    return values[0].IsKind(SyntaxKind.XmlTextLiteralNewLineToken);
+
+                default:
+                    return values[count - 1].IsKind(SyntaxKind.XmlTextLiteralNewLineToken) || (values[count - 2].IsKind(SyntaxKind.XmlTextLiteralNewLineToken) && values[count - 1].IsWhiteSpaceOnlyXmlText());
+            }
+        }
+
+        /// <summary>
         /// Finds the last element in the <see cref="SyntaxTokenList"/> that satisfies the specified condition.
         /// </summary>
         /// <param name="source">
@@ -651,7 +727,7 @@ namespace MiKoSolutions.Analyzers
         /// </returns>
         internal static SyntaxTokenList WithoutEmptyText(this in SyntaxTokenList values, in SyntaxToken token)
         {
-            if (token.IsKind(SyntaxKind.XmlTextLiteralToken) && token.ValueText.IsNullOrWhiteSpace())
+            if (token.IsWhiteSpaceOnlyXmlText())
             {
                 return values.Remove(token);
             }

@@ -122,7 +122,7 @@ public class TestMe
 
                                                  """);
 
-            var squiggledText = issue.Location.GetText();
+            var squiggledText = issue.GetSquiggledText();
 
             Assert.That(squiggledText, Is.EqualTo("""Thrown in case <see langword="null"/> is passed in for <paramref name="node"/>."""));
         }

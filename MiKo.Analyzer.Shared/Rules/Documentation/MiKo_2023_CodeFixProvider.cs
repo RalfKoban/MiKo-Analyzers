@@ -74,7 +74,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             if (partsAfterSentence.Any())
             {
                 var contents = firstComment.Content.WithoutTrailingXmlComment()
-                                           .Add(TrailingNewLineXmlText())
+                                           .Add(NewLineXmlText())
                                            .AddRange(partsAfterSentence);
 
                 return firstComment.WithContent(contents);

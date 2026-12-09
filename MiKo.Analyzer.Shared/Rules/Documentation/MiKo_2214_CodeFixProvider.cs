@@ -34,17 +34,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         {
             if (nextToken.IsKind(SyntaxKind.XmlTextLiteralNewLineToken))
             {
-                switch (token.Kind())
-                {
-                    case SyntaxKind.XmlTextLiteralToken:
-                        return token.ValueText.IsNullOrWhiteSpace();
-
-                    case SyntaxKind.XmlTextLiteralNewLineToken:
-                        return true;
-
-                    default:
-                        return false;
-                }
+                return token.IsWhiteSpaceOnlyXmlText() || token.IsKind(SyntaxKind.XmlTextLiteralNewLineToken);
             }
 
             return false;

@@ -100,14 +100,12 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
         {
             var spaces = GetProposedSpaces(issue);
 
-            var issueLocation = issue.Location;
-
-            if (expression.OpenBracketToken.IsLocatedAt(issueLocation))
+            if (issue.IsReportedFor(expression.OpenBracketToken))
             {
                 return GetUpdatedSyntax(expression, spaces);
             }
 
-            if (expression.CloseBracketToken.IsLocatedAt(issueLocation))
+            if (issue.IsReportedFor(expression.CloseBracketToken))
             {
                 CollectionExpressionSyntax updatedExpression;
 

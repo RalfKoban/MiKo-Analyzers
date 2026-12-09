@@ -291,7 +291,7 @@ public class TestMe : ITestMe
 }
 ");
 
-            var squiggledText = issue.Location.GetText();
+            var squiggledText = issue.GetSquiggledText();
 
             Assert.That(squiggledText, Is.EqualTo("An"));
         }

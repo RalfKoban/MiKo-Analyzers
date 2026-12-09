@@ -15,9 +15,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         {
             for (int index = 0, length = issues.Length; index < length; index++)
             {
-                var properties = issues[index].Properties;
-
-                if (properties.Count > 0 && properties.ContainsKey(Constants.AnalyzerCodeFixSharedData.IsBoolean))
+                if (issues[index].Has(Constants.AnalyzerCodeFixSharedData.IsBoolean))
                 {
                     return true;
                 }

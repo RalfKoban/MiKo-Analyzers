@@ -200,7 +200,7 @@ public class TestMe
 }
 ");
 
-            var squiggledText = issue.Location.GetText();
+            var squiggledText = issue.GetSquiggledText();
 
             Assert.That(squiggledText, Is.EqualTo(comment));
         }
@@ -224,7 +224,7 @@ public class TestMe
 }
 ");
 
-            var squiggledText = issue.Location.GetText();
+            var squiggledText = issue.GetSquiggledText();
 
             Assert.That(squiggledText, Is.EqualTo(comment));
         }

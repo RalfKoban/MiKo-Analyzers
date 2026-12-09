@@ -30,12 +30,12 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
         {
             var expression = NameOf(issue);
 
-            if (issue.Properties.ContainsKey(Constants.AnalyzerCodeFixSharedData.GetPropertyName))
+            if (issue.Has(Constants.AnalyzerCodeFixSharedData.GetPropertyName))
             {
                 return expression;
             }
 
-            if (issue.Properties.ContainsKey(Constants.AnalyzerCodeFixSharedData.CreateArgs))
+            if (issue.Has(Constants.AnalyzerCodeFixSharedData.CreateArgs))
             {
                 var argument = Argument(expression);
                 var typeSyntax = nameof(PropertyChangedEventArgs).AsTypeSyntax();
@@ -48,9 +48,11 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
 
         private static InvocationExpressionSyntax NameOf(Diagnostic issue)
         {
-            issue.Properties.TryGetValue(Constants.AnalyzerCodeFixSharedData.PropertyName, out var propertyName);
+            var properties = issue.Properties;
 
-            if (issue.Properties.TryGetValue(Constants.AnalyzerCodeFixSharedData.PropertyTypeName, out var propertyTypeName))
+            properties.TryGetValue(Constants.AnalyzerCodeFixSharedData.PropertyName, out var propertyName);
+
+            if (properties.TryGetValue(Constants.AnalyzerCodeFixSharedData.PropertyTypeName, out var propertyTypeName))
             {
                 return NameOf(propertyTypeName, propertyName);
             }

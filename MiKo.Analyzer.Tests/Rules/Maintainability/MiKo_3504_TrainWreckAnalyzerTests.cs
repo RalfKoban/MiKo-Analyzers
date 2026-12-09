@@ -3435,7 +3435,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B.C.D?.E"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B.C.D?.E"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3463,7 +3463,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B.C.D.E?.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B.C.D.E?.DoSomething"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3491,7 +3491,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A?.B?.C?.D?.E.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A?.B?.C?.D?.E.DoSomething"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3519,7 +3519,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B.C.D.E.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B.C.D.E.DoSomething"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3547,7 +3547,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B.C.D.E"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B.C.D.E"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3575,7 +3575,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A?.B.C?.D.E.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A?.B.C?.D.E.DoSomething"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3602,7 +3602,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B().C.D.E"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B().C.D.E"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3629,7 +3629,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A?.B().C.D.E"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A?.B().C.D.E"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3659,7 +3659,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A?.B?.C.D.E.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A?.B?.C.D.E.DoSomething"), "Squiggle is misplaced");
         }
 
         [Test]
@@ -3689,7 +3689,7 @@ public class TestMe
 
             var issue = issues[0];
 
-            Assert.That(issue.Location.GetText(), Is.EqualTo("A.B.C.D.E.DoSomething"), "Squiggle is misplaced");
+            Assert.That(issue.GetSquiggledText(), Is.EqualTo("A.B.C.D.E.DoSomething"), "Squiggle is misplaced");
         }
 
         //// TODO RKN: Implement tests for method invocations

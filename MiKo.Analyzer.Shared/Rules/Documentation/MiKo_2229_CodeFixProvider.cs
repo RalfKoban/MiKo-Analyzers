@@ -14,7 +14,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected override XmlTextSyntax GetUpdatedSyntax(Document document, XmlTextSyntax syntax, Diagnostic issue)
         {
             var token = syntax.FindToken(issue);
-            var fragment = issue.Location.GetText();
+            var fragment = issue.GetSquiggledText();
 
             return syntax.ReplaceToken(token, token.WithText(token.ValueText.Without(fragment)));
         }

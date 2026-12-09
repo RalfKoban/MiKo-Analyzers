@@ -40,7 +40,7 @@ namespace TestHelper
     public abstract partial class DiagnosticVerifier
     {
 #if NCRUNCH
-        private const int TestLimitToRunGarbageCollection = 0_300;
+        private const int TestLimitToRunGarbageCollection = 0_500;
 #else
         private const int TestLimitToRunGarbageCollection = 5_000;
 #endif

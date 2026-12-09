@@ -35,12 +35,12 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
         {
             var result = syntax;
 
-            if (issue.Properties.ContainsKey(Constants.AnalyzerCodeFixSharedData.NoLineBefore))
+            if (issue.Has(Constants.AnalyzerCodeFixSharedData.NoLineBefore))
             {
                 result = result.WithLeadingEmptyLine();
             }
 
-            if (issue.Properties.ContainsKey(Constants.AnalyzerCodeFixSharedData.NoLineAfter))
+            if (issue.Has(Constants.AnalyzerCodeFixSharedData.NoLineAfter))
             {
                 result = result.HasTrailingComment()
                          ? result.WithAdditionalTrailingEmptyLine()

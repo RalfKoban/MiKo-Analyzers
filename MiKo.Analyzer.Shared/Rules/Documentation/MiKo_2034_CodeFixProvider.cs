@@ -152,7 +152,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             yield return new Pair("false", string.Empty);
 
             yield return new Pair(" ,", ",");
-            yield return new Pair("  ", " ");
+            yield return new Pair("  ", Constants.SingleSpace);
         }
     }
 }
