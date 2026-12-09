@@ -230,6 +230,95 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected static XmlElementSyntax C(string text) => SyntaxFactory.XmlElement(Constants.XmlTag.C, text.AsXmlText().ToSyntaxList<XmlNodeSyntax>());
 
         /// <summary>
+        /// Creates an XML element with adjacent text nodes merged into single text nodes.
+        /// </summary>
+        /// <param name="comment">
+        /// The XML element to update.
+        /// </param>
+        /// <returns>
+        /// The XML element with adjacent text nodes combined, or the original element if no adjacent text nodes were found.
+        /// </returns>
+        protected static XmlElementSyntax CombineTexts(XmlElementSyntax comment)
+        {
+            var contents = comment.Content;
+            var contentsCount = contents.Count - 2; // risky operation, fails when 'contents' gets re-assigned so perform a careful review of the code
+
+            if (contentsCount >= 0)
+            {
+                var modified = false;
+
+                for (var index = 0; index <= contentsCount; index++)
+                {
+                    if (contents[index + 1] is XmlTextSyntax nextText && contents[index] is XmlTextSyntax currentText)
+                    {
+                        var currentTextTokens = currentText.TextTokens.ToList();
+                        var count = currentTextTokens.Count;
+                        var nextTextTokens = nextText.TextTokens;
+
+                        var lastToken = currentTextTokens[count - 1];
+                        var nextToken = nextTextTokens[0];
+
+                        int tokensToSkip;
+
+                        if (nextToken.IsKind(SyntaxKind.XmlTextLiteralToken))
+                        {
+                            // only merge text literal's texts, but keep new lines
+                            if (lastToken.IsKind(SyntaxKind.XmlTextLiteralToken))
+                            {
+                                currentTextTokens[count - 1] = lastToken.WithText(lastToken.Text + nextToken.Text).WithLeadingTriviaFrom(lastToken).WithTrailingTriviaFrom(nextToken);
+                                tokensToSkip = 1;
+                            }
+                            else
+                            {
+                                // last is a 'SyntaxKind.XmlTextLiteralNewLineToken', se we have to see if the next text is not just an empty text (otherwise, we might end in an endless loop inside Roslyn because of that empty text)
+                                tokensToSkip = nextToken.ValueText.IsNullOrEmpty() ? 1 : 0;
+                            }
+                        }
+                        else
+                        {
+                            // next is a 'SyntaxKind.XmlTextLiteralNewLineToken'
+                            if (lastToken.IsKind(SyntaxKind.XmlTextLiteralToken))
+                            {
+                                // so we have to see if the last text was not just an empty text
+                                if (lastToken.ValueText.IsNullOrEmpty())
+                                {
+                                    currentTextTokens[count - 1] = nextToken;
+                                    tokensToSkip = 1;
+                                }
+                                else
+                                {
+                                    // just combine both, as we have some text and a 'SyntaxKind.XmlTextLiteralNewLineToken'
+                                    tokensToSkip = 0;
+                                }
+                            }
+                            else
+                            {
+                                // last is a 'SyntaxKind.XmlTextLiteralNewLineToken', so we have to skip the next one to avoid duplicate line breaks
+                                tokensToSkip = 1;
+                            }
+                        }
+
+                        currentTextTokens.AddRange(nextTextTokens.Skip(tokensToSkip));
+
+                        var newText = currentText.WithTextTokens(currentTextTokens.ToTokenList());
+
+                        contents = contents.Replace(currentText, newText).RemoveAt(index + 1);
+                        contentsCount = contents.Count - 2; // risky operation, fails when 'contents' gets re-assigned
+
+                        modified = true;
+                    }
+                }
+
+                if (modified)
+                {
+                    return comment.WithContent(contents);
+                }
+            }
+
+            return comment;
+        }
+
+        /// <summary>
         /// Creates an XML comment element with the specified content and proper XML comment formatting.
         /// </summary>
         /// <param name="comment">
@@ -1674,22 +1763,16 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
         protected static XmlEmptyElementSyntax XmlEmptyElement(string tag) => SyntaxFactory.XmlEmptyElement(tag);
 
         /// <summary>
-        /// Creates an empty XML text with leading XML comment trivia.
+        /// Creates an empty XML text with XML comment trivia.
         /// </summary>
         /// <returns>
-        /// The empty XML text with a new line and leading XML comment.
+        /// The empty XML text with XML comment trivia.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected static XmlTextSyntax NewLineXmlText() => XmlText().WithLeadingXmlComment();
-
-        /// <summary>
-        /// Creates an empty XML text with trailing XML comment trivia.
-        /// </summary>
-        /// <returns>
-        /// The empty XML text with trailing XML comment.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected static XmlTextSyntax TrailingNewLineXmlText() => XmlText().WithTrailingXmlComment();
+        protected static XmlTextSyntax NewLineXmlText()
+        {
+            return SyntaxFactory.XmlText(SyntaxFactory.XmlTextNewLine(Constants.EnvironmentNewLine));
+        }
 
         /// <summary>
         /// Creates an empty XML text.
@@ -1842,60 +1925,6 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
 //// ncrunch: rdi off
 
-        /// <summary>
-        /// Creates an XML element with adjacent text nodes merged into single text nodes.
-        /// </summary>
-        /// <param name="comment">
-        /// The XML element to update.
-        /// </param>
-        /// <returns>
-        /// The XML element with adjacent text nodes combined, or the original element if no adjacent text nodes were found.
-        /// </returns>
-        private static XmlElementSyntax CombineTexts(XmlElementSyntax comment)
-        {
-            var contents = comment.Content;
-            var contentsCount = contents.Count - 2; // risky operation, fails when 'contents' gets re-assigned so perform a careful review of the code
-
-            if (contentsCount >= 0)
-            {
-                var modified = false;
-
-                for (var index = 0; index <= contentsCount; index++)
-                {
-                    if (contents[index + 1] is XmlTextSyntax nextText && contents[index] is XmlTextSyntax currentText)
-                    {
-                        var currentTextTokens = currentText.TextTokens.ToList();
-                        var count = currentTextTokens.Count;
-                        var nextTextTokens = nextText.TextTokens;
-
-                        var lastToken = currentTextTokens[count - 1];
-                        var firstToken = nextTextTokens[0];
-
-                        var token = lastToken.WithText(lastToken.Text + firstToken.Text)
-                                             .WithLeadingTriviaFrom(lastToken)
-                                             .WithTrailingTriviaFrom(firstToken);
-
-                        currentTextTokens[count - 1] = token;
-
-                        currentTextTokens.AddRange(nextTextTokens.Skip(1));
-
-                        var newText = currentText.WithTextTokens(currentTextTokens.ToTokenList());
-
-                        contents = contents.Replace(currentText, newText).RemoveAt(index + 1);
-                        contentsCount = contents.Count - 2; // risky operation, fails when 'contents' gets re-assigned
-
-                        modified = true;
-                    }
-                }
-
-                if (modified)
-                {
-                    return comment.WithContent(contents);
-                }
-            }
-
-            return comment;
-        }
 //// ncrunch: rdi default
     }
 }

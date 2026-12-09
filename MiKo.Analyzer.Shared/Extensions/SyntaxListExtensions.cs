@@ -779,6 +779,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A collection of XML node syntaxes with the first element having a leading XML comment.
         /// </returns>
+        /// <seealso cref="WithTrailingXmlComment"/>
         internal static SyntaxList<XmlNodeSyntax> WithLeadingXmlComment(this in SyntaxList<XmlNodeSyntax> values)
         {
             var value = values[0];
@@ -1051,6 +1052,7 @@ namespace MiKoSolutions.Analyzers
         /// <returns>
         /// A collection of XML node syntaxes with the last element having a trailing XML comment.
         /// </returns>
+        /// <seealso cref="WithLeadingXmlComment"/>
         internal static SyntaxList<XmlNodeSyntax> WithTrailingXmlComment(this in SyntaxList<XmlNodeSyntax> values) => values.Replace(values.Last(), values.Last().WithoutTrailingTrivia().WithTrailingXmlComment());
     }
 }

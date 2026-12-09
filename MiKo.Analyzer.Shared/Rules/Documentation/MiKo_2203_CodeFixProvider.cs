@@ -26,7 +26,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var endingTerm = Constants.Comments.Guids[0];
             var endingReplacement = SingleReplacementTerm;
 
-            var text = issue.Location.GetText();
+            var text = issue.GetSquiggledText();
 
             if (text.EndsWith("S", StringComparison.OrdinalIgnoreCase))
             {

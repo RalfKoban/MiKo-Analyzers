@@ -514,7 +514,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                new Pair(" creating create ", " creating "),
 
                                                                // fix-ups for instances map
-                                                               new Pair(" of the s ", " "),
+                                                               new Pair(" of the s ", Constants.SingleSpace),
                                                                new Pair(" of the  a new ", " of the "),
                                                                new Pair(" of the  an new ", " of the "),
                                                                new Pair(" of the  new ", " of the "),
@@ -523,7 +523,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                new Pair(" of the  and return ", " of "),
                                                                new Pair(" of the  and provide ", " of "),
                                                                new Pair(" of the  and initialize ", " of "),
-                                                               new Pair(" of the  and set up ", " "),
+                                                               new Pair(" of the  and set up ", Constants.SingleSpace),
                                                                new Pair(" of the  instances of ", " of "),
                                                                new Pair(" of the  instances of the ", " of the "),
                                                                new Pair(" instances and sets up ", " instances "),
@@ -549,7 +549,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                new Pair(" of the a ", " of the "),
                                                                new Pair("the the the", "the"),
                                                                new Pair("the the", "the"),
-                                                               new Pair("  ", " "),
+                                                               new Pair("  ", Constants.SingleSpace),
                                                            },
                                                        _ => _.ToArray(__ => __.Key));
 
@@ -1286,11 +1286,11 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     {
                         var lowerBuilder = phrase.AsCachedBuilder();
                         set.Add(lowerBuilder.Replace("method", "function").ToString());
-                        set.Add(lowerBuilder.Replace("s ", " ").Replace("Thi ", "This ").ToStringAndRelease());
+                        set.Add(lowerBuilder.Replace("s ", Constants.SingleSpace).Replace("Thi ", "This ").ToStringAndRelease());
 
                         var upperBuilder = phrase.AsCachedBuilder();
                         set.Add(upperBuilder.Replace("Method", "Function").ToString());
-                        set.Add(upperBuilder.Replace("s ", " ").Replace("Thi ", "This ").ToStringAndRelease());
+                        set.Add(upperBuilder.Replace("s ", Constants.SingleSpace).Replace("Thi ", "This ").ToStringAndRelease());
                     }
 
                     var strangeStartingPhrases = new[]

@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -32,16 +30,9 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                Constants.XmlTag.Value,
                                                            };
 
-        private static readonly HashSet<string> EmptyTags = new HashSet<string>
-                                                                {
-                                                                    Constants.XmlTag.Para,
-                                                                };
-
         private static readonly Pair[] AddSpacesBoth = { new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceBefore), new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceAfter) };
         private static readonly Pair[] AddSpacesBefore = { new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceBefore) };
         private static readonly Pair[] AddSpacesAfter = { new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceAfter) };
-
-        private static readonly SyntaxKind[] ProblematicSiblingKinds = { SyntaxKind.XmlElementStartTag, SyntaxKind.XmlElementEndTag, SyntaxKind.XmlEmptyElement };
 
         public MiKo_2224_DocumentationPlacesContentsOnSeparateLineAnalyzer() : base(Id)
         {
@@ -49,48 +40,11 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         protected override IReadOnlyList<Diagnostic> AnalyzeComment(DocumentationCommentTriviaSyntax comment, ISymbol symbol, SemanticModel semanticModel)
         {
-            var lines = new HashSet<int>();
-
-            var emptyElements = new List<XmlEmptyElementSyntax>();
-            var elements = new List<XmlElementSyntax>();
-
-            foreach (var node in comment.DescendantNodes<XmlNodeSyntax>())
-            {
-                switch (node)
-                {
-                    case XmlEmptyElementSyntax emptyElement:
-                        emptyElements.Add(emptyElement);
-
-                        break;
-
-                    case XmlElementSyntax element:
-                        elements.Add(element);
-
-                        break;
-                }
-            }
-
-            var cache = new Dictionary<SyntaxNode, int>();
-
-            // first loop over the elements to collect all lines that are also required to check for the empty elements, then loop over the empty ones
             List<Diagnostic> results = null;
 
-            foreach (var element in elements)
+            foreach (var node in comment.DescendantNodes())
             {
-                foreach (var issue in AnalyzeXmlElement(element, lines, cache))
-                {
-                    if (results is null)
-                    {
-                        results = new List<Diagnostic>(1);
-                    }
-
-                    results.Add(issue);
-                }
-            }
-
-            foreach (var element in emptyElements)
-            {
-                var issue = AnalyzeEmptyXmlElement(element, lines, cache);
+                var issue = AnalyzeNode(node);
 
                 if (issue is null)
                 {
@@ -105,173 +59,258 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 results.Add(issue);
             }
 
-            cache.Clear();
-
             return (IReadOnlyList<Diagnostic>)results ?? Array.Empty<Diagnostic>();
         }
 
-        private static bool IsOnSameLine(XmlTextSyntax text, params int[] lines)
+        private static bool IsSpecialParaOrPhrase(XmlElementSyntax element) => element.GetTextTrimmed().Equals(Constants.Comments.SpecialOrPhrase.AsSpan(), StringComparison.OrdinalIgnoreCase);
+
+        private Diagnostic AnalyzeNode(SyntaxNode node)
         {
-            var textTokens = text.TextTokens;
-
-            // keep in local variable to avoid multiple requests (see Roslyn implementation)
-            for (int index = 0, textTokensCount = textTokens.Count; index < textTokensCount; index++)
+            switch (node)
             {
-                var token = textTokens[index];
+                case XmlElementStartTagSyntax startTag:
+                    return AnalyzeXmlStartTag(startTag);
 
-                if (token.Text.IsNullOrWhiteSpace())
-                {
-                    // ignore that
-                    continue;
-                }
+                case XmlElementEndTagSyntax endTag:
+                    return AnalyzeXmlEndTag(endTag);
 
-                var span = token.GetLineSpan();
+                case XmlEmptyElementSyntax emptyElement:
+                    return AnalyzeEmptyXmlElement(emptyElement);
 
-                if (lines.Contains(span.StartLinePosition.Line) || lines.Contains(span.EndLinePosition.Line))
-                {
-                    // seems that we have either some text before or after the line
-                    return true;
-                }
+                default:
+                    return null;
             }
-
-            return false;
         }
 
-        private static bool IsOnSameLine(in SyntaxList<XmlNodeSyntax> contents, Dictionary<SyntaxNode, int> cache, params int[] lines)
+        private Diagnostic AnalyzeXmlStartTag(XmlElementStartTagSyntax tag)
         {
-            // keep in local variable to avoid multiple requests (see Roslyn implementation)
-            for (int index = 0, contentsCount = contents.Count; index < contentsCount; index++)
-            {
-                var content = contents[index];
-
-                if (content is XmlTextSyntax text)
-                {
-                    if (IsOnSameLine(text, lines))
-                    {
-                        return true;
-                    }
-                }
-                else
-                {
-                    var line = GetStartingLineCached(content, cache);
-
-                    if (lines.Contains(line))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        private static Pair[] CreateProperties(in bool onSameLineAsTextBefore, in bool onSameLineAsTextAfter)
-        {
-            if (onSameLineAsTextBefore)
-            {
-                return onSameLineAsTextAfter ? AddSpacesBoth : AddSpacesBefore;
-            }
-
-            return onSameLineAsTextAfter ? AddSpacesAfter : Array.Empty<Pair>();
-        }
-
-        private static int GetStartingLineCached(SyntaxNode node, Dictionary<SyntaxNode, int> cache)
-        {
-            if (cache.TryGetValue(node, out var result))
-            {
-                return result;
-            }
-
-            var line = node.GetStartingLine();
-
-            cache[node] = line;
-
-            return line;
-        }
-
-        private IEnumerable<Diagnostic> AnalyzeXmlElement(XmlElementSyntax element, HashSet<int> lines, Dictionary<SyntaxNode, int> cache)
-        {
-            var elementName = element.GetName();
+            var elementName = tag.GetName();
 
             if (Tags.Contains(elementName) is false)
             {
-                // that is allowed
-                return Array.Empty<Diagnostic>();
+                return null; // that is allowed
             }
 
-            if (elementName is Constants.XmlTag.Para && element.GetTextTrimmed().Equals(Constants.Comments.SpecialOrPhrase.AsSpan(), StringComparison.OrdinalIgnoreCase))
+            if (elementName is Constants.XmlTag.Para && IsSpecialParaOrPhrase(tag.Parent as XmlElementSyntax))
             {
-                // that is allowed
-                return Array.Empty<Diagnostic>();
+                return null; // that is allowed
             }
 
-            return AnalyzeXmlElement(element, lines, element.StartTag, element.EndTag, cache);
-        }
+            var breakBefore = AddLineBreakBefore(tag);
+            bool breakAfter = AddLineBreakAfter(tag);
 
-        private IEnumerable<Diagnostic> AnalyzeXmlElement(XmlElementSyntax element, HashSet<int> lines, XmlElementStartTagSyntax startTag, XmlElementEndTagSyntax endTag, Dictionary<SyntaxNode, int> cache)
-        {
-            var startTagLine = GetStartingLineCached(startTag, cache);
-            var endTagLine = GetStartingLineCached(endTag, cache);
-
-            var startLineOnSeparateLine = lines.Add(startTagLine);
-            var endLineOnSeparateLine = lines.Add(endTagLine);
-
-            if (startLineOnSeparateLine)
+            if (breakBefore || breakAfter)
             {
-                if (IsOnSameLine(element.Content, cache, startTagLine))
+                if (breakBefore && breakAfter)
                 {
-                    yield return Issue(element.StartTag);
+                    return Issue(tag, AddSpacesBoth);
                 }
-            }
-            else
-            {
-                yield return Issue(element.StartTag);
-            }
 
-            if (endLineOnSeparateLine)
-            {
-                if (IsOnSameLine(element.Content, cache, endTagLine))
-                {
-                    yield return Issue(element.EndTag);
-                }
-            }
-            else
-            {
-                yield return Issue(element.EndTag);
-            }
-        }
-
-        private Diagnostic AnalyzeEmptyXmlElement(XmlEmptyElementSyntax element, HashSet<int> lines, Dictionary<SyntaxNode, int> cache)
-        {
-            if (EmptyTags.Contains(element.GetName()))
-            {
-                var startingLine = GetStartingLineCached(element, cache);
-
-                var previousSibling = element.PreviousSibling();
-                var nextSibling = element.NextSibling();
-
-                if (lines.Add(startingLine))
-                {
-                    var onSameLineAsTextBefore = previousSibling is XmlTextSyntax previousText && IsOnSameLine(previousText, startingLine);
-                    var onSameLineAsTextAfter = nextSibling is XmlTextSyntax nextText && IsOnSameLine(nextText, startingLine);
-
-                    if (onSameLineAsTextBefore || onSameLineAsTextAfter)
-                    {
-                        var properties = CreateProperties(onSameLineAsTextBefore, onSameLineAsTextAfter);
-
-                        return Issue(element, properties);
-                    }
-                }
-                else
-                {
-                    // seems like it is already on same line with another one
-                    var properties = CreateProperties(previousSibling.IsAnyKind(ProblematicSiblingKinds), nextSibling.IsAnyKind(ProblematicSiblingKinds));
-
-                    return Issue(element, properties);
-                }
+                return breakBefore
+                       ? Issue(tag, AddSpacesBefore)
+                       : Issue(tag, AddSpacesAfter);
             }
 
             return null;
+
+            bool AddLineBreakBefore(XmlElementStartTagSyntax startTag)
+            {
+                var sibling = startTag.Parent.PreviousSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                    {
+                        return startTag.IsOnSameLineAsEndOf(sibling);
+                    }
+
+                    case XmlTextSyntax text when startTag.IsOnSameLineAsEndOf(text):
+                    {
+                        if (text.EndsWithWhitespaceOnlyTextWithEndOfLine())
+                        {
+                            return false;
+                        }
+
+                        var other = sibling.PreviousSibling();
+
+                        return other != null; // we have another sibling, so we need a line break here
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
+
+            bool AddLineBreakAfter(XmlElementStartTagSyntax startTag)
+            {
+                var sibling = startTag.NextSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                        return false; // no line break needed here for the start tag
+
+                    case XmlTextSyntax text when text.IsOnSameLineAsEndOf(startTag):
+                    {
+                        return text.StartsWithWhitespaceOnlyTextWithEndOfLine() is false;
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
+        }
+
+        private Diagnostic AnalyzeXmlEndTag(XmlElementEndTagSyntax tag)
+        {
+            var elementName = tag.GetName();
+
+            if (Tags.Contains(elementName) is false)
+            {
+                return null; // that is allowed
+            }
+
+            if (elementName is Constants.XmlTag.Para && IsSpecialParaOrPhrase(tag.Parent as XmlElementSyntax))
+            {
+                return null; // that is allowed
+            }
+
+            var breakBefore = AddLineBreakBefore(tag);
+            bool breakAfter = AddLineBreakAfter(tag);
+
+            if (breakBefore || breakAfter)
+            {
+                if (breakBefore && breakAfter)
+                {
+                    return Issue(tag, AddSpacesBoth);
+                }
+
+                return breakBefore
+                       ? Issue(tag, AddSpacesBefore)
+                       : Issue(tag, AddSpacesAfter);
+            }
+
+            return null;
+
+            bool AddLineBreakBefore(XmlElementEndTagSyntax endTag)
+            {
+                var sibling = endTag.PreviousSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                    {
+                        return endTag.IsOnSameLineAsEndOf(sibling);
+                    }
+
+                    case XmlTextSyntax text when endTag.IsOnSameLineAsEndOf(text):
+                    {
+                        return text.EndsWithWhitespaceOnlyTextWithEndOfLine() is false;
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
+
+            bool AddLineBreakAfter(XmlElementEndTagSyntax endTag)
+            {
+                var sibling = endTag.Parent.NextSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                    {
+                        return false;
+                    }
+
+                    case XmlTextSyntax text:
+                    {
+                        return text.StartsWithWhitespaceOnlyTextWithEndOfLine() is false;
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
+        }
+
+        private Diagnostic AnalyzeEmptyXmlElement(XmlEmptyElementSyntax element)
+        {
+            var breakBefore = AddLineBreakBefore(element);
+            bool breakAfter = AddLineBreakAfter(element);
+
+            if (breakBefore || breakAfter)
+            {
+                if (breakBefore && breakAfter)
+                {
+                    return Issue(element, AddSpacesBoth);
+                }
+
+                return breakBefore
+                       ? Issue(element, AddSpacesBefore)
+                       : Issue(element, AddSpacesAfter);
+            }
+
+            return null;
+
+            bool AddLineBreakBefore(XmlEmptyElementSyntax empty)
+            {
+                var sibling = empty.PreviousSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                    {
+                        return empty.IsOnSameLineAsEndOf(sibling);
+                    }
+
+                    case XmlTextSyntax text when empty.IsOnSameLineAsEndOf(text):
+                    {
+                        return text.EndsWithWhitespaceOnlyTextWithEndOfLine() is false;
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
+
+            bool AddLineBreakAfter(XmlEmptyElementSyntax empty)
+            {
+                var sibling = empty.NextSibling();
+
+                switch (sibling)
+                {
+                    case XmlElementStartTagSyntax _:
+                    case XmlElementEndTagSyntax _:
+                    case XmlEmptyElementSyntax _:
+                    case XmlElementSyntax _:
+                        return false;
+
+                    case XmlTextSyntax text:
+                    {
+                        return text.StartsWithWhitespaceOnlyTextWithEndOfLine() is false;
+                    }
+
+                    default:
+                        return false; // TODO RKN: Let's see why
+                }
+            }
         }
     }
 }

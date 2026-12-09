@@ -32,7 +32,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     {
                         var currentToken = tokens[i];
 
-                        if (currentToken.IsKind(SyntaxKind.XmlTextLiteralToken) && currentToken.LeadingTrivia.Any(SyntaxKind.DocumentationCommentExteriorTrivia) && currentToken.ValueText.IsNullOrWhiteSpace())
+                        if (currentToken.IsWhiteSpaceOnlyXmlText() && currentToken.LeadingTrivia.Any(SyntaxKind.DocumentationCommentExteriorTrivia))
                         {
                             var nextToken = tokens[i + 1];
 

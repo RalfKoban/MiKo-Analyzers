@@ -14,8 +14,6 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         protected override SyntaxToken GetUpdatedToken(in SyntaxToken token, Diagnostic issue)
         {
-            var issueLocation = issue.Location;
-
             var leadingTrivia = token.LeadingTrivia;
             var leadingTriviaCount = leadingTrivia.Count;
 
@@ -23,7 +21,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             {
                 var trivia = leadingTrivia[index];
 
-                if (trivia.GetLocation().Equals(issueLocation))
+                if (issue.IsReportedFor(trivia))
                 {
                     return token.WithLeadingTrivia(leadingTrivia.RemoveAt(index - 1));
                 }

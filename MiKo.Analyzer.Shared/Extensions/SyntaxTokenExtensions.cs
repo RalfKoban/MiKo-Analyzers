@@ -557,21 +557,6 @@ namespace MiKoSolutions.Analyzers
         internal static bool IsKind(this in SyntaxToken value, in SyntaxKind kind) => value.RawKind == (int)kind;
 
         /// <summary>
-        /// Determines whether the syntax token is located at the specified location.
-        /// </summary>
-        /// <param name="value">
-        /// The syntax token to examine.
-        /// </param>
-        /// <param name="location">
-        /// The location to compare with.
-        /// </param>
-        /// <returns>
-        /// <see langword="true"/> if the token is at the specified location; otherwise, <see langword="false"/>.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static bool IsLocatedAt(this in SyntaxToken value, Location location) => value.GetLocation().Equals(location);
-
-        /// <summary>
         /// Determines whether the syntax token is on the same line as the specified syntax node.
         /// </summary>
         /// <param name="value">
@@ -710,6 +695,17 @@ namespace MiKoSolutions.Analyzers
 
             return false;
         }
+
+        /// <summary>
+        /// Determines whether the syntax token is part of an XML documentation comment and is either empty or consists only of white-spaces.
+        /// </summary>
+        /// <param name="value">
+        /// The syntax token to examine.
+        /// </param>
+        /// <returns>
+        /// <see langword="true"/> if the token is part of an XML documentation comment and is either empty or consists only of white-spaces; otherwise, <see langword="false"/>.
+        /// </returns>
+        internal static bool IsWhiteSpaceOnlyXmlText(this in SyntaxToken value) => value.IsKind(SyntaxKind.XmlTextLiteralToken) && value.ValueText.IsNullOrWhiteSpace();
 
         /// <summary>
         /// Filters the source tokens for those of the specified kind.

@@ -28,7 +28,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var endingTerm = Constants.Comments.IdTerm;
             var endingReplacement = SingleReplacementTerm;
 
-            var text = issue.Location.GetText();
+            var text = issue.GetSquiggledText();
 
             if (IsPlural(text))
             {

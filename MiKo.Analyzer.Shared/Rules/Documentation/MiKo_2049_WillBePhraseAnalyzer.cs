@@ -143,7 +143,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 // ReSharper disable once LoopCanBePartlyConvertedToQuery
                 foreach (var issue in AnalyzeForSpecialPhrase(token, WillPhraseStartUpperCase, _ => Verbalizer.MakeThirdPersonSingularVerb(_.ToUpperCaseAt(0))))
                 {
-                    var text = issue.Location.GetText().ToLowerCase();
+                    var text = issue.GetSquiggledText().ToLowerCase();
 
                     if (text.Contains(AcceptedPhrase) is false)
                     {
@@ -155,7 +155,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 // ReSharper disable once LoopCanBePartlyConvertedToQuery
                 foreach (var issue in AnalyzeForSpecialPhrase(token, WillPhrase, Verbalizer.MakeThirdPersonSingularVerb))
                 {
-                    var text = issue.Location.GetText().ToLowerCase();
+                    var text = issue.GetSquiggledText().ToLowerCase();
 
                     if (text.Contains(AcceptedPhrase) is false && text.ContainsAny(PhrasesMapKeys, StringComparison.OrdinalIgnoreCase) is false)
                     {
