@@ -12,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
     {
         public const string Id = "MiKo_2224";
 
-        private static readonly HashSet<string> Tags = new HashSet<string>
+        private static readonly HashSet<string> Tags = new HashSet<string>(StringComparer.Ordinal)
                                                            {
                                                                Constants.XmlTag.Content,
                                                                Constants.XmlTag.Example,
@@ -29,6 +29,15 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                Constants.XmlTag.TypeParam,
                                                                Constants.XmlTag.Value,
                                                            };
+
+        private static readonly HashSet<string> AllowedEmptyTagsWithinTexts = new HashSet<string>(StringComparer.Ordinal)
+                                                                                  {
+                                                                                      Constants.XmlTag.See,
+                                                                                      Constants.XmlTag.ParamRef,
+                                                                                      Constants.XmlTag.TypeParamRef,
+                                                                                      Constants.XmlTag.C,
+                                                                                      Constants.XmlTag.Code,
+                                                                                  };
 
         private static readonly Pair[] AddSpacesBoth = { new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceBefore), new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceAfter) };
         private static readonly Pair[] AddSpacesBefore = { new Pair(Constants.AnalyzerCodeFixSharedData.AddSpaceBefore) };
@@ -53,7 +62,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                 if (results is null)
                 {
-                    results = new List<Diagnostic>(1);
+                    results = new List<Diagnostic>(8); // it's likely that when we have an issue, we have multiple, hence we set the initial capacity to 8
                 }
 
                 results.Add(issue);
@@ -249,6 +258,17 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private Diagnostic AnalyzeEmptyXmlElement(XmlEmptyElementSyntax element)
         {
+            if (IsSingleItem(element))
+            {
+                return null; // that is allowed as it is the only element
+            }
+
+            if (IsAllowedWithinText(element))
+            {
+                // ignore when surrounded with texts
+                return null;
+            }
+
             var breakBefore = AddLineBreakBefore(element);
             bool breakAfter = AddLineBreakAfter(element);
 
@@ -311,6 +331,27 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                         return false; // TODO RKN: Let's see why
                 }
             }
+
+            bool IsSingleItem(XmlEmptyElementSyntax empty)
+            {
+                foreach (var sibling in empty.Parent?.ChildNodes() ?? Array.Empty<SyntaxNode>())
+                {
+                    switch (sibling)
+                    {
+                        case XmlElementStartTagSyntax _:
+                        case XmlElementEndTagSyntax _:
+                        case XmlEmptyElementSyntax e when e != empty:
+                        case XmlElementSyntax _:
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                return true;
+            }
+
+            bool IsAllowedWithinText(XmlEmptyElementSyntax empty) => AllowedEmptyTagsWithinTexts.Contains(empty.GetName()) && empty.PreviousSibling() is XmlTextSyntax && empty.NextSibling() is XmlTextSyntax;
         }
     }
 }
