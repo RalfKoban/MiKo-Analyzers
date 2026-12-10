@@ -20,7 +20,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
                                                         "Are",
                                                     };
 
-        private static readonly HashSet<string> WellKnownNames = new HashSet<string>
+        private static readonly HashSet<string> WellKnownNames = new HashSet<string>(StringComparer.Ordinal)
                                                                      {
                                                                          nameof(string.IsNullOrEmpty),
                                                                          nameof(string.IsNullOrWhiteSpace),

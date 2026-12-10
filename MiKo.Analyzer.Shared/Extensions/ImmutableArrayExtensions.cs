@@ -257,6 +257,39 @@ namespace MiKoSolutions.Analyzers
             return result;
         }
 
+//// ncrunch: no coverage start
+
+        /// <summary>
+        /// Converts the elements of the specified <see cref="ImmutableArray{TSource}"/> to a <see cref="HashSet{TResult}"/> of <see cref="string"/>s by applying the specified selector callback to each element.
+        /// </summary>
+        /// <typeparam name="TSource">
+        /// The type of elements in the source immutable array.
+        /// </typeparam>
+        /// <param name="source">
+        /// The immutable array whose elements are to be converted.
+        /// </param>
+        /// <param name="selector">
+        /// A transformation to apply to each element.
+        /// </param>
+        /// <returns>
+        /// A <see cref="HashSet{TResult}"/> that contains the transformed elements from the source immutable array.
+        /// </returns>
+        internal static HashSet<string> ToHashSet<TSource>(this in ImmutableArray<TSource> source, Func<TSource, string> selector)
+        {
+            var result = new HashSet<string>(StringComparer.Ordinal);
+            var length = source.Length;
+
+            if (length > 0)
+            {
+                for (var index = 0; index < length; index++)
+                {
+                    result.Add(selector(source[index]));
+                }
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Converts the elements of the specified <see cref="ImmutableArray{TSource}"/> to a <see cref="HashSet{TResult}"/> by applying the specified selector callback to each element.
         /// </summary>
@@ -290,5 +323,7 @@ namespace MiKoSolutions.Analyzers
 
             return result;
         }
+
+//// ncrunch: no coverage end
     }
 }

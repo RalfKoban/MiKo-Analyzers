@@ -16,7 +16,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static readonly string[] Terms = { "?", "!" };
 
-        private static readonly HashSet<string> AllowedTags = new HashSet<string>
+        private static readonly HashSet<string> AllowedTags = new HashSet<string>(StringComparer.Ordinal)
                                                                   {
                                                                       Constants.XmlTag.C,
                                                                       Constants.XmlTag.Code,

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Composition;
 using System.Linq;
 using System.Threading;
@@ -58,7 +59,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                               };
             var verbs = new[] { "fired", "raised", "caused", "triggerd", "triggered", "occurred", "occured", "notifying", "notfying", "informing", "invoked", "invoking", "sent", "sending" };
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var verb in verbs)
             {

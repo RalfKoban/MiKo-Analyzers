@@ -16,7 +16,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3037";
 
-        private static readonly HashSet<string> Names = new HashSet<string>
+        private static readonly HashSet<string> Names = new HashSet<string>(StringComparer.Ordinal)
                                                             {
                                                                 nameof(Task.Wait),
                                                                 nameof(WaitHandle.WaitOne),

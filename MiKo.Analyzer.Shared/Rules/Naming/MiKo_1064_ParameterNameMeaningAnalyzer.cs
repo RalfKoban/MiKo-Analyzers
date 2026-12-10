@@ -11,7 +11,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         public const string Id = "MiKo_1064";
 
-        private static readonly HashSet<string> WellknownNames = new HashSet<string>
+        private static readonly HashSet<string> WellknownNames = new HashSet<string>(StringComparer.Ordinal)
                                                                      {
                                                                          Constants.Names.command,
                                                                          "cancellationToken",

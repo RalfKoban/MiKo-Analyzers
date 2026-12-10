@@ -13,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3012";
 
-        private static readonly HashSet<string> AllowedExceptionTypes = new HashSet<string>
+        private static readonly HashSet<string> AllowedExceptionTypes = new HashSet<string>(StringComparer.Ordinal)
                                                                             {
                                                                                 nameof(ArgumentOutOfRangeException),
                                                                                 nameof(InvalidEnumArgumentException),

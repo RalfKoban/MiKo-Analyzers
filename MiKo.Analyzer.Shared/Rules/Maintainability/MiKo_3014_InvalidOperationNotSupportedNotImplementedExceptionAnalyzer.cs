@@ -12,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3014";
 
-        private static readonly HashSet<string> AllowedExceptionTypes = new HashSet<string>
+        private static readonly HashSet<string> AllowedExceptionTypes = new HashSet<string>(StringComparer.Ordinal)
                                                                             {
                                                                                 nameof(InvalidOperationException),
                                                                                 nameof(NotImplementedException),

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -229,7 +230,7 @@ public class TestMe
                                    "<seealso>Bla</seealso>",
                                ];
 
-            var results = new HashSet<string>(phrases);
+            var results = new HashSet<string>(phrases, StringComparer.Ordinal);
             results.AddRange(phrases.Select(_ => _.Replace(" ", string.Empty)));
 
             return [.. results];

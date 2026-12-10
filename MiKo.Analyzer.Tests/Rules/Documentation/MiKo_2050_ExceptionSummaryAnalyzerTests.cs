@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -1256,7 +1257,7 @@ public sealed class BlaBlaException : Exception
             string[] verbs = ["that is thrown", "which is thrown", "is thrown", "thrown", "thrown", "to throw", "that is fired", "which is fired", "fired", "to fire"];
             string[] conditions = ["if", "when", "in case"];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var start in starts)
             {

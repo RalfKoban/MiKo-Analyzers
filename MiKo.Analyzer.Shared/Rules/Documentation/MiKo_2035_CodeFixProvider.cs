@@ -17,7 +17,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
     [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(MiKo_2035_CodeFixProvider)), Shared]
     public sealed class MiKo_2035_CodeFixProvider : ReturnTypeDocumentationCodeFixProvider
     {
-        private static readonly HashSet<string> WellKnownTypeNames = new HashSet<string>
+        private static readonly HashSet<string> WellKnownTypeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                          {
                                                                              "string",
                                                                              nameof(String),

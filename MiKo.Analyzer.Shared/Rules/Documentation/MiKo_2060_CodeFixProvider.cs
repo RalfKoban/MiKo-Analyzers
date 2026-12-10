@@ -774,7 +774,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                   "es that returns ", "ethods that returns ", "es which returns ", "ethods which returns ",
                                                   //// accept phrases such as "to provide that/which is/are" as they are unusual but valid texts
                                               };
-                    var strangeTextsSet = new HashSet<string>(rawStrangeTexts);
+                    var strangeTextsSet = new HashSet<string>(rawStrangeTexts, StringComparer.Ordinal);
 
                     foreach (var raw in rawStrangeTexts)
                     {
@@ -940,7 +940,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                 HashSet<string> AllContinuations()
                 {
-                    var set = new HashSet<string>();
+                    var set = new HashSet<string>(StringComparer.Ordinal);
 
                     var continuations = new[]
                                             {
@@ -1262,7 +1262,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     }
 
                     // avoid duplicates
-                    var set = new HashSet<string>(startingPhrases);
+                    var set = new HashSet<string>(startingPhrases, StringComparer.Ordinal);
 
                     var strangeMethodPhrases = new[]
                                                    {

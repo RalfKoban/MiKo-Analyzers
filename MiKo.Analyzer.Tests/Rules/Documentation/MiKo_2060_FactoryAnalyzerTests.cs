@@ -755,7 +755,7 @@ internal interface IFactory
             //     buildingPhrases.Add(phrase.AsCachedBuilder().Replace("creation", "building").Replace("creating", "building").Replace("create", "build").ToStringAndRelease());
             //     providingPhrases.Add(phrase.AsCachedBuilder().Replace("creation", "providing").Replace("creating", "providing").Replace("create", "provide").ToStringAndRelease());
             // }
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var startingPhrase in startingPhrases) //// .Concat(constructionPhrases).Concat(buildingPhrases).Concat(providingPhrases))
             {
@@ -777,7 +777,7 @@ internal interface IFactory
                 }
             }
 
-            var strangePhrases = new HashSet<string>
+            var strangePhrases = new HashSet<string>(StringComparer.Ordinal)
                                      {
                                          // "a instance",
                                          // "a new instances",
@@ -909,7 +909,7 @@ internal interface IFactory
                              ];
             string[] followUps = ["a instance of the", "a instance of", "a new instance of the", "a new instance of", "a new", "a", "an instance of the", "an instance of", "instances of the", "instances of", "new instances of the", "new instances of"];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var verb in verbs)
             {
@@ -937,7 +937,7 @@ internal interface IFactory
                              ];
             string[] followUps = ["a instance of the", "a instance of", "a new instance of the", "a new instance of", "a new", "a", "an instance of the", "an instance of", "instances of the", "instances of", "new instances of the", "new instances of"];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var verb in verbs)
             {

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -65,7 +66,7 @@ public class TestMe
         [ExcludeFromCodeCoverage]
         private static string[] CreateWrongNames(string[] names)
         {
-            var allNames = new HashSet<string>(names);
+            var allNames = new HashSet<string>(names, StringComparer.Ordinal);
 
             foreach (var n in names)
             {

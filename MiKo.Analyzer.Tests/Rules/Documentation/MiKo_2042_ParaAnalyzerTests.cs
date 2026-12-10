@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -255,7 +256,7 @@ public class TestMe
         {
             string[] tokens = ["<p>Whatever.</p>", "<p/>", "<p />"];
 
-            var results = new HashSet<string>(2 * tokens.Length);
+            var results = new HashSet<string>(2 * tokens.Length, StringComparer.Ordinal);
 
             foreach (var token in tokens)
             {

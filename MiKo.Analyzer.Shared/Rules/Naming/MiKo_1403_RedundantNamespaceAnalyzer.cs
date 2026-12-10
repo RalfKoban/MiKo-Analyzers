@@ -24,7 +24,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
 
             List<Diagnostic> issues = null;
 
-            var knownNamespaces = new HashSet<string>();
+            var knownNamespaces = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var name in namespaceNames)
             {

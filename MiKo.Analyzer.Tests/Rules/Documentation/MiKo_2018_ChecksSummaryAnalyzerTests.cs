@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
@@ -528,8 +529,8 @@ public class TestMe
         [ExcludeFromCodeCoverage]
         private static string[] CreateAmbiguousPhrases(string[] phrases)
         {
-            var results = new HashSet<string>(phrases);
-            results.AddRange(phrases.Select(_ => _.ToUpper(CultureInfo.CurrentCulture)));
+            var results = new HashSet<string>(phrases, StringComparer.Ordinal);
+            results.AddRange(phrases.Select(_ => _.ToUpperInvariant()));
             results.AddRange(phrases.Select(_ => "Asynchronously " + _.ToLowerCaseAt(0)));
             results.AddRange(phrases.Select(_ => "Asynchronously " + _.ToUpperCaseAt(0)));
 

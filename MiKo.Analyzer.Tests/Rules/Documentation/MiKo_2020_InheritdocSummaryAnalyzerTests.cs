@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -375,7 +376,7 @@ class TestMe : ITestMe
                                    "<seealso cref='" + marker + "' />",
                                ];
 
-            var results = new HashSet<string>(phrases);
+            var results = new HashSet<string>(phrases, StringComparer.Ordinal);
             results.AddRange(phrases.Select(_ => _ + "."));
             results.AddRange(phrases.Select(_ => "see " + _ + "."));
             results.AddRange(phrases.Select(_ => "See " + _ + "."));

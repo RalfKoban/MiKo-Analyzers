@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -154,7 +155,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                     " where the Task's Result ",
                                 };
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var start in starts)
             {

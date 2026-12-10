@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -12,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3046";
 
-        private static readonly HashSet<string> ApplicableMethodNames = new HashSet<string>
+        private static readonly HashSet<string> ApplicableMethodNames = new HashSet<string>(StringComparer.Ordinal)
                                                                             {
                                                                                 "NotifyPropertyChanged",
                                                                                 "NotifyPropertyChanging",

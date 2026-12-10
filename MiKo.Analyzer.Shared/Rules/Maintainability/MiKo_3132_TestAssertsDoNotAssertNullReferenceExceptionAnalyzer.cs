@@ -13,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3132";
 
-        private static readonly HashSet<string> AssertionMethods = new HashSet<string>
+        private static readonly HashSet<string> AssertionMethods = new HashSet<string>(StringComparer.Ordinal)
                                                                        {
                                                                            "That",
                                                                            "Catch",

@@ -98,7 +98,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                                },
                                                                            _ => GetTermsForQuickLookup(_));
 
-        private static readonly HashSet<string> Tags = new HashSet<string>
+        private static readonly HashSet<string> Tags = new HashSet<string>(StringComparer.Ordinal)
                                                            {
                                                                Constants.XmlTag.Summary,
                                                                Constants.XmlTag.Content,
@@ -1099,7 +1099,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
             var conjunctions = new[] { "/", " and ", " And ", " AND ", " or ", " Or ", " OR " };
 
-            var starts = new HashSet<string>();
+            var starts = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var conjunction in conjunctions)
             {

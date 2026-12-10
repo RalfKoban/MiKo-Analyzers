@@ -13,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3010";
 
-        private static readonly HashSet<string> ForbiddenExceptionTypes = new HashSet<string>
+        private static readonly HashSet<string> ForbiddenExceptionTypes = new HashSet<string>(StringComparer.Ordinal)
                                                                               {
                                                                                   nameof(Exception),
                                                                                   nameof(AccessViolationException),

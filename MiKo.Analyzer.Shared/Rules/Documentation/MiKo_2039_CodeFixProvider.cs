@@ -19,7 +19,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static readonly ReplacementMap ReplacementMap = new ReplacementMap("MiKo_2039", CreateReplacementMapKeys().OrderDescendingByLengthAndText().ToArray(_ => new Pair(_)), _ => GetTermsForQuickLookup(_));
 
-        private static readonly HashSet<string> Tags = new HashSet<string>
+        private static readonly HashSet<string> Tags = new HashSet<string>(StringComparer.Ordinal)
                                                            {
                                                                Constants.XmlTag.Summary,
                                                                Constants.XmlTag.Content,
@@ -90,7 +90,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                "used in",
                            };
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var start in starts)
             {

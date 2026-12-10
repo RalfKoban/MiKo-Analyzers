@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.CodeAnalysis;
@@ -12,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3502";
 
-        private static readonly HashSet<string> LinqNames = new HashSet<string>
+        private static readonly HashSet<string> LinqNames = new HashSet<string>(StringComparer.Ordinal)
                                                                 {
                                                                     nameof(Enumerable.FirstOrDefault),
                                                                     nameof(Enumerable.SingleOrDefault),

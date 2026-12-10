@@ -146,7 +146,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static HashSet<string> CreateTextParts()
         {
-            var results = new HashSet<string>
+            var results = new HashSet<string>(StringComparer.Ordinal)
                               {
                                   "An awaitable task.",
                                   "An awaitable task and",

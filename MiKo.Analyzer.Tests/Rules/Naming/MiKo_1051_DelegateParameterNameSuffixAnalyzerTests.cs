@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -111,7 +112,7 @@ public class TestMe
         {
             string[] names = ["@delegate", "action", "func"];
 
-            var allNames = new HashSet<string>(names);
+            var allNames = new HashSet<string>(names, StringComparer.Ordinal);
 
             foreach (var name in names)
             {

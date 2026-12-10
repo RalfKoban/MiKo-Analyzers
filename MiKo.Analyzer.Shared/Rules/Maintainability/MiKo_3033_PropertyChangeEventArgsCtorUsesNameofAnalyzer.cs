@@ -15,7 +15,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3033";
 
-        private static readonly HashSet<string> Mappings = new HashSet<string>
+        private static readonly HashSet<string> Mappings = new HashSet<string>(StringComparer.Ordinal)
                                                                {
                                                                    nameof(PropertyChangedEventArgs),
                                                                    TypeNames.PropertyChangedEventArgs,

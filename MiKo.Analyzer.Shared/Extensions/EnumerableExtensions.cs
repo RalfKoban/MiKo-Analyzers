@@ -846,6 +846,21 @@ namespace MiKoSolutions.Analyzers
         /// </returns>
         internal static TSource[] ToArray<TKey, TSource>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector, IComparer<TKey> comparer) => source.OrderBy(keySelector, comparer).ToArray(); // ncrunch: no coverage
 
+        /// <summary>
+        /// Converts the elements of the specified sequence to a <see cref="HashSet{T}"/>.
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of elements in the sequence.
+        /// </typeparam>
+        /// <param name="source">
+        /// The sequence whose elements are to be converted.
+        /// </param>
+        /// <returns>
+        /// A <see cref="HashSet{T}"/> that contains the elements from the sequence.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static HashSet<string> ToHashSet(this IEnumerable<string> source) => source.ToHashSet(StringComparer.Ordinal); // ncrunch: no coverage
+
 #if NETSTANDARD2_0
 
         /// <summary>
@@ -879,7 +894,7 @@ namespace MiKoSolutions.Analyzers
         /// A <see cref="HashSet{T}"/> that contains the elements from the sequence, compared using the specified comparer.
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static HashSet<T> ToHashSet<T>(this IEnumerable<T> source, IEqualityComparer<T> comparer) => new HashSet<T>(source, comparer);
+        internal static HashSet<T> ToHashSet<T>(this IEnumerable<T> source, IEqualityComparer<T> comparer) => new HashSet<T>(source, comparer); // ncrunch: no coverage
 
 #endif
 
@@ -977,6 +992,102 @@ namespace MiKoSolutions.Analyzers
         internal static HashSet<TResult> ToHashSet<TSource, TResult>(this TSource[] source, Func<TSource, TResult> selector)
         {
             var result = new HashSet<TResult>();
+            var length = source.Length;
+
+            if (length > 0)
+            {
+                for (var index = 0; index < length; index++)
+                {
+                    result.Add(selector(source[index]));
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts the elements of the specified sequence to a <see cref="HashSet{TResult}"/> of <see cref="string"/>s by applying the specified selector callback to each element.
+        /// </summary>
+        /// <typeparam name="TSource">
+        /// The type of elements in the source sequence.
+        /// </typeparam>
+        /// <param name="source">
+        /// The sequence whose elements are to be converted.
+        /// </param>
+        /// <param name="selector">
+        /// A transformation to apply to each element.
+        /// </param>
+        /// <returns>
+        /// A <see cref="HashSet{TResult}"/> that contains the transformed elements from the source sequence.
+        /// </returns>
+        internal static HashSet<string> ToHashSet<TSource>(this IEnumerable<TSource> source, Func<TSource, string> selector)
+        {
+            switch (source)
+            {
+                case TSource[] array: return array.ToHashSet(selector);
+                case List<TSource> list: return list.ToHashSet(selector);
+                case ImmutableArray<TSource> array: return array.ToHashSet(selector);
+            }
+
+            var result = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (var item in source)
+            {
+                result.Add(selector(item));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts the elements of the specified list to a <see cref="HashSet{TResult}"/> of <see cref="string"/>s by applying the specified selector callback to each element.
+        /// </summary>
+        /// <typeparam name="TSource">
+        /// The type of elements in the source list.
+        /// </typeparam>
+        /// <param name="source">
+        /// The list whose elements are to be converted.
+        /// </param>
+        /// <param name="selector">
+        /// A transformation to apply to each element.
+        /// </param>
+        /// <returns>
+        /// A <see cref="HashSet{TResult}"/> that contains the transformed elements from the source list.
+        /// </returns>
+        internal static HashSet<string> ToHashSet<TSource>(this List<TSource> source, Func<TSource, string> selector)
+        {
+            var result = new HashSet<string>(StringComparer.Ordinal);
+            var length = source.Count;
+
+            if (length > 0)
+            {
+                for (var index = 0; index < length; index++)
+                {
+                    result.Add(selector(source[index]));
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts the elements of the specified array to a <see cref="HashSet{TResult}"/> of <see cref="string"/>s by applying the specified selector callback to each element.
+        /// </summary>
+        /// <typeparam name="TSource">
+        /// The type of elements in the source array.
+        /// </typeparam>
+        /// <param name="source">
+        /// The array whose elements are to be converted.
+        /// </param>
+        /// <param name="selector">
+        /// A transformation to apply to each element.
+        /// </param>
+        /// <returns>
+        /// A <see cref="HashSet{TResult}"/> that contains the transformed elements from the source array.
+        /// </returns>
+        internal static HashSet<string> ToHashSet<TSource>(this TSource[] source, Func<TSource, string> selector)
+        {
+            var result = new HashSet<string>(StringComparer.Ordinal);
             var length = source.Length;
 
             if (length > 0)

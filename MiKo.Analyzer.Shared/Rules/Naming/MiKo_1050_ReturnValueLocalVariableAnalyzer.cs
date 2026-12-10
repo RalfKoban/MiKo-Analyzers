@@ -12,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         public const string Id = "MiKo_1050";
 
-        private static readonly HashSet<string> AllowedCompleteNames = new HashSet<string>
+        private static readonly HashSet<string> AllowedCompleteNames = new HashSet<string>(StringComparer.Ordinal)
                                                                            {
                                                                                "result",
                                                                                "results",
@@ -28,7 +28,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
 
         private static string[] CreateWrongNames(IEnumerable<string> values, params string[] additionalValues)
         {
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var value in values.Concat(additionalValues))
             {
