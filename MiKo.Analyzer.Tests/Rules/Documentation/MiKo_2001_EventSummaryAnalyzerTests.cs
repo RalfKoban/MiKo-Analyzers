@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -288,7 +289,7 @@ public class TestMe
                                ];
             string[] verbs = ["fired", "raised", "caused", "triggerd", "triggered", "occurred", "occured", "notifying", "informing", "invoked", "invoking", "sent"];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var verb in verbs)
             {

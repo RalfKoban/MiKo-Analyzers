@@ -78,7 +78,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                     {
                         if (foundCommentTags is null)
                         {
-                            foundCommentTags = new HashSet<string>();
+                            foundCommentTags = new HashSet<string>(StringComparer.Ordinal);
                         }
 
                         foundCommentTags.Add(marker);

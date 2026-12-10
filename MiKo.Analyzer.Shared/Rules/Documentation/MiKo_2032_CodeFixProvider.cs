@@ -163,7 +163,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             var verbs = new[] { "indicating", "that indicates", "which indicates", "indicates", "indicate" };
             var conditions = new[] { "if", "whether", "when" };
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var start in starts)
             {

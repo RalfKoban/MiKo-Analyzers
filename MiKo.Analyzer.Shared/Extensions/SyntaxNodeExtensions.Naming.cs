@@ -36,7 +36,7 @@ namespace MiKoSolutions.Analyzers
         {
             var dataFlow = semanticModel.AnalyzeDataFlow(value);
 
-            var result = new HashSet<string>();
+            var result = new HashSet<string>(StringComparer.Ordinal);
 
             // do not use the declared ones as we are interested in parameters, not unused variables
             foreach (var variable in dataFlow.ReadInside)

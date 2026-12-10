@@ -430,7 +430,7 @@ public sealed class TestMe
         [ExcludeFromCodeCoverage]
         private static IEnumerable<string> CreateWrongItems(in bool withCode, params string[] tokens)
         {
-            var words = new HashSet<string>();
+            var words = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var token in tokens)
             {
@@ -439,7 +439,7 @@ public sealed class TestMe
                 words.Add(token.ToUpperCaseAt(0));
             }
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             if (withCode)
             {

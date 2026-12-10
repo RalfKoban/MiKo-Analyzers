@@ -101,7 +101,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
                                 "Wrapper", "Wrappers",
                             };
 
-            var results = new HashSet<string>
+            var results = new HashSet<string>(StringComparer.Ordinal)
                               {
                                   "Base",
                                   "Common",

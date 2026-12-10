@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -2136,7 +2137,7 @@ public class TestMe
                                  "Wrapper",
                              ];
 
-            var results = new HashSet<string>
+            var results = new HashSet<string>(StringComparer.Ordinal)
                               {
                                   "TestMe",
                                   "A ",

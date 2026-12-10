@@ -52,7 +52,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
 //// ncrunch: rdi off
 
-        private static HashSet<string> CreatePhrases() => new HashSet<string>
+        private static HashSet<string> CreatePhrases() => new HashSet<string>(StringComparer.Ordinal)
                                                               {
                                                                   "A Flag indicating ",
                                                                   "A Flag that indicates ",

@@ -485,22 +485,22 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                    new Pair(". ", "; "),
                                                };
 
-                var replacementMapKeysForParenthesis = new HashSet<string>();
+                var replacementMapKeysForParenthesis = new HashSet<string>(StringComparer.Ordinal);
 
-                var replacementMapKeysForA = new HashSet<string>();
-                var replacementMapKeysForA_Parenthesis = new HashSet<string>();
-                var replacementMapKeysForA_Oo = new HashSet<string>();
+                var replacementMapKeysForA = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForA_Parenthesis = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForA_Oo = new HashSet<string>(StringComparer.Ordinal);
 
-                var replacementMapKeysForAn = new HashSet<string>();
-                var replacementMapKeysForAn_Parenthesis = new HashSet<string>();
-                var replacementMapKeysForAn_Oo = new HashSet<string>();
+                var replacementMapKeysForAn = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForAn_Parenthesis = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForAn_Oo = new HashSet<string>(StringComparer.Ordinal);
 
-                var replacementMapKeysForThe = new HashSet<string>();
-                var replacementMapKeysForThe_Parenthesis = new HashSet<string>();
-                var replacementMapKeysForThe_Oo = new HashSet<string>();
+                var replacementMapKeysForThe = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForThe_Parenthesis = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForThe_Oo = new HashSet<string>(StringComparer.Ordinal);
 
-                var replacementMapKeysForOptional = new HashSet<string>();
-                var replacementMapKeysForOthers = new HashSet<string>();
+                var replacementMapKeysForOptional = new HashSet<string>(StringComparer.Ordinal);
+                var replacementMapKeysForOthers = new HashSet<string>(StringComparer.Ordinal);
 
                 foreach (var start in CreateStartTerms())
                 {
@@ -844,7 +844,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 var startingVerbsLength = startingVerbs.Length;
                 var conditionsLength = conditions.Length;
 
-                var results = new HashSet<string>();
+                var results = new HashSet<string>(StringComparer.Ordinal);
 
                 // for performance reasons we use for loops here
                 for (var conditionIndex = 0; conditionIndex < conditionsLength; conditionIndex++)

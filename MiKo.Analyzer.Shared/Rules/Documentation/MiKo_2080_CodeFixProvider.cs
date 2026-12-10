@@ -147,7 +147,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 FillGetReplacementMapKeys(keys);
                 FillOtherReplacementMapKeys(keys);
 
-                var hashSet = new HashSet<string>(); // avoid duplicates
+                var hashSet = new HashSet<string>(StringComparer.Ordinal); // avoid duplicates
 
                 foreach (var key in keys)
                 {
@@ -207,7 +207,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 string[] verbs = { "to indicate", "that indicates", "which indicates", "indicating", "to control", "that controls", "which controls", "controlling", "controling" }; // typo
                 string[] continuations = { " if", " whether or not", " whether", " that", string.Empty };
 
-                var results = new HashSet<string>();
+                var results = new HashSet<string>(StringComparer.Ordinal);
 
                 foreach (var start in starts)
                 {

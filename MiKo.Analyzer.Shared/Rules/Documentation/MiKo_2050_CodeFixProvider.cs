@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Composition;
 using System.Threading;
 using System.Threading.Tasks;
@@ -202,7 +203,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                             };
             var conditions = new[] { "if", "when", "in case" };
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var condition in conditions)
             {

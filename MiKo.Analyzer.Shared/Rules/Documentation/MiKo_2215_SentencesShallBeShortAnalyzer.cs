@@ -18,7 +18,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static readonly char[] WordSeparators = ("/" + string.Concat(Constants.WhiteSpaces)).ToCharArray();
 
-        private static readonly IEnumerable<string> XmlTags = new HashSet<string>
+        private static readonly IEnumerable<string> XmlTags = new HashSet<string>(StringComparer.Ordinal)
                                                                   {
                                                                       Constants.XmlTag.Content,
                                                                       Constants.XmlTag.Example,

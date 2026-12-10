@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.CodeAnalysis;
@@ -13,7 +14,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3106";
 
-        private static readonly HashSet<string> AssertionMethods = new HashSet<string>
+        private static readonly HashSet<string> AssertionMethods = new HashSet<string>(StringComparer.Ordinal)
                                                                        {
                                                                            "That",
                                                                            "IsTrue",

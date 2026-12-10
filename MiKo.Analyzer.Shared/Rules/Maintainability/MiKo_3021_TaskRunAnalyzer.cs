@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
@@ -32,7 +33,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
             var methodName = symbol.Name;
 
             var taskRunExpressions = new List<MemberAccessExpressionSyntax>();
-            var identifierNames = new HashSet<string>();
+            var identifierNames = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var node in symbol.GetSyntax().DescendantNodes())
             {

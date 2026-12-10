@@ -903,7 +903,7 @@ namespace MiKoSolutions.Analyzers
                                                                                   DefaultStartingPhraseAlternative + "<see langword=\"false\" />.",
                                                                               };
 
-            internal static readonly ISet<string> InvalidSummaryCrefXmlTags = new HashSet<string>
+            internal static readonly ISet<string> InvalidSummaryCrefXmlTags = new HashSet<string>(StringComparer.Ordinal)
                                                                                   {
                                                                                       XmlTag.Content,
                                                                                       XmlTag.Example,
@@ -1127,7 +1127,7 @@ namespace MiKoSolutions.Analyzers
 
             internal static readonly string[] LangwordReferences = { "true", "false", "null" };
 
-            internal static readonly HashSet<string> LangwordWrongAttributes = new HashSet<string>
+            internal static readonly HashSet<string> LangwordWrongAttributes = new HashSet<string>(StringComparer.Ordinal)
                                                                                    {
                                                                                        XmlTag.Attribute.Langref,
                                                                                        "langowrd", // be able to detect typos
@@ -1336,7 +1336,7 @@ namespace MiKoSolutions.Analyzers
 
             internal static readonly string[] DefaultPropertyParameterNames = { DefaultPropertyParameterName };
 
-            internal static readonly ISet<string> FlagsAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> FlagsAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                             {
                                                                                 "Flags",
                                                                                 nameof(FlagsAttribute),
@@ -1346,7 +1346,7 @@ namespace MiKoSolutions.Analyzers
                                                                                       .ToHashSet(_ => _.Name)
                                                                                       .Except(nameof(Equals), nameof(ToString), nameof(GetHashCode), nameof(GetType));
 
-            internal static readonly ISet<string> GeneratedAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> GeneratedAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                 {
                                                                                     "CompilerGenerated",
                                                                                     "CompilerGeneratedAttribute",
@@ -1356,7 +1356,7 @@ namespace MiKoSolutions.Analyzers
                                                                                     "GeneratedCodeAttribute",
                                                                                 };
 
-            internal static readonly ISet<string> TestMethodAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestMethodAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                  {
                                                                                      TestAttribute,
                                                                                      TestAttributeFullName,
@@ -1372,7 +1372,7 @@ namespace MiKoSolutions.Analyzers
                                                                                      TestMethodAttributeFullName,
                                                                                  };
 
-            internal static readonly ISet<string> TestClassAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestClassAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                 {
                                                                                     "TestFixture",
                                                                                     "TestFixtureAttribute",
@@ -1380,7 +1380,7 @@ namespace MiKoSolutions.Analyzers
                                                                                     "TestClassAttribute",
                                                                                 };
 
-            internal static readonly ISet<string> TestSetupAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestSetupAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                 {
                                                                                     "SetUp",
                                                                                     "SetUpAttribute",
@@ -1388,7 +1388,7 @@ namespace MiKoSolutions.Analyzers
                                                                                     "TestInitializeAttribute",
                                                                                 };
 
-            internal static readonly ISet<string> TestTearDownAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestTearDownAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                    {
                                                                                        "TearDown",
                                                                                        "TearDownAttribute",
@@ -1396,7 +1396,7 @@ namespace MiKoSolutions.Analyzers
                                                                                        "TestCleanupAttribute",
                                                                                    };
 
-            internal static readonly ISet<string> TestOneTimeSetupAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestOneTimeSetupAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                        {
                                                                                            "OneTimeSetUp",
                                                                                            "OneTimeSetUpAttribute",
@@ -1406,7 +1406,7 @@ namespace MiKoSolutions.Analyzers
                                                                                            "ClassInitializeAttribute", // MSTest
                                                                                        };
 
-            internal static readonly ISet<string> TestOneTimeTearDownAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestOneTimeTearDownAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                           {
                                                                                               "OneTimeTearDown",
                                                                                               "OneTimeTearDownAttribute",
@@ -1416,19 +1416,19 @@ namespace MiKoSolutions.Analyzers
                                                                                               "ClassCleanupAttribute", // MSTest
                                                                                           };
 
-            internal static readonly ISet<string> TestAssemblyWideSetupAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestAssemblyWideSetupAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                             {
                                                                                                 "AssemblyInitialize", // MSTest
                                                                                                 "AssemblyInitializeAttribute", // MSTest
                                                                                             };
 
-            internal static readonly ISet<string> TestAssemblyWideTearDownAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> TestAssemblyWideTearDownAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                                {
                                                                                                    "AssemblyCleanup", // MSTest
                                                                                                    "AssemblyCleanupAttribute", // MSTest
                                                                                                };
 
-            internal static readonly ISet<string> ImportAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> ImportAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                              {
                                                                                  "Import",
                                                                                  "ImportAttribute",
@@ -1436,7 +1436,7 @@ namespace MiKoSolutions.Analyzers
                                                                                  "ImportManyAttribute",
                                                                              };
 
-            internal static readonly ISet<string> ImportingConstructorAttributeNames = new HashSet<string>
+            internal static readonly ISet<string> ImportingConstructorAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                            {
                                                                                                "ImportingConstructor",
                                                                                                "ImportingConstructorAttribute",
@@ -1474,7 +1474,7 @@ namespace MiKoSolutions.Analyzers
 
             internal static readonly ISet<string> TypeUnderTestFieldNames = Markers.FieldPrefixes.SelectMany(_ => TypeUnderTestRawFieldNames, string.Concat).ToHashSet();
 
-            internal static readonly ISet<string> TypeUnderTestPropertyNames = new HashSet<string>
+            internal static readonly ISet<string> TypeUnderTestPropertyNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                    {
                                                                                        "ObjectUnderTest",
                                                                                        "ObjectToTest",
@@ -1495,7 +1495,7 @@ namespace MiKoSolutions.Analyzers
 
             internal static readonly ISet<string> TypeUnderTestMethodNames = new[] { "Create", "Get" }.SelectMany(_ => TypeUnderTestPropertyNames, string.Concat).ToHashSet();
 
-            internal static readonly ISet<string> TypeUnderTestVariableNames = new HashSet<string>
+            internal static readonly ISet<string> TypeUnderTestVariableNames = new HashSet<string>(StringComparer.Ordinal)
                                                                                    {
                                                                                        "objectUnderTest",
                                                                                        "objectToTest",
@@ -1518,7 +1518,7 @@ namespace MiKoSolutions.Analyzers
                                                                               .Concat(TypeUnderTestPropertyNames)
                                                                               .ToHashSet();
 
-            internal static readonly ISet<string> AssertionTypes = new HashSet<string>
+            internal static readonly ISet<string> AssertionTypes = new HashSet<string>(StringComparer.Ordinal)
                                                                        {
                                                                            // TODO RKN: What about "Assume", ?
                                                                            "Assert",
@@ -1529,14 +1529,14 @@ namespace MiKoSolutions.Analyzers
                                                                            "StringAssert",
                                                                        };
 
-            internal static readonly ISet<string> AssertionNamespaces = new HashSet<string>
+            internal static readonly ISet<string> AssertionNamespaces = new HashSet<string>(StringComparer.Ordinal)
                                                                             {
                                                                                 DefaultNUnitNamespace,
                                                                                 DefaultNUnitNamespace + ".Constraints",
                                                                                 DefaultNUnitNamespace + ".Legacy",
                                                                             };
 
-            internal static readonly ISet<string> KnownWindowsEventHandlers = new HashSet<string>
+            internal static readonly ISet<string> KnownWindowsEventHandlers = new HashSet<string>(StringComparer.Ordinal)
                                                                                   {
                                                                                       "AnnotationAuthorChangedEventHandler",
                                                                                       "AnnotationResourceChangedEventHandler",

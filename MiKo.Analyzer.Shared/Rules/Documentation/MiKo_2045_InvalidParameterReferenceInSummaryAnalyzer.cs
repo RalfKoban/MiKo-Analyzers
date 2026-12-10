@@ -12,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
     {
         public const string Id = "MiKo_2045";
 
-        private static readonly HashSet<string> InvalidTags = new HashSet<string>
+        private static readonly HashSet<string> InvalidTags = new HashSet<string>(StringComparer.Ordinal)
                                                                   {
                                                                       Constants.XmlTag.Param,
                                                                       Constants.XmlTag.ParamRef,

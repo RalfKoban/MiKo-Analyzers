@@ -13,7 +13,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3038";
 
-        private static readonly HashSet<string> WellKnownNumbers = new HashSet<string>
+        private static readonly HashSet<string> WellKnownNumbers = new HashSet<string>(StringComparer.Ordinal)
                                                                        {
                                                                            // ignore zero
                                                                            "0",
@@ -64,7 +64,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                                                                            "1200",
                                                                        };
 
-        private static readonly HashSet<string> Twos = new HashSet<string>
+        private static readonly HashSet<string> Twos = new HashSet<string>(StringComparer.Ordinal)
                                                            {
                                                                "2",
                                                                "2l",

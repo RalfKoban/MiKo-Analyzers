@@ -21,7 +21,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
 
         private static HashSet<string> CollectLockIdentifiers(SyntaxNode declaration)
         {
-            var lockIdentifiers = new HashSet<string>();
+            var lockIdentifiers = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var node in declaration.DescendantNodes<LockStatementSyntax>())
             {

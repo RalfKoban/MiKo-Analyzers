@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -1250,7 +1251,7 @@ public class TestMe
                                  "which specifies",
                              ];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var phrase in from verb in verbs
                                    select " " + verb + " " into middle // we have lots of loops, so cache data to avoid unnecessary calculations
@@ -1327,7 +1328,7 @@ public class TestMe
                                  "which specifies",
                              ];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var phrase in from verb in verbs
                                    select " " + verb + " " into v // we have lots of loops, so cache data to avoid unnecessary calculations
@@ -1355,7 +1356,7 @@ public class TestMe
             string[] booleans = ["""<see langword="true"/>""", """<see langref="true"/>""", "true"];
             string[] separators = [string.Empty, ":", ";", ","];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var phrase in from separator in separators
                                    from boolean in booleans
@@ -1376,7 +1377,7 @@ public class TestMe
             string[] starts = ["The default is", "Default is", "Defaults to"];
             string[] booleans = ["""<see langword="true"/>""", """<see langref="true"/>""", "true", """<see langword="false"/>""", """<see langref="false"/>""", "false"];
 
-            var results = new HashSet<string>();
+            var results = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var start in starts)
             {

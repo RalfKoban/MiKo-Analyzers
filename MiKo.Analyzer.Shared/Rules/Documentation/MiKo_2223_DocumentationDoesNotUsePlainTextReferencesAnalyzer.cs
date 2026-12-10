@@ -75,7 +75,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                 "String.Emtpy",
                                                             };
 
-        private static readonly HashSet<string> IgnoreTags = new HashSet<string>
+        private static readonly HashSet<string> IgnoreTags = new HashSet<string>(StringComparer.Ordinal)
                                                                  {
                                                                      Constants.XmlTag.Code,
                                                                      Constants.XmlTag.C,
@@ -350,7 +350,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                 {
                     if (words is null)
                     {
-                        words = new HashSet<string>();
+                        words = new HashSet<string>(StringComparer.Ordinal);
                     }
 
                     words.Add(word.ToString());

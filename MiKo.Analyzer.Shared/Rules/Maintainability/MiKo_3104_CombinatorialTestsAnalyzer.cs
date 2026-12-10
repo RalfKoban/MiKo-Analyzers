@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.CodeAnalysis;
@@ -11,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3104";
 
-        private static readonly HashSet<string> AttributeNames = new HashSet<string>
+        private static readonly HashSet<string> AttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                      {
                                                                          "ValueSource",
                                                                          "ValueSourceAttribute",
@@ -23,19 +24,19 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
                                                                          "RandomAttribute",
                                                                      };
 
-        private static readonly HashSet<string> CombinatorialAttributes = new HashSet<string>
+        private static readonly HashSet<string> CombinatorialAttributes = new HashSet<string>(StringComparer.Ordinal)
                                                                               {
                                                                                   "Combinatorial",
                                                                                   "CombinatorialAttribute",
                                                                               };
 
-        private static readonly HashSet<string> PairwiseAttributes = new HashSet<string>
+        private static readonly HashSet<string> PairwiseAttributes = new HashSet<string>(StringComparer.Ordinal)
                                                                          {
                                                                              "Pairwise",
                                                                              "PairwiseAttribute",
                                                                          };
 
-        private static readonly HashSet<string> SequentialAttributes = new HashSet<string>
+        private static readonly HashSet<string> SequentialAttributes = new HashSet<string>(StringComparer.Ordinal)
                                                                            {
                                                                                "Sequential",
                                                                                "SequentialAttribute",

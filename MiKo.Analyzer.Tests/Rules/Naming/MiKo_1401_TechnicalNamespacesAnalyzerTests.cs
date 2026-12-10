@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -207,7 +208,7 @@ namespace ABCD.EFG." + ns + @".HIJK
 
         private static string[] CreateNames(params string[] names)
         {
-            var results = new HashSet<string>((15 * names.Length) + 5)
+            var results = new HashSet<string>((15 * names.Length) + 5, StringComparer.Ordinal)
                               {
                                   "Base",
                                   "Common",

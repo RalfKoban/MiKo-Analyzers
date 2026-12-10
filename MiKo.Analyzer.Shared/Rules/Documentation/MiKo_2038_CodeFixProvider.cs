@@ -79,7 +79,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static HashSet<string> CreateCommandStartingPhrases()
         {
-            var result = new HashSet<string>();
+            var result = new HashSet<string>(StringComparer.Ordinal);
 
             var phrases = CreateCommandStartingPhrasesLocal();
 

@@ -78,7 +78,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private static HashSet<string> GetObviousComments(string symbolName)
         {
-            var result = new HashSet<string>();
+            var result = new HashSet<string>(StringComparer.Ordinal);
 
             var articles = new[] { string.Empty, "the " };
 

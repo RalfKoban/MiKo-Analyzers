@@ -12,7 +12,7 @@ namespace MiKoSolutions.Analyzers.Rules.Maintainability
     {
         public const string Id = "MiKo_3126";
 
-        private static readonly HashSet<string> TestAttributeNames = new HashSet<string>
+        private static readonly HashSet<string> TestAttributeNames = new HashSet<string>(StringComparer.Ordinal)
                                                                          {
                                                                              Constants.Names.TestAttribute,
                                                                              Constants.Names.TestAttributeFullName,

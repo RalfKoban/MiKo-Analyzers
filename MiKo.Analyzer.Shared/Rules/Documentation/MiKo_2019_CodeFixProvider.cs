@@ -174,7 +174,7 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
                                                                                                },
                                                                                            _ => GetTermsForQuickLookup(_));
 
-        private static readonly HashSet<string> Tags = new HashSet<string>
+        private static readonly HashSet<string> Tags = new HashSet<string>(StringComparer.Ordinal)
                                                            {
                                                                Constants.XmlTag.Summary,
                                                                Constants.XmlTag.Content,

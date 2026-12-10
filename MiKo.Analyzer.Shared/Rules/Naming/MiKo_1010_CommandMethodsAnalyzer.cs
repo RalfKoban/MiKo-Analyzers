@@ -15,7 +15,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
         private static readonly string[] SpecialOnParts = { Constants.Names.On + "Executed", Constants.Names.On + "CanExecute" };
         private static readonly string[] SpecialParts = { "Executed", "CanExecute" };
 
-        private static readonly HashSet<string> ExcludedNames = new HashSet<string>
+        private static readonly HashSet<string> ExcludedNames = new HashSet<string>(StringComparer.Ordinal)
                                                                     {
                                                                         nameof(ICommand.CanExecute),
                                                                         nameof(ICommand.CanExecute) + Constants.Core,
