@@ -16543,6 +16543,42 @@ namespace MiKoSolutions.Analyzers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Replace with lambda.
+        /// </summary>
+        internal static string MiKo_3304_CodeFixTitle {
+            get {
+                return ResourceManager.GetString("MiKo_3304_CodeFixTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anonymous methods and lambda expressions provide the same way to define inline method logic. Lambda expressions use a shorter, more familiar syntax that is widely used in modern C# code, making code easier to read and more consistent..
+        /// </summary>
+        internal static string MiKo_3304_Description {
+            get {
+                return ResourceManager.GetString("MiKo_3304_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use lambda instead.
+        /// </summary>
+        internal static string MiKo_3304_MessageFormat {
+            get {
+                return ResourceManager.GetString("MiKo_3304_MessageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use lambda expressions instead of anonymous methods.
+        /// </summary>
+        internal static string MiKo_3304_Title {
+            get {
+                return ResourceManager.GetString("MiKo_3304_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keep namespace hierarchies shallow. If a namespace hierarchy becomes too deep, it likely means the namespaces are too specific or specialized. Flatten such namespaces to keep your codebase understandable and manageable..
         /// </summary>
         internal static string MiKo_3401_Description {
