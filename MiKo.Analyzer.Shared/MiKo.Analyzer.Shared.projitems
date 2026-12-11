@@ -12,6 +12,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)AhoCorasickMatcher.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)AssemblyInfo.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)AssemblyInfo.Internals.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CombinedSingleMultiLineCommentTriviaWalker.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Constants.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\CommentExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Extensions\DiagnosticExtensions.cs" />
@@ -700,6 +701,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Rules\Spacing\SpacingAnalyzer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rules\Spacing\StatementSurroundedByBlankLinesAnalyzer.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Rules\Spacing\SurroundedByBlankLinesAnalyzer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SingleLineCommentTriviaWalker.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)StringBuilderCache.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SyntaxNodeCollector.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)SyntaxNodeCollector{T}.cs" />

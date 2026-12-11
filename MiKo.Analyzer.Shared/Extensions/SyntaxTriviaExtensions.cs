@@ -481,14 +481,7 @@ namespace MiKoSolutions.Analyzers
             var textTokens = value.TextTokens;
 
             // keep in local variable to avoid multiple requests (see Roslyn implementation)
-            var tokensCount = textTokens.Count;
-
-            if (tokensCount is 0)
-            {
-                return;
-            }
-
-            for (var index = 0; index < tokensCount; index++)
+            for (int index = 0, tokensCount = textTokens.Count; index < tokensCount; index++)
             {
                 var token = textTokens[index];
 
