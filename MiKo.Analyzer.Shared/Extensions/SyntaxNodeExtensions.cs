@@ -3153,6 +3153,42 @@ namespace MiKoSolutions.Analyzers
         internal static T Without<T>(this T value, SyntaxNode node) where T : SyntaxNode => value.Without(node, SyntaxRemoveOptions.KeepNoTrivia);
 
         /// <summary>
+        /// Removes multiple nodes from a syntax tree.
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the root node.
+        /// </typeparam>
+        /// <param name="value">
+        /// The root node of the syntax tree.
+        /// </param>
+        /// <param name="nodes">
+        /// The nodes to remove.
+        /// </param>
+        /// <returns>
+        /// A new syntax tree with the nodes removed.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static T Without<T>(this T value, IEnumerable<SyntaxNode> nodes) where T : SyntaxNode => value.RemoveNodes(nodes, SyntaxRemoveOptions.KeepNoTrivia);
+
+        /// <summary>
+        /// Removes multiple trivia from a syntax tree.
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the root node.
+        /// </typeparam>
+        /// <param name="value">
+        /// The root node of the syntax tree.
+        /// </param>
+        /// <param name="trivia">
+        /// The trivia to remove.
+        /// </param>
+        /// <returns>
+        /// A new syntax tree with the trivia removed.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static T Without<T>(this T value, IEnumerable<SyntaxTrivia> trivia) where T : SyntaxNode => value.ReplaceTrivia(trivia, (original, rewritten) => default);
+
+        /// <summary>
         /// Removes a node from a syntax tree and attempts to adjust the node's trivia based on the given options.
         /// </summary>
         /// <typeparam name="T">
@@ -3195,42 +3231,6 @@ namespace MiKoSolutions.Analyzers
                     return value.RemoveNode(node, options);
             }
         }
-
-        /// <summary>
-        /// Removes multiple nodes from a syntax tree.
-        /// </summary>
-        /// <typeparam name="T">
-        /// The type of the root node.
-        /// </typeparam>
-        /// <param name="value">
-        /// The root node of the syntax tree.
-        /// </param>
-        /// <param name="nodes">
-        /// The nodes to remove.
-        /// </param>
-        /// <returns>
-        /// A new syntax tree with the nodes removed.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static T Without<T>(this T value, IEnumerable<SyntaxNode> nodes) where T : SyntaxNode => value.RemoveNodes(nodes, SyntaxRemoveOptions.KeepNoTrivia);
-
-        /// <summary>
-        /// Removes multiple trivia from a syntax tree.
-        /// </summary>
-        /// <typeparam name="T">
-        /// The type of the root node.
-        /// </typeparam>
-        /// <param name="value">
-        /// The root node of the syntax tree.
-        /// </param>
-        /// <param name="trivia">
-        /// The trivia to remove.
-        /// </param>
-        /// <returns>
-        /// A new syntax tree with the trivia removed.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static T Without<T>(this T value, IEnumerable<SyntaxTrivia> trivia) where T : SyntaxNode => value.ReplaceTrivia(trivia, (original, rewritten) => default);
 
         /// <summary>
         /// Removes multiple nodes from a syntax tree.
