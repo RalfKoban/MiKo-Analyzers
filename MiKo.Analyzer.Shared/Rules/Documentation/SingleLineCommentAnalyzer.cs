@@ -5,7 +5,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using Microsoft.CodeAnalysis.Text;
 
 namespace MiKoSolutions.Analyzers.Rules.Documentation
 {
@@ -172,41 +171,37 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         private SyntaxTrivia[] FindTriviaToAnalyze(SyntaxNode node)
         {
-            var span = node.FullSpan;
+            var foundTrivia = CombinedSingleMultiLineCommentTriviaWalker.Collect(node);
+            var count = foundTrivia.Count;
 
-            if (node.HasStructuredTrivia)
+            if (count is 0)
             {
-                // seems we have an XML comment (or a region)
-                // so we have to jump over the first descendant token (not the child itself as the node may consist of other nodes!)
-                // as the trivia is located there
-                var token = node.FirstDescendantToken();
-
-                span = TextSpan.FromBounds(token.FullSpan.End, span.End);
+                // most times we do not have trivia
+                return Array.Empty<SyntaxTrivia>();
             }
 
-            List<SyntaxTrivia> triviaToAnalyze = null;
+            // most times, we have here the trivia that shall also be analyzed, so we use a simple array and adjust the size by ourselves
+            var triviaToAnalyze = new SyntaxTrivia[count];
+            var index = 0;
 
-            foreach (var trivia in node.DescendantTrivia(span))
+            for (var i = 0; i < count; i++)
             {
-                // we use 'RawKind' for performance reasons as most likely, we have single line comments
-                // (SyntaxKind.MultiLineCommentTrivia is 1 higher than SyntaxKind.SingleLineCommentTrivia, so we include both)
-                // Note that the method 'IsComment' got inlined here for performance reasons as invoking the method would have some remarkably costly overhead
-                if ((uint)(trivia.RawKind - (int)SyntaxKind.SingleLineCommentTrivia) <= 1)
-                {
-                    if (ShallAnalyze(trivia))
-                    {
-                        if (triviaToAnalyze is null)
-                        {
-                            triviaToAnalyze = new List<SyntaxTrivia>(4);
-                        }
+                SyntaxTrivia trivia = foundTrivia[i];
 
-                        triviaToAnalyze.Add(trivia);
-                    }
+                if (ShallAnalyze(trivia))
+                {
+                    triviaToAnalyze[index] = trivia;
+
+                    index++;
                 }
             }
 
-            // most times we do not have trivia, so it's acceptable to return a new array
-            return triviaToAnalyze?.ToArray() ?? Array.Empty<SyntaxTrivia>();
+            if (index < count)
+            {
+                Array.Resize(ref triviaToAnalyze, index);
+            }
+
+            return triviaToAnalyze;
         }
     }
 }

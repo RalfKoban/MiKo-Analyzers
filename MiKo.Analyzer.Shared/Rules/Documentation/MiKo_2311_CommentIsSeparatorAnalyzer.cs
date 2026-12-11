@@ -20,11 +20,11 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
         internal static bool CommentContainsSeparator(in ReadOnlySpan<char> comment) => comment.ContainsAny(Separators);
 
-        protected override void InitializeCore(CompilationStartAnalysisContext context) => context.RegisterSyntaxNodeAction(AnalyzeComment, SyntaxKind.CompilationUnit);
+        protected override void InitializeCore(CompilationStartAnalysisContext context) => context.RegisterSyntaxTreeAction(AnalyzeComment);
 
-        private void AnalyzeComment(SyntaxNodeAnalysisContext context)
+        private void AnalyzeComment(SyntaxTreeAnalysisContext context)
         {
-            var issues = AnalyzeComment(context.Node);
+            var issues = AnalyzeComment(context.Tree);
 
             if (issues.Length > 0)
             {
@@ -32,24 +32,29 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
             }
         }
 
-        private Diagnostic[] AnalyzeComment(SyntaxNode node)
+        private Diagnostic[] AnalyzeComment(SyntaxTree tree)
         {
+            var root = tree.GetCompilationUnitRoot();
+
+            var foundTrivia = SingleLineCommentTriviaWalker.Collect(root);
+            var foundTriviaCount = foundTrivia.Count;
+
+            if (foundTriviaCount is 0)
+            {
+                return Array.Empty<Diagnostic>();
+            }
+
             List<Diagnostic> issues = null;
 
-            foreach (var trivia in node.DescendantTrivia())
+            for (var i = 0; i < foundTriviaCount; i++)
             {
-                // we use 'RawKind' for performance reasons as most likely, we have single line comments
-                // Note that the method 'IsSingleLineComment' got inlined here for performance reasons as invoking the method would have some remarkably costly overhead
-                if (trivia.RawKind != (uint)SyntaxKind.SingleLineCommentTrivia)
-                {
-                    continue;
-                }
+                SyntaxTrivia trivia = foundTrivia[i];
 
                 if (CommentContainsSeparator(trivia.ToString().AsSpan()))
                 {
                     if (issues is null)
                     {
-                        issues = new List<Diagnostic>(); // use default capacity here as it may not be the only separator in the compilation unit
+                        issues = new List<Diagnostic>(foundTriviaCount);
                     }
 
                     issues.Add(Issue(trivia));

@@ -457,6 +457,121 @@ namespace MiKoSolutions.Analyzers.Rules
         }
 
         /// <summary>
+        /// Reports a diagnostic issue to the analysis context.
+        /// </summary>
+        /// <param name="context">
+        /// The syntax tree analysis context.
+        /// </param>
+        /// <param name="issue">
+        /// The diagnostic issue to report.
+        /// </param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        protected static void ReportDiagnostics(in SyntaxTreeAnalysisContext context, Diagnostic issue)
+        {
+            if (issue != null)
+            {
+                context.ReportDiagnostic(issue);
+            }
+        }
+
+        /// <summary>
+        /// Reports diagnostic issues to the analysis context.
+        /// </summary>
+        /// <param name="context">
+        /// The syntax tree analysis context.
+        /// </param>
+        /// <param name="issues">
+        /// The diagnostic issues to report.
+        /// </param>
+        protected static void ReportDiagnostics(in SyntaxTreeAnalysisContext context, IEnumerable<Diagnostic> issues)
+        {
+            if (context.CancellationToken.IsCancellationRequested)
+            {
+                // seems that we should cancel and not report further issues
+                return;
+            }
+
+            if (issues is Diagnostic[] array)
+            {
+                if (array.Length > 0)
+                {
+                    ReportDiagnostics(context, array);
+                }
+            }
+            else
+            {
+                ReportDiagnosticsEnumerable(context, issues);
+            }
+        }
+
+        /// <summary>
+        /// Reports diagnostic issues to the analysis context.
+        /// </summary>
+        /// <param name="context">
+        /// The syntax tree analysis context.
+        /// </param>
+        /// <param name="issues">
+        /// The diagnostic issues to report.
+        /// </param>
+        protected static void ReportDiagnostics(in SyntaxTreeAnalysisContext context, Diagnostic[] issues)
+        {
+            for (int index = 0, length = issues.Length; index < length; index++)
+            {
+                var issue = issues[index];
+
+                if (issue != null)
+                {
+                    context.ReportDiagnostic(issue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reports diagnostic issues to the analysis context.
+        /// </summary>
+        /// <param name="context">
+        /// The syntax tree analysis context.
+        /// </param>
+        /// <param name="issues">
+        /// The diagnostic issues to report.
+        /// </param>
+        protected static void ReportDiagnostics(in SyntaxTreeAnalysisContext context, IReadOnlyList<Diagnostic> issues)
+        {
+            switch (issues.Count)
+            {
+                case 0:
+                    return;
+
+                case 1:
+                {
+                    var issue = issues[0];
+
+                    if (issue != null)
+                    {
+                        context.ReportDiagnostic(issue);
+                    }
+
+                    break;
+                }
+
+                default:
+                {
+                    for (int index = 0, count = issues.Count; index < count; index++)
+                    {
+                        var issue = issues[index];
+
+                        if (issue != null)
+                        {
+                            context.ReportDiagnostic(issue);
+                        }
+                    }
+
+                    break;
+                }
+            }
+        }
+
+        /// <summary>
         /// Determines whether the analyzer is applicable to the specified compilation.
         /// </summary>
         /// <param name="compilation">
@@ -1987,6 +2102,23 @@ namespace MiKoSolutions.Analyzers.Rules
         }
 
         private static void ReportDiagnosticsEnumerable(in SyntaxNodeAnalysisContext context, IEnumerable<Diagnostic> issues)
+        {
+            foreach (var issue in issues)
+            {
+                if (context.CancellationToken.IsCancellationRequested)
+                {
+                    // seems that we should cancel and not report further issues
+                    return;
+                }
+
+                if (issue != null)
+                {
+                    context.ReportDiagnostic(issue);
+                }
+            }
+        }
+
+        private static void ReportDiagnosticsEnumerable(in SyntaxTreeAnalysisContext context, IEnumerable<Diagnostic> issues)
         {
             foreach (var issue in issues)
             {
