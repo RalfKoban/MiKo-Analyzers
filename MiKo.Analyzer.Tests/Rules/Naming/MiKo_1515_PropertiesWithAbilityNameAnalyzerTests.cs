@@ -13,13 +13,21 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     {
         private static readonly string[] Names = ["Visibility"];
 
+        [TestCase("Something")]
+        [TestCase("SomethingOnly")]
+        [TestCase("TopologyOnly")]
+        [TestCase("OnlyTopology")]
+        [TestCase("Empty")]
+        [TestCase("IsEmpty")]
+        [TestCase("City")]
+        [TestCase("IsCity")]
         [Test]
-        public void No_issue_is_reported_for_boolean_property_without_ability_in_its_name() => No_issue_is_reported_for(@"
+        public void No_issue_is_reported_for_boolean_property_name_(string name) => No_issue_is_reported_for(@"
 namespace Bla
 {
     public class TestMe
     {
-        public bool Something { get; set; }
+        public bool " + name + @" { get; set; }
     }
 }
 ");

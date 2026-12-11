@@ -17,6 +17,10 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
         [TestCase("somethingOnly")]
         [TestCase("topologyOnly")]
         [TestCase("onlyTopology")]
+        [TestCase("empty")]
+        [TestCase("isEmpty")]
+        [TestCase("city")]
+        [TestCase("isCity")]
         public void No_issue_is_reported_for_boolean_parameter_name_(string name) => No_issue_is_reported_for(@"
 namespace Bla
 {

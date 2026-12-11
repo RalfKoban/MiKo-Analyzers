@@ -23,7 +23,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
             {
                 var symbolName = GetPartToInspect(symbol.Name);
 
-                return symbolName.EndsWith('y') && symbolName.HasUpperCaseLettersAbove(1) is false && symbolName.EndsWith("ty"); // abilities seem to end with 'ty', such as 'Visibility' or 'Creativity'
+                return EndsWithAbility(symbolName) && symbolName.HasUpperCaseLettersAbove(1) is false;
             }
 
             return false;
@@ -35,6 +35,11 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
 
             return new[] { Issue(symbol, betterName, CreateBetterNameProposal(betterName)) };
         }
+
+        private static bool EndsWithAbility(ReadOnlySpan<char> symbolName) => symbolName.Length > 5
+                                                                           && symbolName.EndsWith('y')
+                                                                           && symbolName.EndsWith("ity")
+                                                                           && symbolName.EndsWith("City") is false; // abilities seem to end with 'ity', such as 'Visibility' or 'Creativity'
 
         private static ReadOnlySpan<char> GetPartToInspect(string name)
         {
