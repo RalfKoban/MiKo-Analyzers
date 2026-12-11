@@ -14,13 +14,20 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
         private static readonly string[] FieldPrefixes = Constants.Markers.FieldPrefixes;
         private static readonly string[] Names = ["Visibility"];
 
-        [Test]
-        public void No_issue_is_reported_for_boolean_field_without_ability_in_its_name() => No_issue_is_reported_for(@"
+        [TestCase("something")]
+        [TestCase("somethingOnly")]
+        [TestCase("topologyOnly")]
+        [TestCase("onlyTopology")]
+        [TestCase("empty")]
+        [TestCase("isEmpty")]
+        [TestCase("city")]
+        [TestCase("isCity")]
+        public void No_issue_is_reported_for_boolean_field_name_(string name) => No_issue_is_reported_for(@"
 namespace Bla
 {
     public class TestMe
     {
-        private bool something;
+        private bool " + name + @";
     }
 }
 ");
