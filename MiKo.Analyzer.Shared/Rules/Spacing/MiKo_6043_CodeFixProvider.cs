@@ -1,12 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Composition;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Spacing
@@ -56,7 +54,7 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
         }
 
         private static GenericNameSyntax GetUpdatedSyntax(GenericNameSyntax syntax) => syntax.WithIdentifier(syntax.Identifier)
-                                                                                             .WithTypeArgumentList(GetUpdatedSyntax(syntax.TypeArgumentList));
+                                                                                             .WithTypeArgumentList(syntax.TypeArgumentList.PlacedOnSameLine());
 
         private static IdentifierNameSyntax GetUpdatedSyntax(IdentifierNameSyntax syntax) => syntax?.WithoutTrivia();
 
@@ -69,12 +67,8 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
 
         private static ObjectCreationExpressionSyntax GetUpdatedSyntax(ObjectCreationExpressionSyntax syntax) => syntax.WithoutTrivia()
                                                                                                                        .WithNewKeyword(syntax.NewKeyword.WithoutTrivia().WithTrailingSpace())
-                                                                                                                       .WithType(GetUpdatedSyntax(syntax.Type))
+                                                                                                                       .WithType(syntax.Type.PlacedOnSameLine())
                                                                                                                        .WithInitializer(GetUpdatedSyntax(syntax.Initializer));
-
-        private static ParameterSyntax GetUpdatedSyntax(ParameterSyntax syntax) => syntax.WithoutTrivia();
-
-        private static ParameterListSyntax GetUpdatedSyntax(ParameterListSyntax syntax) => syntax.WithoutTrivia();
 
         private static SimpleNameSyntax GetUpdatedSyntax(SimpleNameSyntax syntax)
         {
@@ -85,23 +79,6 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
                 default:
                     return syntax?.WithoutTrivia();
             }
-        }
-
-        private static TypeSyntax GetUpdatedSyntax(TypeSyntax syntax) => syntax.WithoutTrivia();
-
-        private static TypeArgumentListSyntax GetUpdatedSyntax(TypeArgumentListSyntax syntax)
-        {
-            if (syntax is null)
-            {
-                return null;
-            }
-
-            var arguments = syntax.Arguments;
-
-            return syntax.WithoutTrivia()
-                         .WithLessThanToken(syntax.LessThanToken.WithoutTrivia()) // remove the spaces or line breaks around the opening bracket
-                         .WithArguments(SyntaxFactory.SeparatedList(arguments.Select(GetUpdatedSyntax), arguments.GetSeparators().Select(_ => _.WithoutTrivia().WithTrailingSpace()))) // fix separators
-                         .WithGreaterThanToken(syntax.GreaterThanToken.WithoutTrivia()); // remove the spaces or line breaks around the closing bracket
         }
 
         private static SyntaxToken GetUpdatedSyntax(in SyntaxToken token) => token.WithSurroundingSpace();
@@ -128,29 +105,6 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
                          .WithInitializers(GetUpdatedSyntax(syntax.Initializers, syntax.OpenBraceToken, Constants.Indentation));
         }
 
-        private ArgumentSyntax GetUpdatedSyntax(ArgumentSyntax syntax) => syntax.WithoutTrivia()
-                                                                                .WithExpression(GetUpdatedSyntax(syntax.Expression));
-
-        private ArgumentListSyntax GetUpdatedSyntax(ArgumentListSyntax syntax)
-        {
-            if (syntax is null)
-            {
-                return null;
-            }
-
-            var arguments = syntax.Arguments;
-
-            return syntax.WithoutTrivia()
-                         .WithOpenParenToken(syntax.OpenParenToken.WithoutTrivia()) // remove the spaces or line breaks around the opening parenthesis
-                         .WithArguments(SyntaxFactory.SeparatedList(arguments.Select(GetUpdatedSyntax), arguments.GetSeparators().Select(_ => _.WithoutTrivia().WithTrailingSpace()))) // fix separators
-                         .WithCloseParenToken(syntax.CloseParenToken.WithoutTrivia()); // remove the spaces or line breaks around the closing parenthesis
-        }
-
-        private BinaryExpressionSyntax GetUpdatedSyntax(BinaryExpressionSyntax syntax) => syntax.WithoutTrivia()
-                                                                                                .WithLeft(GetUpdatedSyntax(syntax.Left))
-                                                                                                .WithOperatorToken(GetUpdatedSyntax(syntax.OperatorToken))
-                                                                                                .WithRight(GetUpdatedSyntax(syntax.Right));
-
         private ConditionalAccessExpressionSyntax GetUpdatedSyntax(ConditionalAccessExpressionSyntax syntax) => syntax.WithoutTrivia()
                                                                                                                       .WithOperatorToken(syntax.OperatorToken.WithoutTrivia())
                                                                                                                       .WithWhenNotNull(GetUpdatedSyntax(syntax.WhenNotNull))
@@ -160,36 +114,25 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
         {
             switch (syntax)
             {
-                case BinaryExpressionSyntax binary: return GetUpdatedSyntax(binary);
-                case InvocationExpressionSyntax invocation: return GetUpdatedSyntax(invocation);
-                case MemberAccessExpressionSyntax maes: return GetUpdatedSyntax(maes);
+                case null: return null;
                 case SimpleNameSyntax name: return GetUpdatedSyntax(name);
-                case ObjectCreationExpressionSyntax oces: return GetUpdatedSyntax(oces);
                 case AnonymousObjectCreationExpressionSyntax aoces: return GetUpdatedSyntax(aoces);
                 case ConditionalAccessExpressionSyntax conditional: return GetUpdatedSyntax(conditional);
+                case ObjectCreationExpressionSyntax oces: return GetUpdatedSyntax(oces);
                 case ParenthesizedLambdaExpressionSyntax p: return GetUpdatedSyntax(p);
                 case SimpleLambdaExpressionSyntax s: return GetUpdatedSyntax(s);
 
                 default:
-                    return syntax?.WithoutTrivia();
+                    return syntax.PlacedOnSameLine();
             }
         }
 
-        private InvocationExpressionSyntax GetUpdatedSyntax(InvocationExpressionSyntax syntax) => syntax.WithoutTrivia()
-                                                                                                        .WithExpression(GetUpdatedSyntax(syntax.Expression))
-                                                                                                        .WithArgumentList(GetUpdatedSyntax(syntax.ArgumentList));
-
-        private MemberAccessExpressionSyntax GetUpdatedSyntax(MemberAccessExpressionSyntax syntax) => syntax.WithoutTrivia()
-                                                                                                            .WithName(GetUpdatedSyntax(syntax.Name))
-                                                                                                            .WithOperatorToken(syntax.OperatorToken.WithoutTrivia()) // remove the spaces or line breaks around the dot
-                                                                                                            .WithExpression(GetUpdatedSyntax(syntax.Expression));
-
-        private ParenthesizedLambdaExpressionSyntax GetUpdatedSyntax(ParenthesizedLambdaExpressionSyntax syntax) => syntax.WithParameterList(GetUpdatedSyntax(syntax.ParameterList))
+        private ParenthesizedLambdaExpressionSyntax GetUpdatedSyntax(ParenthesizedLambdaExpressionSyntax syntax) => syntax.WithParameterList(syntax.ParameterList.PlacedOnSameLine())
                                                                                                                           .WithArrowToken(GetUpdatedSyntax(syntax.ArrowToken))
                                                                                                                           .WithExpressionBody(GetUpdatedSyntax(syntax.ExpressionBody))
                                                                                                                           .WithLeadingTriviaFrom(syntax);
 
-        private SimpleLambdaExpressionSyntax GetUpdatedSyntax(SimpleLambdaExpressionSyntax syntax) => syntax.WithParameter(GetUpdatedSyntax(syntax.Parameter))
+        private SimpleLambdaExpressionSyntax GetUpdatedSyntax(SimpleLambdaExpressionSyntax syntax) => syntax.WithParameter(syntax.Parameter.PlacedOnSameLine())
                                                                                                             .WithArrowToken(GetUpdatedSyntax(syntax.ArrowToken))
                                                                                                             .WithExpressionBody(GetUpdatedSyntax(syntax.ExpressionBody))
                                                                                                             .WithLeadingTriviaFrom(syntax);

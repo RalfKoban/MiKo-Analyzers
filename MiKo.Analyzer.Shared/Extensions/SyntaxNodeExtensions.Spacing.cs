@@ -528,6 +528,20 @@ namespace MiKoSolutions.Analyzers
                                                                                                             .WithRight(value.Right.PlacedOnSameLine());
 
         /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static BinaryPatternSyntax PlacedOnSameLine(this BinaryPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                      .WithLeft(value.Left.PlacedOnSameLine())
+                                                                                                      .WithOperatorToken(value.OperatorToken.WithSurroundingSpace())
+                                                                                                      .WithRight(value.Right.PlacedOnSameLine());
+
+        /// <summary>
         /// Creates a new bracketed argument list with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -626,6 +640,18 @@ namespace MiKoSolutions.Analyzers
                                                                                                                 .WithDesignation(value.Designation.PlacedOnSameLine());
 
         /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static DiscardPatternSyntax PlacedOnSameLine(this DiscardPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                        .WithUnderscoreToken(value.UnderscoreToken.WithoutTrivia());
+
+        /// <summary>
         /// Creates a new element access with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -691,6 +717,24 @@ namespace MiKoSolutions.Analyzers
                                                                                                                   .WithPattern(value.Pattern.PlacedOnSameLine())
                                                                                                                   .WithIsKeyword(value.IsKeyword.WithSurroundingSpace())
                                                                                                                   .WithExpression(value.Expression.PlacedOnSameLine());
+
+#if VS2022 || VS2026
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static ListPatternSyntax PlacedOnSameLine(this ListPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                  .WithDesignation(value.Designation.PlacedOnSameLine())
+                                                                                                  .WithOpenBracketToken(value.OpenBracketToken.WithoutTrivia())
+                                                                                                  .WithPatterns(value.Patterns.PlacedOnSameLine())
+                                                                                                  .WithCloseBracketToken(value.CloseBracketToken.WithoutTrivia());
+#endif
 
         /// <summary>
         /// Creates a new member access expression with all its components placed on the same line.
@@ -784,41 +828,6 @@ namespace MiKoSolutions.Analyzers
                                                                                                                             .WithInitializer(value.Initializer.PlacedOnSameLine());
 
         /// <summary>
-        /// Creates a new pattern with all its components placed on the same line.
-        /// </summary>
-        /// <param name="value">
-        /// The pattern to modify.
-        /// </param>
-        /// <returns>
-        /// A new pattern with all its components placed on the same line.
-        /// </returns>
-        internal static PatternSyntax PlacedOnSameLine(this PatternSyntax value)
-        {
-            switch (value)
-            {
-                case null: return null;
-                case ConstantPatternSyntax constantPattern: return constantPattern.PlacedOnSameLine();
-                case DeclarationPatternSyntax declaration: return declaration.PlacedOnSameLine();
-                case UnaryPatternSyntax unaryPattern: return unaryPattern.PlacedOnSameLine();
-                case RecursivePatternSyntax recursivePattern: return recursivePattern.PlacedOnSameLine();
-
-                /*
-                   -> BinaryPatternSyntax
-                   -> DiscardPatternSyntax
-                   -> ListPatternSyntax
-                   -> ParenthesizedPatternSyntax
-                   -> RecursivePatternSyntax
-                   -> RelationalPatternSyntax
-                   -> SlicePatternSyntax
-                   -> TypePatternSyntax
-                   -> VarPatternSyntax
-                 */
-                default:
-                    return value.WithoutTrivia();
-            }
-        }
-
-        /// <summary>
         /// Creates a new parameter list with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -867,11 +876,7 @@ namespace MiKoSolutions.Analyzers
             var modifiers = value.Modifiers;
             var hasModifiers = modifiers.Count > 0;
 
-            var updated = value.WithoutTrivia()
-                               .WithAttributeLists(attributeLists.PlacedOnSameLine());
-
             var updatedModifiers = modifiers.PlacedOnSameLine();
-            var updatedType = value.Type.PlacedOnSameLine();
 
             // add space(s) at correct position(s)
             if (hasModifiers && hasAttributeLists)
@@ -879,16 +884,89 @@ namespace MiKoSolutions.Analyzers
                 updatedModifiers = updatedModifiers.Replace(updatedModifiers[0], updatedModifiers[0].WithLeadingSpace());
             }
 
+            var updatedType = value.Type.PlacedOnSameLine();
+            var updatedIdentifier = value.Identifier.WithoutTrivia();
+
             if (hasModifiers || hasAttributeLists)
             {
                 updatedType = updatedType.WithForcedSingleLeadingSpace();
             }
 
-            return updated.WithModifiers(updatedModifiers)
-                          .WithType(updatedType)
-                          .WithIdentifier(value.Identifier.WithoutTrivia().WithLeadingSpace())
-                          .WithDefault(value.Default.PlacedOnSameLine());
+            if (updatedType != null || hasModifiers || hasAttributeLists)
+            {
+                updatedIdentifier = updatedIdentifier.WithLeadingSpace();
+            }
+
+            return value.WithoutTrivia()
+                        .WithAttributeLists(attributeLists.PlacedOnSameLine())
+                        .WithModifiers(updatedModifiers)
+                        .WithType(updatedType)
+                        .WithIdentifier(updatedIdentifier)
+                        .WithDefault(value.Default.PlacedOnSameLine());
         }
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static ParenthesizedPatternSyntax PlacedOnSameLine(this ParenthesizedPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                                    .WithOpenParenToken(value.OpenParenToken.WithoutTrivia())
+                                                                                                                    .WithPattern(value.Pattern.PlacedOnSameLine())
+                                                                                                                    .WithCloseParenToken(value.CloseParenToken.WithoutTrivia());
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static PatternSyntax PlacedOnSameLine(this PatternSyntax value)
+        {
+            switch (value)
+            {
+                case BinaryPatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case ConstantPatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case DeclarationPatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case DiscardPatternSyntax pattern: return pattern.PlacedOnSameLine();
+#if VS2022 || VS2026
+                case ListPatternSyntax pattern: return pattern.PlacedOnSameLine();
+#endif
+                case ParenthesizedPatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case RecursivePatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case RelationalPatternSyntax pattern: return pattern.PlacedOnSameLine();
+#if VS2022 || VS2026
+                case SlicePatternSyntax pattern: return pattern.PlacedOnSameLine();
+#endif
+                case TypePatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case UnaryPatternSyntax pattern: return pattern.PlacedOnSameLine();
+                case VarPatternSyntax pattern: return pattern.PlacedOnSameLine();
+
+                default:
+                    return value?.WithoutTrivia();
+            }
+        }
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static PositionalPatternClauseSyntax PlacedOnSameLine(this PositionalPatternClauseSyntax value) => value?.WithoutTrivia()
+                                                                                                                          .WithOpenParenToken(value.OpenParenToken.WithoutTrivia())
+                                                                                                                          .WithSubpatterns(value.Subpatterns.PlacedOnSameLine())
+                                                                                                                          .WithCloseParenToken(value.CloseParenToken.WithoutTrivia());
 
         /// <summary>
         /// Creates a new recursive pattern with all its components placed on the same line.
@@ -958,6 +1036,19 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static RelationalPatternSyntax PlacedOnSameLine(this RelationalPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                              .WithOperatorToken(value.OperatorToken.WithSurroundingSpace())
+                                                                                                              .WithExpression(value.Expression.PlacedOnSameLine());
+
+        /// <summary>
         /// Creates a new single variable designation with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -968,6 +1059,23 @@ namespace MiKoSolutions.Analyzers
         /// </returns>
         internal static SingleVariableDesignationSyntax PlacedOnSameLine(this SingleVariableDesignationSyntax value) => value?.WithoutTrivia()
                                                                                                                               .WithIdentifier(value.Identifier.WithoutTrivia());
+
+#if VS2022 || VS2026
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static SlicePatternSyntax PlacedOnSameLine(this SlicePatternSyntax value) => value?.WithoutTrivia()
+                                                                                                    .WithDotDotToken(value.DotDotToken.WithoutTrivia().WithTrailingSpace())
+                                                                                                    .WithPattern(value.Pattern.PlacedOnSameLine());
+
+#endif
 
         /// <summary>
         /// Creates a new subpattern with all its patterns placed on the same line.
@@ -1082,6 +1190,18 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static TypePatternSyntax PlacedOnSameLine(this TypePatternSyntax value) => value?.WithoutTrivia()
+                                                                                                  .WithType(value.Type.PlacedOnSameLine());
+
+        /// <summary>
         /// Creates a new unary pattern with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -1095,6 +1215,30 @@ namespace MiKoSolutions.Analyzers
                                                                                                     .WithPattern(value.Pattern.PlacedOnSameLine());
 
         /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static VariableDesignationSyntax PlacedOnSameLine(this VariableDesignationSyntax value) => value?.WithoutTrivia();
+
+        /// <summary>
+        /// Creates a new pattern with all its components placed on the same line.
+        /// </summary>
+        /// <param name="value">
+        /// The pattern to modify.
+        /// </param>
+        /// <returns>
+        /// A new pattern with all its components placed on the same line.
+        /// </returns>
+        internal static VarPatternSyntax PlacedOnSameLine(this VarPatternSyntax value) => value?.WithoutTrivia()
+                                                                                                .WithVarKeyword(value.VarKeyword.WithoutTrivia().WithTrailingSpace())
+                                                                                                .WithDesignation(value.Designation.PlacedOnSameLine());
+
+        /// <summary>
         /// Creates a new when clause with all its components placed on the same line.
         /// </summary>
         /// <param name="value">
@@ -1106,6 +1250,21 @@ namespace MiKoSolutions.Analyzers
         internal static WhenClauseSyntax PlacedOnSameLine(this WhenClauseSyntax value) => value?.WithoutTrivia()
                                                                                                 .WithWhenKeyword(value.WhenKeyword.WithSurroundingSpace())
                                                                                                 .WithCondition(value.Condition.PlacedOnSameLine());
+
+        /// <summary>
+        /// Creates a new syntax node with an end-of-line added as additional trailing trivia.
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the syntax node.
+        /// </typeparam>
+        /// <param name="value">
+        /// The syntax node to modify.
+        /// </param>
+        /// <returns>
+        /// A new syntax node with an end-of-line added as additional trailing trivia.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static T WithAdditionalEndOfLine<T>(this T value) where T : SyntaxNode => value?.WithAdditionalTrailingTrivia(SyntaxFactory.ElasticCarriageReturnLineFeed); // use elastic one to allow formatting to be done automatically
 
         /// <summary>
         /// Creates a new syntax node from this syntax node with an additional leading empty line.
@@ -1385,21 +1544,6 @@ namespace MiKoSolutions.Analyzers
         internal static T WithAdditionalTrailingTrivia<T>(this T value, params SyntaxTrivia[] trivia) where T : SyntaxNode => value?.WithTrailingTrivia(value.GetTrailingTrivia().AddRange(trivia));
 
         /// <summary>
-        /// Creates a new syntax node with an end-of-line added as additional trailing trivia.
-        /// </summary>
-        /// <typeparam name="T">
-        /// The type of the syntax node.
-        /// </typeparam>
-        /// <param name="value">
-        /// The syntax node to modify.
-        /// </param>
-        /// <returns>
-        /// A new syntax node with an end-of-line added as additional trailing trivia.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static T WithAdditionalEndOfLine<T>(this T value) where T : SyntaxNode => value?.WithAdditionalTrailingTrivia(SyntaxFactory.ElasticCarriageReturnLineFeed); // use elastic one to allow formatting to be done automatically
-
-        /// <summary>
         /// Creates a new syntax node from this syntax node with a trailing end-of-line.
         /// </summary>
         /// <typeparam name="T">
@@ -1483,6 +1627,21 @@ namespace MiKoSolutions.Analyzers
         }
 
         /// <summary>
+        /// Creates a new syntax node from this syntax node with a leading space.
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the syntax node.
+        /// </typeparam>
+        /// <param name="value">
+        /// The syntax node to add a leading space to.
+        /// </param>
+        /// <returns>
+        /// A new syntax node with a leading space.
+        /// </returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        internal static T WithForcedSingleLeadingSpace<T>(this T value) where T : SyntaxNode => value?.WithLeadingTrivia(SyntaxFactory.Space); // use non-elastic one to prevent formatting to be done automatically
+
+        /// <summary>
         /// Creates a new syntax node from this syntax node with indentation.
         /// </summary>
         /// <typeparam name="T">
@@ -1526,21 +1685,6 @@ namespace MiKoSolutions.Analyzers
         /// </returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static T WithLeadingEndOfLine<T>(this T value) where T : SyntaxNode => value?.WithFirstLeadingTrivia(SyntaxFactory.ElasticCarriageReturnLineFeed); // use elastic one to allow formatting to be done automatically
-
-        /// <summary>
-        /// Creates a new syntax node from this syntax node with a leading space.
-        /// </summary>
-        /// <typeparam name="T">
-        /// The type of the syntax node.
-        /// </typeparam>
-        /// <param name="value">
-        /// The syntax node to add a leading space to.
-        /// </param>
-        /// <returns>
-        /// A new syntax node with a leading space.
-        /// </returns>
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal static T WithForcedSingleLeadingSpace<T>(this T value) where T : SyntaxNode => value?.WithLeadingTrivia(SyntaxFactory.Space); // use non-elastic one to prevent formatting to be done automatically
 
         /// <summary>
         /// Creates a new syntax node from this syntax node with the specified number of leading spaces.
