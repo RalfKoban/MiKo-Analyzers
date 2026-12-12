@@ -36,7 +36,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
             return new[] { Issue(symbol, betterName, CreateBetterNameProposal(betterName)) };
         }
 
-        private static bool EndsWithAbility(ReadOnlySpan<char> symbolName) => symbolName.Length > 6 && symbolName.EndsWith('y') && symbolName.EndsWith("ility");
+        private static bool EndsWithAbility(in ReadOnlySpan<char> symbolName) => symbolName.Length > 6 && symbolName.EndsWith('y') && symbolName.EndsWith("ility");
 
         private static ReadOnlySpan<char> GetPartToInspect(string name)
         {
