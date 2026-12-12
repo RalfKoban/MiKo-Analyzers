@@ -3,6 +3,7 @@ using System.Composition;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MiKoSolutions.Analyzers.Rules.Documentation
@@ -29,14 +30,22 @@ namespace MiKoSolutions.Analyzers.Rules.Documentation
 
                     default:
                     {
-                        var textTokens = syntax.TextTokens;
+                        var previousToken = token.GetPreviousToken(includeDocumentationComments: true);
 
-                        if (textTokens.Count is 1)
+                        if (previousToken.IsKind(SyntaxKind.GreaterThanToken))
                         {
-                            return null; // seems it is the only one, so remove the complete text
+                            // seems we are the only nested text
+                            var textTokens = syntax.TextTokens;
+
+                            if (textTokens.Count is 1)
+                            {
+                                return null; // seems it is the only one, so remove the complete text
+                            }
+
+                            return syntax.WithTextTokens(textTokens.Remove(token));
                         }
 
-                        return syntax.WithTextTokens(textTokens.Remove(token));
+                        break; // seems we have an XML element as next element, so only shorten text
                     }
                 }
             }
