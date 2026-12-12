@@ -12,7 +12,29 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     public sealed class MiKo_1517_FieldsWithAbilityNameAnalyzerTests : CodeFixVerifier
     {
         private static readonly string[] FieldPrefixes = Constants.Markers.FieldPrefixes;
-        private static readonly string[] Names = ["Visibility"];
+
+        private static readonly string[] Names =
+                                                 [
+                                                     "Accessibility",
+                                                     "Availability",
+                                                     "Compatibility",
+                                                     "Configurability",
+                                                     "Customizability",
+                                                     "Divisibility",
+                                                     "Durability",
+                                                     "Extensibility",
+                                                     "Flexibility",
+                                                     "Interoperability",
+                                                     "Maintainability",
+                                                     "Portability",
+                                                     "Readability",
+                                                     "Reliability",
+                                                     "Reversibility",
+                                                     "Scalability",
+                                                     "Stability",
+                                                     "Testability",
+                                                     "Visibility",
+                                                 ];
 
         [TestCase("something")]
         [TestCase("somethingOnly")]

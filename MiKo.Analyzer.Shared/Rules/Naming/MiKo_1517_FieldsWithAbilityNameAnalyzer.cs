@@ -38,10 +38,7 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
             return new[] { Issue(symbol, betterName, CreateBetterNameProposal(betterName)) };
         }
 
-        private static bool EndsWithAbility(ReadOnlySpan<char> symbolName) => symbolName.Length > 5
-                                                                           && symbolName.EndsWith('y')
-                                                                           && symbolName.EndsWith("ity")
-                                                                           && symbolName.EndsWith("City") is false; // abilities seem to end with 'ity', such as 'Visibility' or 'Creativity'
+        private static bool EndsWithAbility(ReadOnlySpan<char> symbolName) => symbolName.Length > 6 && symbolName.EndsWith('y') && symbolName.EndsWith("ility");
 
         private static ReadOnlySpan<char> GetPartToInspect(string name, in int start = 0)
         {

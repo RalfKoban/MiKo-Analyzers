@@ -11,7 +11,28 @@ namespace MiKoSolutions.Analyzers.Rules.Naming
     [TestFixture]
     public sealed class MiKo_1515_PropertiesWithAbilityNameAnalyzerTests : CodeFixVerifier
     {
-        private static readonly string[] Names = ["Visibility"];
+        private static readonly string[] Names =
+                                                 [
+                                                     "Accessibility",
+                                                     "Availability",
+                                                     "Compatibility",
+                                                     "Configurability",
+                                                     "Customizability",
+                                                     "Divisibility",
+                                                     "Durability",
+                                                     "Extensibility",
+                                                     "Flexibility",
+                                                     "Interoperability",
+                                                     "Maintainability",
+                                                     "Portability",
+                                                     "Readability",
+                                                     "Reliability",
+                                                     "Reversibility",
+                                                     "Scalability",
+                                                     "Stability",
+                                                     "Testability",
+                                                     "Visibility",
+                                                 ];
 
         [TestCase("Something")]
         [TestCase("SomethingOnly")]
