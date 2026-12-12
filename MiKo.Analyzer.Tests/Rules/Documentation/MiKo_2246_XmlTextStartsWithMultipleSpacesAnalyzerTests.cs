@@ -225,6 +225,36 @@ public class TestMe
             VerifyCSharpFix(OriginalCode, FixedCode);
         }
 
+        [Test]
+        public void Code_gets_fixed_for_indented_para_tags_and_texts()
+        {
+            const string OriginalCode = @"
+/// <summary>
+///     Some text.
+///     <para>
+///         Some text inside para.
+///     </para>
+/// </summary>
+public class TestMe
+{
+}
+";
+
+            const string FixedCode = @"
+/// <summary>
+/// Some text.
+/// <para>
+/// Some text inside para.
+/// </para>
+/// </summary>
+public class TestMe
+{
+}
+";
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
         protected override string GetDiagnosticId() => MiKo_2246_XmlTextStartsWithMultipleSpacesAnalyzer.Id;
 
         protected override DiagnosticAnalyzer GetObjectUnderTest() => new MiKo_2246_XmlTextStartsWithMultipleSpacesAnalyzer();
