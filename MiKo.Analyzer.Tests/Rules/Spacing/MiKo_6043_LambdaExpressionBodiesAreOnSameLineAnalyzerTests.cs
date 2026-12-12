@@ -1752,7 +1752,7 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
         }
 
         [Test]
-        public void Code_gets_fixed_for_simple_lambda_expression_with_or_on_separate_line()
+        public void Code_gets_fixed_for_simple_lambda_expression_with_BinaryPatternSyntax_on_separate_line()
         {
             const string OriginalCode = """
 
@@ -1792,6 +1792,571 @@ namespace MiKoSolutions.Analyzers.Rules.Spacing
                                              public static string DoSomething(IEnumerable<StringComparison> comparisons)
                                              {
                                                  if (comparisons.Any(_ => _ is StringComparison.Ordinal or StringComparison.OrdinalIgnoreCase or StringComparison.InvariantCulture or StringComparison.InvariantCultureIgnoreCase))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_ConstantPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _
+                                                                               is
+                                                                                  StringComparison.Ordinal))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is StringComparison.Ordinal))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_DeclarationPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _
+                                                                               is
+                                                                                  StringComparison
+                                                                                    comparison))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is StringComparison comparison))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_ListPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<int[]> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is [1, 2,
+                                                                                   3, 4]))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<int[]> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is [1, 2, 3, 4]))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_ParenthesizedPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<int> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is
+                                                                                (
+                                                                                  > 0
+                                                                                    and
+                                                                                     < 10
+                                                                                         )))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<int> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is (> 0 and < 10)))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_RecursivePatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<string> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is
+                                                                                  {
+                                                                                      Length: > 0,
+                                                                                      Length: < 10
+                                                                                  }))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<string> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is { Length: > 0, Length: < 10 }))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_RelationalPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<int> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is
+                                                                                 >
+                                                                                  10))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<int> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is > 10))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_SlicePatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<int[]> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is [1, .. var
+                                                                                       remaining]))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<int[]> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is [1, .. var remaining]))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_TypePatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<object> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ =>
+                                                                            _
+                                                                             is
+                                                                               System.
+                                                                                  StringComparison
+                                                                              ))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<object> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is System.StringComparison))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_UnaryPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is not
+                                                                              StringComparison.Ordinal))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is not StringComparison.Ordinal))
+                                                 {
+                                                     return string.Empty;
+                                                 }
+
+                                                 return "stuff";
+                                             }
+                                         }
+                                     }
+
+                                     """;
+
+            VerifyCSharpFix(OriginalCode, FixedCode);
+        }
+
+        [Test]
+        public void Code_gets_fixed_for_simple_lambda_expression_with_VarPatternSyntax_on_separate_line()
+        {
+            const string OriginalCode = """
+
+                                        using System;
+                                        using System.Collections.Generic;
+                                        using System.Linq;
+
+                                        namespace Bla
+                                        {
+                                            public class TestMe
+                                            {
+                                                public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                                {
+                                                    if (comparisons.Any(_ => _ is var
+                                                                              comparison))
+                                                    {
+                                                        return string.Empty;
+                                                    }
+
+                                                    return "stuff";
+                                                }
+                                            }
+                                        }
+
+                                        """;
+
+            const string FixedCode = """
+
+                                     using System;
+                                     using System.Collections.Generic;
+                                     using System.Linq;
+
+                                     namespace Bla
+                                     {
+                                         public class TestMe
+                                         {
+                                             public static string DoSomething(IEnumerable<StringComparison> comparisons)
+                                             {
+                                                 if (comparisons.Any(_ => _ is var comparison))
                                                  {
                                                      return string.Empty;
                                                  }

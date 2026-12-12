@@ -636,7 +636,7 @@ namespace MiKoSolutions.Analyzers
         /// A new declaration pattern with all its components placed on the same line.
         /// </returns>
         internal static DeclarationPatternSyntax PlacedOnSameLine(this DeclarationPatternSyntax value) => value?.WithoutTrivia()
-                                                                                                                .WithType(value.Type.WithTrailingSpace())
+                                                                                                                .WithType(value.Type.WithoutTrivia().WithTrailingSpace())
                                                                                                                 .WithDesignation(value.Designation.PlacedOnSameLine());
 
         /// <summary>
@@ -1045,7 +1045,7 @@ namespace MiKoSolutions.Analyzers
         /// A new pattern with all its components placed on the same line.
         /// </returns>
         internal static RelationalPatternSyntax PlacedOnSameLine(this RelationalPatternSyntax value) => value?.WithoutTrivia()
-                                                                                                              .WithOperatorToken(value.OperatorToken.WithSurroundingSpace())
+                                                                                                              .WithOperatorToken(value.OperatorToken.WithoutTrivia().WithTrailingSpace())
                                                                                                               .WithExpression(value.Expression.PlacedOnSameLine());
 
         /// <summary>
@@ -1211,7 +1211,7 @@ namespace MiKoSolutions.Analyzers
         /// A new unary pattern with all its components placed on the same line.
         /// </returns>
         internal static UnaryPatternSyntax PlacedOnSameLine(this UnaryPatternSyntax value) => value?.WithoutTrivia()
-                                                                                                    .WithOperatorToken(value.OperatorToken.WithSurroundingSpace())
+                                                                                                    .WithOperatorToken(value.OperatorToken.WithoutTrivia().WithTrailingSpace())
                                                                                                     .WithPattern(value.Pattern.PlacedOnSameLine());
 
         /// <summary>
